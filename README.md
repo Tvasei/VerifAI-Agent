@@ -1,7 +1,6 @@
 # Autonomous LLM RTL Verification Agent
 
 ## Overview
-## Overview
 
 This project implements an autonomous AI verification agent designed to iteratively improve functional coverage for an RTL core. The system uses a local LLM to analyze coverage reports and generate YAML-based verification plans.
 
