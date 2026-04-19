@@ -1,0 +1,13 @@
+seed: 1
+timeout_cycles: 200000
+
+setup:
+  divisors: [16]
+  parity: ["none"]
+
+stimulus:
+  - action: configure
+  - action: loopback_send
+    bytes: ["00"]
+  - action: idle
+    cycles: 2000

@@ -1,0 +1,6 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="1776538619" />
+    <testcase name="run_plan" classname="test_wbuart_plan" file="/home/tara/verifagent-rl/cocotb/test_wbuart_plan.py" lineno="25" time="0.4944453239440918" sim_time_ns="50260.001" ratio_time="101649.25941474375" />
+  </testsuite>
+</testsuites>
