@@ -1,15 +1,13 @@
 # Autonomous LLM RTL Verification Agent
 
 ## Overview
-This project implements an autonomous AI verification agent designed to iteratively improve functional coverage for an RTL core. Instead of manually writing testbenches, the system uses a local LLM to analyze coverage reports and generate YAML-based verification plans.
+## Overview
 
-By running a Best-of-K sampling loop against an Icarus Verilog/Cocotb simulator, the pipeline automatically curates preference data (Coverage Delta = Reward) and fine-tunes the LLM using Direct Preference Optimization (DPO) and QLoRA on consumer hardware.
+This project implements an autonomous AI verification agent designed to iteratively improve functional coverage for an RTL core. The system uses a local LLM to analyze coverage reports and generate YAML-based verification plans.
 
-## Project Architecture
-* **Simulation Harness:** Cocotb + Icarus Verilog
-* **DUT (Device Under Test):** `wbuart32` (Wishbone UART)
-* **LLM Agent:** Qwen2.5-Coder-3B-Instruct (4-bit quantized)
-* **RL Pipeline:** Best-of-K generation -> Reward Calculation -> DPO Fine-tuning
+
+
+**Data Collection & Fine-Tuning:** By running a **Best-of-K** sampling loop against an Icarus Verilog/Cocotb simulator, the LLM generates multiple candidate verification plans for a single prompt. Each plan is executed in the simulator, and the resulting change in functional coverage acts as a reward signal. The plan yielding the highest coverage delta is saved as the "chosen" response, while lower-performing plans are saved as "rejected." This autonomously generates a dataset of preference pairs, which is then used to fine-tune the LLM using **Direct Preference Optimization (DPO)** and **QLoRA** on consumer hardware.
 
 ## Dependencies & Setup
 
