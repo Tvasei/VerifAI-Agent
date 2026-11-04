@@ -43,7 +43,7 @@ Three controlled conclusions:
 2. **Environment repair fixes discipline, not judgement.** Two repair rounds removed every protocol pathology (silence, spam, leakage, unsupported claims) at zero honest score gain. In the final environment the LLM executed **zero read actions in 30 episodes** — even after its gate refused claims 16 times with the explicit hint to read and quote instead — while the planned policy, which can compute the value of reading, reads in 11 of 15 episodes and hits the one world reachable only by reading and quoting the checker.
 3. **Optimisation on few worlds memorises.** In-sample +1.15 vs held-out −0.19 is the memorisation measure at 15 worlds; the binding constraint is now the number of worlds, not the planner or the judge.
 
-Full per-step designs, frozen predictions, and results: [`docs/`](docs/). Paper draft: [`paper/isqed_paper_draft_v2.tex`](paper/isqed_paper_draft_v2.tex).
+Full per-step designs, frozen predictions, and results: [`docs/`](docs/).
 
 ## Repository layout
 
@@ -59,7 +59,6 @@ Full per-step designs, frozen predictions, and results: [`docs/`](docs/). Paper 
 | `steps/step13/` | Control layer: sanitised worlds, evidence gate, judge v1.3 |
 | `steps/step14/` | Planned policy rebuilt against the control-layer lab |
 | `docs/` | Per-step design documents, results, and the project summary |
-| `paper/` | Paper drafts (v2 is current; v1 is the submitted version's source) |
 
 ## Running it
 
@@ -85,7 +84,7 @@ Each step's design document in `docs/` states its frozen predictions before its 
 
 ## Status
 
-Work-in-progress paper submitted to **ISQED 2027** (Agentic AI for Electronic Design track), based on the v1 draft (Steps 1–12). The v2 draft in `paper/` adds Steps 13–14. Next step, fixed by the held-out result rather than by preference: a world generator (≈100 training / ≈30 sealed test worlds) and trajectory-level learning between episodes, evaluated once on the sealed worlds. Not yet done, and not claimed anywhere in this repository.
+Next step, fixed by the held-out result rather than by preference: a world generator (≈100 training / ≈30 sealed test worlds) and trajectory-level learning between episodes, evaluated once on the sealed worlds. Not yet done, and not claimed anywhere in this repository.
 
 ## License / credit
 
