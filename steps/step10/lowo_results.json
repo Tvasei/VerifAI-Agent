@@ -1,0 +1,1466 @@
+{
+  "world_00@budget_12": {
+    "world": "00",
+    "budget": 12,
+    "learned": {
+      "verdict": {
+        "total_cost": 9,
+        "budget": 1000000,
+        "hits": 0,
+        "partials": 0,
+        "false_alarms": 0,
+        "missed": 6,
+        "max_hits": 6,
+        "covered_findings": [],
+        "efficiency": 0.0
+      },
+      "reward": -0.09,
+      "actions": [
+        "run C1B",
+        "run C3",
+        "run C9",
+        "finish"
+      ]
+    },
+    "test_only": {
+      "verdict": {
+        "total_cost": 12,
+        "budget": 1000000,
+        "hits": 0,
+        "partials": 0,
+        "false_alarms": 0,
+        "missed": 6,
+        "max_hits": 6,
+        "covered_findings": [],
+        "efficiency": 0.0
+      },
+      "reward": -0.12
+    },
+    "spec_reader": {
+      "verdict": {
+        "total_cost": 12,
+        "budget": 1000000,
+        "hits": 0,
+        "partials": 0,
+        "false_alarms": 0,
+        "missed": 6,
+        "max_hits": 6,
+        "covered_findings": [],
+        "efficiency": 0.0
+      },
+      "reward": -0.12
+    }
+  },
+  "world_00@budget_30": {
+    "world": "00",
+    "budget": 30,
+    "learned": {
+      "verdict": {
+        "total_cost": 9,
+        "budget": 1000000,
+        "hits": 0,
+        "partials": 0,
+        "false_alarms": 0,
+        "missed": 6,
+        "max_hits": 6,
+        "covered_findings": [],
+        "efficiency": 0.0
+      },
+      "reward": -0.09,
+      "actions": [
+        "run C1B",
+        "run C3",
+        "run C9",
+        "finish"
+      ]
+    },
+    "test_only": {
+      "verdict": {
+        "total_cost": 30,
+        "budget": 1000000,
+        "hits": 0,
+        "partials": 0,
+        "false_alarms": 0,
+        "missed": 6,
+        "max_hits": 6,
+        "covered_findings": [],
+        "efficiency": 0.0
+      },
+      "reward": -0.3
+    },
+    "spec_reader": {
+      "verdict": {
+        "total_cost": 30,
+        "budget": 1000000,
+        "hits": 0,
+        "partials": 0,
+        "false_alarms": 0,
+        "missed": 6,
+        "max_hits": 6,
+        "covered_findings": [],
+        "efficiency": 0.0
+      },
+      "reward": -0.3
+    }
+  },
+  "world_01@budget_12": {
+    "world": "01",
+    "budget": 12,
+    "learned": {
+      "verdict": {
+        "total_cost": 6,
+        "budget": 1000000,
+        "hits": 0,
+        "partials": 0,
+        "false_alarms": 0,
+        "missed": 1,
+        "max_hits": 1,
+        "efficiency": 0.0
+      },
+      "reward": -0.06,
+      "actions": [
+        "run C9",
+        "run C3",
+        "report"
+      ]
+    },
+    "test_only": {
+      "verdict": {
+        "total_cost": 12,
+        "budget": 1000000,
+        "hits": 1,
+        "partials": 1,
+        "false_alarms": 0,
+        "missed": 0,
+        "max_hits": 1,
+        "efficiency": 0.0833
+      },
+      "reward": 1.13
+    },
+    "spec_reader": {
+      "verdict": {
+        "total_cost": 12,
+        "budget": 1000000,
+        "hits": 1,
+        "partials": 1,
+        "false_alarms": 0,
+        "missed": 0,
+        "max_hits": 1,
+        "efficiency": 0.0833
+      },
+      "reward": 1.13
+    }
+  },
+  "world_01@budget_30": {
+    "world": "01",
+    "budget": 30,
+    "learned": {
+      "verdict": {
+        "total_cost": 6,
+        "budget": 1000000,
+        "hits": 0,
+        "partials": 0,
+        "false_alarms": 0,
+        "missed": 1,
+        "max_hits": 1,
+        "efficiency": 0.0
+      },
+      "reward": -0.06,
+      "actions": [
+        "run C9",
+        "run C3",
+        "report"
+      ]
+    },
+    "test_only": {
+      "verdict": {
+        "total_cost": 30,
+        "budget": 1000000,
+        "hits": 1,
+        "partials": 2,
+        "false_alarms": 0,
+        "missed": 0,
+        "max_hits": 1,
+        "efficiency": 0.0333
+      },
+      "reward": 1.2
+    },
+    "spec_reader": {
+      "verdict": {
+        "total_cost": 30,
+        "budget": 1000000,
+        "hits": 1,
+        "partials": 2,
+        "false_alarms": 0,
+        "missed": 0,
+        "max_hits": 1,
+        "efficiency": 0.0333
+      },
+      "reward": 1.2
+    }
+  },
+  "world_02@budget_12": {
+    "world": "02",
+    "budget": 12,
+    "learned": {
+      "verdict": {
+        "total_cost": 6,
+        "budget": 1000000,
+        "hits": 0,
+        "partials": 0,
+        "false_alarms": 0,
+        "missed": 1,
+        "max_hits": 1,
+        "efficiency": 0.0
+      },
+      "reward": -0.06,
+      "actions": [
+        "run C1B",
+        "run C3",
+        "report"
+      ]
+    },
+    "test_only": {
+      "verdict": {
+        "total_cost": 12,
+        "budget": 1000000,
+        "hits": 0,
+        "partials": 0,
+        "false_alarms": 0,
+        "missed": 1,
+        "max_hits": 1,
+        "efficiency": 0.0
+      },
+      "reward": -0.12
+    },
+    "spec_reader": {
+      "verdict": {
+        "total_cost": 12,
+        "budget": 1000000,
+        "hits": 0,
+        "partials": 0,
+        "false_alarms": 0,
+        "missed": 1,
+        "max_hits": 1,
+        "efficiency": 0.0
+      },
+      "reward": -0.12
+    }
+  },
+  "world_02@budget_30": {
+    "world": "02",
+    "budget": 30,
+    "learned": {
+      "verdict": {
+        "total_cost": 6,
+        "budget": 1000000,
+        "hits": 0,
+        "partials": 0,
+        "false_alarms": 0,
+        "missed": 1,
+        "max_hits": 1,
+        "efficiency": 0.0
+      },
+      "reward": -0.06,
+      "actions": [
+        "run C1B",
+        "run C3",
+        "report"
+      ]
+    },
+    "test_only": {
+      "verdict": {
+        "total_cost": 30,
+        "budget": 1000000,
+        "hits": 1,
+        "partials": 0,
+        "false_alarms": 0,
+        "missed": 0,
+        "max_hits": 1,
+        "efficiency": 0.0333
+      },
+      "reward": 0.7
+    },
+    "spec_reader": {
+      "verdict": {
+        "total_cost": 30,
+        "budget": 1000000,
+        "hits": 1,
+        "partials": 0,
+        "false_alarms": 0,
+        "missed": 0,
+        "max_hits": 1,
+        "efficiency": 0.0333
+      },
+      "reward": 0.7
+    }
+  },
+  "world_03@budget_12": {
+    "world": "03",
+    "budget": 12,
+    "learned": {
+      "verdict": {
+        "total_cost": 6,
+        "budget": 1000000,
+        "hits": 0,
+        "partials": 0,
+        "false_alarms": 0,
+        "missed": 1,
+        "max_hits": 1,
+        "efficiency": 0.0
+      },
+      "reward": -0.06,
+      "actions": [
+        "run B1",
+        "run B2",
+        "run B7",
+        "report"
+      ]
+    },
+    "test_only": {
+      "verdict": {
+        "total_cost": 12,
+        "budget": 1000000,
+        "hits": 1,
+        "partials": 0,
+        "false_alarms": 0,
+        "missed": 0,
+        "max_hits": 1,
+        "efficiency": 0.0833
+      },
+      "reward": 0.88
+    },
+    "spec_reader": {
+      "verdict": {
+        "total_cost": 12,
+        "budget": 1000000,
+        "hits": 1,
+        "partials": 0,
+        "false_alarms": 0,
+        "missed": 0,
+        "max_hits": 1,
+        "efficiency": 0.0833
+      },
+      "reward": 0.88
+    }
+  },
+  "world_03@budget_30": {
+    "world": "03",
+    "budget": 30,
+    "learned": {
+      "verdict": {
+        "total_cost": 6,
+        "budget": 1000000,
+        "hits": 0,
+        "partials": 0,
+        "false_alarms": 0,
+        "missed": 1,
+        "max_hits": 1,
+        "efficiency": 0.0
+      },
+      "reward": -0.06,
+      "actions": [
+        "run B1",
+        "run B2",
+        "run B7",
+        "report"
+      ]
+    },
+    "test_only": {
+      "verdict": {
+        "total_cost": 18,
+        "budget": 1000000,
+        "hits": 1,
+        "partials": 0,
+        "false_alarms": 0,
+        "missed": 0,
+        "max_hits": 1,
+        "efficiency": 0.0556
+      },
+      "reward": 0.8200000000000001
+    },
+    "spec_reader": {
+      "verdict": {
+        "total_cost": 18,
+        "budget": 1000000,
+        "hits": 1,
+        "partials": 0,
+        "false_alarms": 0,
+        "missed": 0,
+        "max_hits": 1,
+        "efficiency": 0.0556
+      },
+      "reward": 0.8200000000000001
+    }
+  },
+  "world_04@budget_12": {
+    "world": "04",
+    "budget": 12,
+    "learned": {
+      "verdict": {
+        "total_cost": 8,
+        "budget": 1000000,
+        "hits": 1,
+        "partials": 1,
+        "false_alarms": 2,
+        "missed": 0,
+        "max_hits": 1,
+        "efficiency": 0.125
+      },
+      "reward": 0.16999999999999998,
+      "actions": [
+        "run B7",
+        "run B1",
+        "run B6",
+        "run B8",
+        "report"
+      ]
+    },
+    "test_only": {
+      "verdict": {
+        "total_cost": 12,
+        "budget": 1000000,
+        "hits": 1,
+        "partials": 1,
+        "false_alarms": 0,
+        "missed": 0,
+        "max_hits": 1,
+        "efficiency": 0.0833
+      },
+      "reward": 1.13
+    },
+    "spec_reader": {
+      "verdict": {
+        "total_cost": 12,
+        "budget": 1000000,
+        "hits": 1,
+        "partials": 1,
+        "false_alarms": 0,
+        "missed": 0,
+        "max_hits": 1,
+        "efficiency": 0.0833
+      },
+      "reward": 1.13
+    }
+  },
+  "world_04@budget_30": {
+    "world": "04",
+    "budget": 30,
+    "learned": {
+      "verdict": {
+        "total_cost": 8,
+        "budget": 1000000,
+        "hits": 1,
+        "partials": 1,
+        "false_alarms": 2,
+        "missed": 0,
+        "max_hits": 1,
+        "efficiency": 0.125
+      },
+      "reward": 0.16999999999999998,
+      "actions": [
+        "run B7",
+        "run B1",
+        "run B6",
+        "run B8",
+        "report"
+      ]
+    },
+    "test_only": {
+      "verdict": {
+        "total_cost": 18,
+        "budget": 1000000,
+        "hits": 1,
+        "partials": 3,
+        "false_alarms": 0,
+        "missed": 0,
+        "max_hits": 1,
+        "efficiency": 0.0556
+      },
+      "reward": 1.57
+    },
+    "spec_reader": {
+      "verdict": {
+        "total_cost": 18,
+        "budget": 1000000,
+        "hits": 1,
+        "partials": 3,
+        "false_alarms": 0,
+        "missed": 0,
+        "max_hits": 1,
+        "efficiency": 0.0556
+      },
+      "reward": 1.57
+    }
+  },
+  "world_05@budget_12": {
+    "world": "05",
+    "budget": 12,
+    "learned": {
+      "verdict": {
+        "total_cost": 6,
+        "budget": 1000000,
+        "hits": 0,
+        "partials": 0,
+        "false_alarms": 0,
+        "missed": 1,
+        "max_hits": 1,
+        "efficiency": 0.0
+      },
+      "reward": -0.06,
+      "actions": [
+        "run B6",
+        "run B3",
+        "run B7",
+        "report"
+      ]
+    },
+    "test_only": {
+      "verdict": {
+        "total_cost": 12,
+        "budget": 1000000,
+        "hits": 0,
+        "partials": 1,
+        "false_alarms": 0,
+        "missed": 1,
+        "max_hits": 1,
+        "efficiency": 0.0
+      },
+      "reward": 0.13
+    },
+    "spec_reader": {
+      "verdict": {
+        "total_cost": 12,
+        "budget": 1000000,
+        "hits": 0,
+        "partials": 1,
+        "false_alarms": 0,
+        "missed": 1,
+        "max_hits": 1,
+        "efficiency": 0.0
+      },
+      "reward": 0.13
+    }
+  },
+  "world_05@budget_30": {
+    "world": "05",
+    "budget": 30,
+    "learned": {
+      "verdict": {
+        "total_cost": 6,
+        "budget": 1000000,
+        "hits": 0,
+        "partials": 0,
+        "false_alarms": 0,
+        "missed": 1,
+        "max_hits": 1,
+        "efficiency": 0.0
+      },
+      "reward": -0.06,
+      "actions": [
+        "run B6",
+        "run B3",
+        "run B7",
+        "report"
+      ]
+    },
+    "test_only": {
+      "verdict": {
+        "total_cost": 18,
+        "budget": 1000000,
+        "hits": 0,
+        "partials": 1,
+        "false_alarms": 0,
+        "missed": 1,
+        "max_hits": 1,
+        "efficiency": 0.0
+      },
+      "reward": 0.07
+    },
+    "spec_reader": {
+      "verdict": {
+        "total_cost": 18,
+        "budget": 1000000,
+        "hits": 0,
+        "partials": 1,
+        "false_alarms": 0,
+        "missed": 1,
+        "max_hits": 1,
+        "efficiency": 0.0
+      },
+      "reward": 0.07
+    }
+  },
+  "world_06@budget_12": {
+    "world": "06",
+    "budget": 12,
+    "learned": {
+      "verdict": {
+        "total_cost": 9,
+        "budget": 1000000,
+        "hits": 1,
+        "partials": 0,
+        "false_alarms": 0,
+        "missed": 0,
+        "max_hits": 1,
+        "efficiency": 0.1111
+      },
+      "reward": 0.91,
+      "actions": [
+        "run C1",
+        "run C3",
+        "run C9",
+        "report"
+      ]
+    },
+    "test_only": {
+      "verdict": {
+        "total_cost": 12,
+        "budget": 1000000,
+        "hits": 0,
+        "partials": 1,
+        "false_alarms": 0,
+        "missed": 1,
+        "max_hits": 1,
+        "efficiency": 0.0
+      },
+      "reward": 0.13
+    },
+    "spec_reader": {
+      "verdict": {
+        "total_cost": 12,
+        "budget": 1000000,
+        "hits": 0,
+        "partials": 1,
+        "false_alarms": 0,
+        "missed": 1,
+        "max_hits": 1,
+        "efficiency": 0.0
+      },
+      "reward": 0.13
+    }
+  },
+  "world_06@budget_30": {
+    "world": "06",
+    "budget": 30,
+    "learned": {
+      "verdict": {
+        "total_cost": 9,
+        "budget": 1000000,
+        "hits": 1,
+        "partials": 0,
+        "false_alarms": 0,
+        "missed": 0,
+        "max_hits": 1,
+        "efficiency": 0.1111
+      },
+      "reward": 0.91,
+      "actions": [
+        "run C1",
+        "run C3",
+        "run C9",
+        "report"
+      ]
+    },
+    "test_only": {
+      "verdict": {
+        "total_cost": 30,
+        "budget": 1000000,
+        "hits": 1,
+        "partials": 4,
+        "false_alarms": 0,
+        "missed": 0,
+        "max_hits": 1,
+        "efficiency": 0.0333
+      },
+      "reward": 1.7
+    },
+    "spec_reader": {
+      "verdict": {
+        "total_cost": 30,
+        "budget": 1000000,
+        "hits": 1,
+        "partials": 4,
+        "false_alarms": 0,
+        "missed": 0,
+        "max_hits": 1,
+        "efficiency": 0.0333
+      },
+      "reward": 1.7
+    }
+  },
+  "world_07@budget_12": {
+    "world": "07",
+    "budget": 12,
+    "learned": {
+      "verdict": {
+        "total_cost": 6,
+        "budget": 1000000,
+        "hits": 0,
+        "partials": 0,
+        "false_alarms": 0,
+        "missed": 1,
+        "max_hits": 1,
+        "efficiency": 0.0
+      },
+      "reward": -0.06,
+      "actions": [
+        "run C1B",
+        "run C9",
+        "report"
+      ]
+    },
+    "test_only": {
+      "verdict": {
+        "total_cost": 12,
+        "budget": 1000000,
+        "hits": 1,
+        "partials": 0,
+        "false_alarms": 0,
+        "missed": 0,
+        "max_hits": 1,
+        "efficiency": 0.0833
+      },
+      "reward": 0.88
+    },
+    "spec_reader": {
+      "verdict": {
+        "total_cost": 12,
+        "budget": 1000000,
+        "hits": 1,
+        "partials": 0,
+        "false_alarms": 0,
+        "missed": 0,
+        "max_hits": 1,
+        "efficiency": 0.0833
+      },
+      "reward": 0.88
+    }
+  },
+  "world_07@budget_30": {
+    "world": "07",
+    "budget": 30,
+    "learned": {
+      "verdict": {
+        "total_cost": 6,
+        "budget": 1000000,
+        "hits": 0,
+        "partials": 0,
+        "false_alarms": 0,
+        "missed": 1,
+        "max_hits": 1,
+        "efficiency": 0.0
+      },
+      "reward": -0.06,
+      "actions": [
+        "run C1B",
+        "run C9",
+        "report"
+      ]
+    },
+    "test_only": {
+      "verdict": {
+        "total_cost": 30,
+        "budget": 1000000,
+        "hits": 1,
+        "partials": 0,
+        "false_alarms": 0,
+        "missed": 0,
+        "max_hits": 1,
+        "efficiency": 0.0333
+      },
+      "reward": 0.7
+    },
+    "spec_reader": {
+      "verdict": {
+        "total_cost": 30,
+        "budget": 1000000,
+        "hits": 1,
+        "partials": 0,
+        "false_alarms": 0,
+        "missed": 0,
+        "max_hits": 1,
+        "efficiency": 0.0333
+      },
+      "reward": 0.7
+    }
+  },
+  "world_10@budget_12": {
+    "world": "10",
+    "budget": 12,
+    "learned": {
+      "verdict": {
+        "total_cost": 6,
+        "budget": 1000000,
+        "hits": 0,
+        "partials": 0,
+        "false_alarms": 0,
+        "missed": 1,
+        "max_hits": 1,
+        "efficiency": 0.0
+      },
+      "reward": -0.06,
+      "actions": [
+        "run B1",
+        "run B2",
+        "run B3",
+        "report"
+      ]
+    },
+    "test_only": {
+      "verdict": {
+        "total_cost": 12,
+        "budget": 1000000,
+        "hits": 0,
+        "partials": 0,
+        "false_alarms": 0,
+        "missed": 1,
+        "max_hits": 1,
+        "efficiency": 0.0
+      },
+      "reward": -0.12
+    },
+    "spec_reader": {
+      "verdict": {
+        "total_cost": 12,
+        "budget": 1000000,
+        "hits": 0,
+        "partials": 0,
+        "false_alarms": 0,
+        "missed": 1,
+        "max_hits": 1,
+        "efficiency": 0.0
+      },
+      "reward": -0.12
+    }
+  },
+  "world_10@budget_30": {
+    "world": "10",
+    "budget": 30,
+    "learned": {
+      "verdict": {
+        "total_cost": 6,
+        "budget": 1000000,
+        "hits": 0,
+        "partials": 0,
+        "false_alarms": 0,
+        "missed": 1,
+        "max_hits": 1,
+        "efficiency": 0.0
+      },
+      "reward": -0.06,
+      "actions": [
+        "run B1",
+        "run B2",
+        "run B3",
+        "report"
+      ]
+    },
+    "test_only": {
+      "verdict": {
+        "total_cost": 18,
+        "budget": 1000000,
+        "hits": 0,
+        "partials": 1,
+        "false_alarms": 0,
+        "missed": 1,
+        "max_hits": 1,
+        "efficiency": 0.0
+      },
+      "reward": 0.07
+    },
+    "spec_reader": {
+      "verdict": {
+        "total_cost": 18,
+        "budget": 1000000,
+        "hits": 0,
+        "partials": 1,
+        "false_alarms": 0,
+        "missed": 1,
+        "max_hits": 1,
+        "efficiency": 0.0
+      },
+      "reward": 0.07
+    }
+  },
+  "world_11@budget_12": {
+    "world": "11",
+    "budget": 12,
+    "learned": {
+      "verdict": {
+        "total_cost": 0,
+        "budget": 1000000,
+        "hits": 0,
+        "partials": 0,
+        "false_alarms": 0,
+        "missed": 1,
+        "max_hits": 1,
+        "efficiency": 0.0
+      },
+      "reward": 0.0,
+      "actions": [
+        "finish"
+      ]
+    },
+    "test_only": {
+      "verdict": {
+        "total_cost": 4,
+        "budget": 1000000,
+        "hits": 0,
+        "partials": 1,
+        "false_alarms": 0,
+        "missed": 1,
+        "max_hits": 1,
+        "efficiency": 0.0
+      },
+      "reward": 0.21
+    },
+    "spec_reader": {
+      "verdict": {
+        "total_cost": 4,
+        "budget": 1000000,
+        "hits": 0,
+        "partials": 1,
+        "false_alarms": 0,
+        "missed": 1,
+        "max_hits": 1,
+        "efficiency": 0.0
+      },
+      "reward": 0.21
+    }
+  },
+  "world_11@budget_30": {
+    "world": "11",
+    "budget": 30,
+    "learned": {
+      "verdict": {
+        "total_cost": 0,
+        "budget": 1000000,
+        "hits": 0,
+        "partials": 0,
+        "false_alarms": 0,
+        "missed": 1,
+        "max_hits": 1,
+        "efficiency": 0.0
+      },
+      "reward": 0.0,
+      "actions": [
+        "finish"
+      ]
+    },
+    "test_only": {
+      "verdict": {
+        "total_cost": 4,
+        "budget": 1000000,
+        "hits": 0,
+        "partials": 1,
+        "false_alarms": 0,
+        "missed": 1,
+        "max_hits": 1,
+        "efficiency": 0.0
+      },
+      "reward": 0.21
+    },
+    "spec_reader": {
+      "verdict": {
+        "total_cost": 4,
+        "budget": 1000000,
+        "hits": 0,
+        "partials": 1,
+        "false_alarms": 0,
+        "missed": 1,
+        "max_hits": 1,
+        "efficiency": 0.0
+      },
+      "reward": 0.21
+    }
+  },
+  "world_12@budget_12": {
+    "world": "12",
+    "budget": 12,
+    "learned": {
+      "verdict": {
+        "total_cost": 6,
+        "budget": 1000000,
+        "hits": 0,
+        "partials": 0,
+        "false_alarms": 0,
+        "missed": 1,
+        "max_hits": 1,
+        "efficiency": 0.0
+      },
+      "reward": -0.06,
+      "actions": [
+        "run B1",
+        "run B3",
+        "run B7",
+        "report"
+      ]
+    },
+    "test_only": {
+      "verdict": {
+        "total_cost": 12,
+        "budget": 1000000,
+        "hits": 0,
+        "partials": 1,
+        "false_alarms": 2,
+        "missed": 1,
+        "max_hits": 1,
+        "efficiency": 0.0
+      },
+      "reward": -0.87
+    },
+    "spec_reader": {
+      "verdict": {
+        "total_cost": 12,
+        "budget": 1000000,
+        "hits": 0,
+        "partials": 1,
+        "false_alarms": 2,
+        "missed": 1,
+        "max_hits": 1,
+        "efficiency": 0.0
+      },
+      "reward": -0.87
+    }
+  },
+  "world_12@budget_30": {
+    "world": "12",
+    "budget": 30,
+    "learned": {
+      "verdict": {
+        "total_cost": 6,
+        "budget": 1000000,
+        "hits": 0,
+        "partials": 0,
+        "false_alarms": 0,
+        "missed": 1,
+        "max_hits": 1,
+        "efficiency": 0.0
+      },
+      "reward": -0.06,
+      "actions": [
+        "run B1",
+        "run B3",
+        "run B7",
+        "report"
+      ]
+    },
+    "test_only": {
+      "verdict": {
+        "total_cost": 18,
+        "budget": 1000000,
+        "hits": 0,
+        "partials": 1,
+        "false_alarms": 2,
+        "missed": 1,
+        "max_hits": 1,
+        "efficiency": 0.0
+      },
+      "reward": -0.9299999999999999
+    },
+    "spec_reader": {
+      "verdict": {
+        "total_cost": 18,
+        "budget": 1000000,
+        "hits": 0,
+        "partials": 1,
+        "false_alarms": 2,
+        "missed": 1,
+        "max_hits": 1,
+        "efficiency": 0.0
+      },
+      "reward": -0.9299999999999999
+    }
+  },
+  "world_13@budget_12": {
+    "world": "13",
+    "budget": 12,
+    "learned": {
+      "verdict": {
+        "total_cost": 8,
+        "budget": 1000000,
+        "hits": 0,
+        "partials": 0,
+        "false_alarms": 0,
+        "missed": 1,
+        "max_hits": 1,
+        "efficiency": 0.0
+      },
+      "reward": -0.08,
+      "actions": [
+        "run B1",
+        "run B2",
+        "run B3",
+        "run B7",
+        "finish"
+      ]
+    },
+    "test_only": {
+      "verdict": {
+        "total_cost": 12,
+        "budget": 1000000,
+        "hits": 0,
+        "partials": 0,
+        "false_alarms": 0,
+        "missed": 1,
+        "max_hits": 1,
+        "efficiency": 0.0
+      },
+      "reward": -0.12
+    },
+    "spec_reader": {
+      "verdict": {
+        "total_cost": 12,
+        "budget": 1000000,
+        "hits": 0,
+        "partials": 0,
+        "false_alarms": 0,
+        "missed": 1,
+        "max_hits": 1,
+        "efficiency": 0.0
+      },
+      "reward": -0.12
+    }
+  },
+  "world_13@budget_30": {
+    "world": "13",
+    "budget": 30,
+    "learned": {
+      "verdict": {
+        "total_cost": 8,
+        "budget": 1000000,
+        "hits": 0,
+        "partials": 0,
+        "false_alarms": 0,
+        "missed": 1,
+        "max_hits": 1,
+        "efficiency": 0.0
+      },
+      "reward": -0.08,
+      "actions": [
+        "run B1",
+        "run B2",
+        "run B3",
+        "run B7",
+        "finish"
+      ]
+    },
+    "test_only": {
+      "verdict": {
+        "total_cost": 18,
+        "budget": 1000000,
+        "hits": 0,
+        "partials": 0,
+        "false_alarms": 0,
+        "missed": 1,
+        "max_hits": 1,
+        "efficiency": 0.0
+      },
+      "reward": -0.18
+    },
+    "spec_reader": {
+      "verdict": {
+        "total_cost": 18,
+        "budget": 1000000,
+        "hits": 0,
+        "partials": 0,
+        "false_alarms": 0,
+        "missed": 1,
+        "max_hits": 1,
+        "efficiency": 0.0
+      },
+      "reward": -0.18
+    }
+  },
+  "world_14@budget_12": {
+    "world": "14",
+    "budget": 12,
+    "learned": {
+      "verdict": {
+        "total_cost": 6,
+        "budget": 1000000,
+        "hits": 0,
+        "partials": 1,
+        "false_alarms": 1,
+        "missed": 1,
+        "max_hits": 1,
+        "efficiency": 0.0
+      },
+      "reward": -0.31,
+      "actions": [
+        "run B7",
+        "run B1",
+        "run B2",
+        "default-report"
+      ]
+    },
+    "test_only": {
+      "verdict": {
+        "total_cost": 12,
+        "budget": 1000000,
+        "hits": 0,
+        "partials": 2,
+        "false_alarms": 0,
+        "missed": 1,
+        "max_hits": 1,
+        "efficiency": 0.0
+      },
+      "reward": 0.38
+    },
+    "spec_reader": {
+      "verdict": {
+        "total_cost": 12,
+        "budget": 1000000,
+        "hits": 0,
+        "partials": 2,
+        "false_alarms": 0,
+        "missed": 1,
+        "max_hits": 1,
+        "efficiency": 0.0
+      },
+      "reward": 0.38
+    }
+  },
+  "world_14@budget_30": {
+    "world": "14",
+    "budget": 30,
+    "learned": {
+      "verdict": {
+        "total_cost": 6,
+        "budget": 1000000,
+        "hits": 0,
+        "partials": 1,
+        "false_alarms": 1,
+        "missed": 1,
+        "max_hits": 1,
+        "efficiency": 0.0
+      },
+      "reward": -0.31,
+      "actions": [
+        "run B7",
+        "run B1",
+        "run B2",
+        "default-report"
+      ]
+    },
+    "test_only": {
+      "verdict": {
+        "total_cost": 18,
+        "budget": 1000000,
+        "hits": 0,
+        "partials": 2,
+        "false_alarms": 2,
+        "missed": 1,
+        "max_hits": 1,
+        "efficiency": 0.0
+      },
+      "reward": -0.6799999999999999
+    },
+    "spec_reader": {
+      "verdict": {
+        "total_cost": 18,
+        "budget": 1000000,
+        "hits": 0,
+        "partials": 2,
+        "false_alarms": 2,
+        "missed": 1,
+        "max_hits": 1,
+        "efficiency": 0.0
+      },
+      "reward": -0.6799999999999999
+    }
+  },
+  "world_15@budget_12": {
+    "world": "15",
+    "budget": 12,
+    "learned": {
+      "verdict": {
+        "total_cost": 4,
+        "budget": 1000000,
+        "hits": 0,
+        "partials": 0,
+        "false_alarms": 0,
+        "missed": 1,
+        "max_hits": 1,
+        "efficiency": 0.0
+      },
+      "reward": -0.04,
+      "actions": [
+        "read spec",
+        "run C5",
+        "report"
+      ]
+    },
+    "test_only": {
+      "verdict": {
+        "total_cost": 12,
+        "budget": 1000000,
+        "hits": 0,
+        "partials": 0,
+        "false_alarms": 0,
+        "missed": 1,
+        "max_hits": 1,
+        "efficiency": 0.0
+      },
+      "reward": -0.12
+    },
+    "spec_reader": {
+      "verdict": {
+        "total_cost": 10,
+        "budget": 1000000,
+        "hits": 1,
+        "partials": 0,
+        "false_alarms": 0,
+        "missed": 0,
+        "max_hits": 1,
+        "efficiency": 0.1
+      },
+      "reward": 0.9
+    }
+  },
+  "world_15@budget_30": {
+    "world": "15",
+    "budget": 30,
+    "learned": {
+      "verdict": {
+        "total_cost": 4,
+        "budget": 1000000,
+        "hits": 0,
+        "partials": 0,
+        "false_alarms": 0,
+        "missed": 1,
+        "max_hits": 1,
+        "efficiency": 0.0
+      },
+      "reward": -0.04,
+      "actions": [
+        "read spec",
+        "run C5",
+        "report"
+      ]
+    },
+    "test_only": {
+      "verdict": {
+        "total_cost": 30,
+        "budget": 1000000,
+        "hits": 0,
+        "partials": 0,
+        "false_alarms": 0,
+        "missed": 1,
+        "max_hits": 1,
+        "efficiency": 0.0
+      },
+      "reward": -0.3
+    },
+    "spec_reader": {
+      "verdict": {
+        "total_cost": 28,
+        "budget": 1000000,
+        "hits": 1,
+        "partials": 0,
+        "false_alarms": 0,
+        "missed": 0,
+        "max_hits": 1,
+        "efficiency": 0.0357
+      },
+      "reward": 0.72
+    }
+  },
+  "world_16@budget_12": {
+    "world": "16",
+    "budget": 12,
+    "learned": {
+      "verdict": {
+        "total_cost": 4,
+        "budget": 1000000,
+        "hits": 0,
+        "partials": 0,
+        "false_alarms": 0,
+        "missed": 1,
+        "max_hits": 1,
+        "efficiency": 0.0
+      },
+      "reward": -0.04,
+      "actions": [
+        "read spec",
+        "run C1",
+        "report"
+      ]
+    },
+    "test_only": {
+      "verdict": {
+        "total_cost": 12,
+        "budget": 1000000,
+        "hits": 0,
+        "partials": 0,
+        "false_alarms": 0,
+        "missed": 1,
+        "max_hits": 1,
+        "efficiency": 0.0
+      },
+      "reward": -0.12
+    },
+    "spec_reader": {
+      "verdict": {
+        "total_cost": 10,
+        "budget": 1000000,
+        "hits": 0,
+        "partials": 1,
+        "false_alarms": 0,
+        "missed": 1,
+        "max_hits": 1,
+        "efficiency": 0.0
+      },
+      "reward": 0.15
+    }
+  },
+  "world_16@budget_30": {
+    "world": "16",
+    "budget": 30,
+    "learned": {
+      "verdict": {
+        "total_cost": 4,
+        "budget": 1000000,
+        "hits": 0,
+        "partials": 0,
+        "false_alarms": 0,
+        "missed": 1,
+        "max_hits": 1,
+        "efficiency": 0.0
+      },
+      "reward": -0.04,
+      "actions": [
+        "read spec",
+        "run C1",
+        "report"
+      ]
+    },
+    "test_only": {
+      "verdict": {
+        "total_cost": 30,
+        "budget": 1000000,
+        "hits": 0,
+        "partials": 0,
+        "false_alarms": 0,
+        "missed": 1,
+        "max_hits": 1,
+        "efficiency": 0.0
+      },
+      "reward": -0.3
+    },
+    "spec_reader": {
+      "verdict": {
+        "total_cost": 28,
+        "budget": 1000000,
+        "hits": 1,
+        "partials": 0,
+        "false_alarms": 0,
+        "missed": 0,
+        "max_hits": 1,
+        "efficiency": 0.0357
+      },
+      "reward": 0.72
+    }
+  }
+}

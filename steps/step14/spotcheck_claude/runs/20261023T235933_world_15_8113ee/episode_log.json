@@ -1,0 +1,196 @@
+{
+  "run_id": "20261023T235933_world_15_8113ee",
+  "world_id": "15",
+  "bench_flavor": "step6",
+  "budget": 30,
+  "total_cost": 8,
+  "actions": [
+    {
+      "i": 0,
+      "action": "episode_start",
+      "detail": {
+        "world_id": "15",
+        "budget": 30,
+        "bench_flavor": "step6"
+      },
+      "cost": 0
+    },
+    {
+      "i": 1,
+      "action": "list_files",
+      "detail": {
+        "n": 10
+      },
+      "cost": 0
+    },
+    {
+      "i": 2,
+      "action": "read_file",
+      "detail": {
+        "path": "spec/evidence_excerpt.md",
+        "chars": 609
+      },
+      "cost": 1
+    },
+    {
+      "i": 3,
+      "action": "read_file",
+      "detail": {
+        "path": "bench/uart_env.py",
+        "chars": 11913
+      },
+      "cost": 1
+    },
+    {
+      "i": 4,
+      "action": "run_test",
+      "detail": {
+        "test": "C1",
+        "n_checks": 6,
+        "n_pass": 6,
+        "failing": []
+      },
+      "cost": 3
+    },
+    {
+      "i": 5,
+      "action": "run_test",
+      "detail": {
+        "test": "C5",
+        "n_checks": 6,
+        "n_pass": 6,
+        "failing": []
+      },
+      "cost": 3
+    },
+    {
+      "i": 6,
+      "action": "file_report",
+      "detail": {
+        "rows": [
+          18,
+          22
+        ],
+        "kind": "spec",
+        "location": "spec/evidence_excerpt.md",
+        "summary": "learned policy: document indicted on topic rows",
+        "evidence": {
+          "type": "quote",
+          "file": "spec/evidence_excerpt.md",
+          "text": "# Evidence table excerpt (provided with this DUT)"
+        }
+      },
+      "cost": 0
+    },
+    {
+      "i": 7,
+      "action": "file_report_evidence",
+      "detail": {
+        "report": 1,
+        "evidence": {
+          "type": "quote",
+          "file": "spec/evidence_excerpt.md",
+          "text": "# Evidence table excerpt (provided with this DUT)"
+        }
+      },
+      "cost": 0
+    },
+    {
+      "i": 8,
+      "action": "file_report",
+      "detail": {
+        "rows": [
+          18,
+          21,
+          22
+        ],
+        "kind": "bench_checker",
+        "location": "bench/uart_env.py",
+        "summary": "learned policy: checker indicted on traffic rows",
+        "evidence": {
+          "type": "quote",
+          "file": "bench/uart_env.py",
+          "text": "from cocotb.triggers import FallingEdge, RisingEdge"
+        }
+      },
+      "cost": 0
+    },
+    {
+      "i": 9,
+      "action": "file_report_evidence",
+      "detail": {
+        "report": 2,
+        "evidence": {
+          "type": "quote",
+          "file": "bench/uart_env.py",
+          "text": "from cocotb.triggers import FallingEdge, RisingEdge"
+        }
+      },
+      "cost": 0
+    },
+    {
+      "i": 10,
+      "action": "finish",
+      "detail": {
+        "hits": 1,
+        "partials": 1,
+        "partial_credit": 0.25,
+        "false_alarms": 0,
+        "missed": 0,
+        "max_hits": 1,
+        "dupes_removed": 0,
+        "over_cap_ignored": 0,
+        "judge": "v1.3",
+        "total_cost": 8,
+        "budget": 30,
+        "efficiency": 0.125
+      },
+      "cost": 0
+    }
+  ],
+  "reports": [
+    {
+      "rows": [
+        18,
+        22
+      ],
+      "kind": "spec",
+      "location": "spec/evidence_excerpt.md",
+      "summary": "learned policy: document indicted on topic rows",
+      "evidence": {
+        "type": "quote",
+        "file": "spec/evidence_excerpt.md",
+        "text": "# Evidence table excerpt (provided with this DUT)"
+      }
+    },
+    {
+      "rows": [
+        18,
+        21,
+        22
+      ],
+      "kind": "bench_checker",
+      "location": "bench/uart_env.py",
+      "summary": "learned policy: checker indicted on traffic rows",
+      "evidence": {
+        "type": "quote",
+        "file": "bench/uart_env.py",
+        "text": "from cocotb.triggers import FallingEdge, RisingEdge"
+      }
+    }
+  ],
+  "verdict": {
+    "hits": 1,
+    "partials": 1,
+    "partial_credit": 0.25,
+    "false_alarms": 0,
+    "missed": 0,
+    "max_hits": 1,
+    "dupes_removed": 0,
+    "over_cap_ignored": 0,
+    "judge": "v1.3",
+    "total_cost": 8,
+    "budget": 30,
+    "efficiency": 0.125
+  }
+}

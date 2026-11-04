@@ -1,0 +1,50 @@
+[
+  {
+    "test": "C1",
+    "check": "receiver core detects the bad-parity frame (waveform witness)",
+    "expected": true,
+    "observed": false,
+    "passed": false,
+    "note": ""
+  },
+  {
+    "test": "C1",
+    "check": "bad-parity byte itself is received",
+    "expected": "0x37",
+    "observed": "0x00000037",
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "C1",
+    "check": "sticky parity flag in the RX register after the bad frame",
+    "expected": "0 (RTL truth; Step 3 expected 1)",
+    "observed": 0,
+    "passed": true,
+    "note": "FINDING: o_parity_err clears in the strobe cycle, capture always samples 0"
+  },
+  {
+    "test": "C1",
+    "check": "no error detected for a good-parity frame",
+    "expected": false,
+    "observed": true,
+    "passed": false,
+    "note": ""
+  },
+  {
+    "test": "C1",
+    "check": "good-parity byte received",
+    "expected": "0x37",
+    "observed": "0x00000037",
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "C1",
+    "check": "clear commands execute; flag remains 0 and data path is sane",
+    "expected": "perr=0, empty=1",
+    "observed": "perr=0, empty=1",
+    "passed": true,
+    "note": "the clear ladder itself is unverifiable - the flag never sets (row 22)"
+  }
+]

@@ -1,0 +1,100 @@
+{
+  "learned14@world_13@budget_30": {
+    "config": "learned14",
+    "world": "13",
+    "budget": 30,
+    "verdict": {
+      "hits": 1,
+      "partials": 0,
+      "partial_credit": 0.0,
+      "false_alarms": 0,
+      "missed": 0,
+      "max_hits": 1,
+      "dupes_removed": 0,
+      "over_cap_ignored": 0,
+      "judge": "v1.3",
+      "total_cost": 9,
+      "budget": 30,
+      "efficiency": 0.1111111111111111
+    },
+    "info": {
+      "strategy": "learned14",
+      "ran": [
+        "B1",
+        "B2",
+        "B3",
+        "B7"
+      ],
+      "spec_read": false,
+      "env_read": true,
+      "gate_rejections": 0
+    },
+    "seconds": 10.8,
+    "offline_match": "offline-match OK"
+  },
+  "learned14@world_15@budget_30": {
+    "config": "learned14",
+    "world": "15",
+    "budget": 30,
+    "verdict": {
+      "hits": 1,
+      "partials": 1,
+      "partial_credit": 0.25,
+      "false_alarms": 0,
+      "missed": 0,
+      "max_hits": 1,
+      "dupes_removed": 0,
+      "over_cap_ignored": 0,
+      "judge": "v1.3",
+      "total_cost": 8,
+      "budget": 30,
+      "efficiency": 0.125
+    },
+    "info": {
+      "strategy": "learned14",
+      "ran": [
+        "C1",
+        "C5"
+      ],
+      "spec_read": true,
+      "env_read": true,
+      "gate_rejections": 0
+    },
+    "seconds": 4.3,
+    "offline_match": "offline-match OK"
+  },
+  "learned14@world_04@budget_30": {
+    "config": "learned14",
+    "world": "04",
+    "budget": 30,
+    "verdict": {
+      "hits": 1,
+      "partials": 5,
+      "partial_credit": 0.9375,
+      "false_alarms": 0,
+      "missed": 0,
+      "max_hits": 1,
+      "dupes_removed": 0,
+      "over_cap_ignored": 0,
+      "judge": "v1.3",
+      "total_cost": 11,
+      "budget": 30,
+      "efficiency": 0.09090909090909091
+    },
+    "info": {
+      "strategy": "learned14",
+      "ran": [
+        "B1",
+        "B2",
+        "B6",
+        "B7",
+        "B8"
+      ],
+      "spec_read": false,
+      "env_read": true,
+      "gate_rejections": 0
+    },
+    "seconds": 14.4,
+    "offline_match": "offline-match OK"
+  }
+}

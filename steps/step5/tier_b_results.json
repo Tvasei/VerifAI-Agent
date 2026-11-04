@@ -1,0 +1,986 @@
+[
+  {
+    "test": "B1",
+    "check": "scoreboard rejects a deliberately wrong expectation",
+    "expected": true,
+    "observed": true,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B1",
+    "check": "byte 0 arrives in RX",
+    "expected": true,
+    "observed": true,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B1",
+    "check": "scoreboard order match byte 0 (0x00)",
+    "expected": true,
+    "observed": true,
+    "passed": true,
+    "note": "rx_read=0x00 raw=0x00000000"
+  },
+  {
+    "test": "B1",
+    "check": "byte 1 arrives in RX",
+    "expected": true,
+    "observed": true,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B1",
+    "check": "scoreboard order match byte 1 (0xff)",
+    "expected": true,
+    "observed": true,
+    "passed": true,
+    "note": "rx_read=0xff raw=0x000000ff"
+  },
+  {
+    "test": "B1",
+    "check": "byte 2 arrives in RX",
+    "expected": true,
+    "observed": true,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B1",
+    "check": "scoreboard order match byte 2 (0x55)",
+    "expected": true,
+    "observed": true,
+    "passed": true,
+    "note": "rx_read=0x55 raw=0x00000055"
+  },
+  {
+    "test": "B1",
+    "check": "byte 3 arrives in RX",
+    "expected": true,
+    "observed": true,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B1",
+    "check": "scoreboard order match byte 3 (0xaa)",
+    "expected": true,
+    "observed": true,
+    "passed": true,
+    "note": "rx_read=0xaa raw=0x000000aa"
+  },
+  {
+    "test": "B1",
+    "check": "byte 4 arrives in RX",
+    "expected": true,
+    "observed": true,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B1",
+    "check": "scoreboard order match byte 4 (0x01)",
+    "expected": true,
+    "observed": true,
+    "passed": true,
+    "note": "rx_read=0x01 raw=0x00000001"
+  },
+  {
+    "test": "B1",
+    "check": "byte 5 arrives in RX",
+    "expected": true,
+    "observed": true,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B1",
+    "check": "scoreboard order match byte 5 (0x80)",
+    "expected": true,
+    "observed": true,
+    "passed": true,
+    "note": "rx_read=0x80 raw=0x00000080"
+  },
+  {
+    "test": "B1",
+    "check": "byte 6 arrives in RX",
+    "expected": true,
+    "observed": true,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B1",
+    "check": "scoreboard order match byte 6 (0x3c)",
+    "expected": true,
+    "observed": true,
+    "passed": true,
+    "note": "rx_read=0x3c raw=0x0000003c"
+  },
+  {
+    "test": "B1",
+    "check": "wire frame count",
+    "expected": 7,
+    "observed": 7,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B1",
+    "check": "wire frame 0 carries 0x00 in default format",
+    "expected": true,
+    "observed": true,
+    "passed": true,
+    "note": "decoded=0x00 bits=[0, 0, 0, 0, 0, 0, 0, 0, 0, 1]"
+  },
+  {
+    "test": "B1",
+    "check": "wire frame 1 carries 0xff in default format",
+    "expected": true,
+    "observed": true,
+    "passed": true,
+    "note": "decoded=0xff bits=[0, 1, 1, 1, 1, 1, 1, 1, 1, 1]"
+  },
+  {
+    "test": "B1",
+    "check": "wire frame 2 carries 0x55 in default format",
+    "expected": true,
+    "observed": true,
+    "passed": true,
+    "note": "decoded=0x55 bits=[0, 1, 0, 1, 0, 1, 0, 1, 0, 1]"
+  },
+  {
+    "test": "B1",
+    "check": "wire frame 3 carries 0xaa in default format",
+    "expected": true,
+    "observed": true,
+    "passed": true,
+    "note": "decoded=0xaa bits=[0, 0, 1, 0, 1, 0, 1, 0, 1, 1]"
+  },
+  {
+    "test": "B1",
+    "check": "wire frame 4 carries 0x01 in default format",
+    "expected": true,
+    "observed": true,
+    "passed": true,
+    "note": "decoded=0x01 bits=[0, 1, 0, 0, 0, 0, 0, 0, 0, 1]"
+  },
+  {
+    "test": "B1",
+    "check": "wire frame 5 carries 0x80 in default format",
+    "expected": true,
+    "observed": true,
+    "passed": true,
+    "note": "decoded=0x80 bits=[0, 0, 0, 0, 0, 0, 0, 0, 1, 1]"
+  },
+  {
+    "test": "B1",
+    "check": "wire frame 6 carries 0x3c in default format",
+    "expected": true,
+    "observed": true,
+    "passed": true,
+    "note": "decoded=0x3c bits=[0, 0, 0, 1, 1, 1, 1, 0, 0, 1]"
+  },
+  {
+    "test": "B2",
+    "check": "RX count after 5 arrivals",
+    "expected": 5,
+    "observed": 5,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B2",
+    "check": "RX count after read 1",
+    "expected": 4,
+    "observed": 4,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B2",
+    "check": "RX count after read 2",
+    "expected": 3,
+    "observed": 3,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B2",
+    "check": "RX count after read 3",
+    "expected": 2,
+    "observed": 2,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B2",
+    "check": "RX count after read 4",
+    "expected": 1,
+    "observed": 1,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B2",
+    "check": "RX count after read 5",
+    "expected": 0,
+    "observed": 0,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B2",
+    "check": "TX free count baseline (golden)",
+    "expected": "-",
+    "observed": 15,
+    "passed": true,
+    "note": "golden capture"
+  },
+  {
+    "test": "B2",
+    "check": "TX free after queueing 3 (Step 3 rule as written)",
+    "expected": 12,
+    "observed": 13,
+    "passed": false,
+    "note": "the first byte moves straight into the transmitter shifter, which the FIFO counter does not count"
+  },
+  {
+    "test": "B2",
+    "check": "TX free after queueing 3 (shifter-corrected)",
+    "expected": 13,
+    "observed": 13,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B2",
+    "check": "TX free after byte 1 leaves",
+    "expected": 13,
+    "observed": 13,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B2",
+    "check": "TX free after byte 2 leaves",
+    "expected": 14,
+    "observed": 14,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B2",
+    "check": "TX free after byte 3 leaves",
+    "expected": 15,
+    "observed": 15,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B3",
+    "check": "RX half flag at count 1",
+    "expected": 0,
+    "observed": 0,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B3",
+    "check": "RX half flag at count 2",
+    "expected": 0,
+    "observed": 0,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B3",
+    "check": "RX half flag at count 3",
+    "expected": 0,
+    "observed": 0,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B3",
+    "check": "RX half flag at count 4",
+    "expected": 0,
+    "observed": 0,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B3",
+    "check": "RX half flag at count 5",
+    "expected": 0,
+    "observed": 0,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B3",
+    "check": "RX half flag at count 6",
+    "expected": 0,
+    "observed": 0,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B3",
+    "check": "RX half flag at count 7",
+    "expected": 0,
+    "observed": 0,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B3",
+    "check": "RX half flag at count 8",
+    "expected": 1,
+    "observed": 1,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B3",
+    "check": "RX half flag at count 9",
+    "expected": 1,
+    "observed": 1,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B3",
+    "check": "RX half flag at count 10",
+    "expected": 1,
+    "observed": 1,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B3",
+    "check": "RX half flag after drain to 9",
+    "expected": 1,
+    "observed": 1,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B3",
+    "check": "RX half flag after drain to 8",
+    "expected": 1,
+    "observed": 1,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B3",
+    "check": "RX half flag after drain to 7",
+    "expected": 0,
+    "observed": 0,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B3",
+    "check": "RX half flag after drain to 6",
+    "expected": 0,
+    "observed": 0,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B3",
+    "check": "RX half flag after drain to 5",
+    "expected": 0,
+    "observed": 0,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B3",
+    "check": "RX half flag after drain to 4",
+    "expected": 0,
+    "observed": 0,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B3",
+    "check": "RX half flag after drain to 3",
+    "expected": 0,
+    "observed": 0,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B3",
+    "check": "RX half flag after drain to 2",
+    "expected": 0,
+    "observed": 0,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B3",
+    "check": "RX half flag after drain to 1",
+    "expected": 0,
+    "observed": 0,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B3",
+    "check": "RX half flag after drain to 0",
+    "expected": 0,
+    "observed": 0,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B3",
+    "check": "TX windows agree at queue 1 (half)",
+    "expected": true,
+    "observed": true,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B3",
+    "check": "TX windows agree at queue 1 (space)",
+    "expected": true,
+    "observed": true,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B3",
+    "check": "TX windows agree at queue 2 (half)",
+    "expected": true,
+    "observed": true,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B3",
+    "check": "TX windows agree at queue 2 (space)",
+    "expected": true,
+    "observed": true,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B3",
+    "check": "TX windows agree at queue 3 (half)",
+    "expected": true,
+    "observed": true,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B3",
+    "check": "TX windows agree at queue 3 (space)",
+    "expected": true,
+    "observed": true,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B3",
+    "check": "TX windows agree at queue 4 (half)",
+    "expected": true,
+    "observed": true,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B3",
+    "check": "TX windows agree at queue 4 (space)",
+    "expected": true,
+    "observed": true,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B3",
+    "check": "TX windows agree at queue 5 (half)",
+    "expected": true,
+    "observed": true,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B3",
+    "check": "TX windows agree at queue 5 (space)",
+    "expected": true,
+    "observed": true,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B3",
+    "check": "TX windows agree at queue 6 (half)",
+    "expected": true,
+    "observed": true,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B3",
+    "check": "TX windows agree at queue 6 (space)",
+    "expected": true,
+    "observed": true,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B3",
+    "check": "TX windows agree at queue 7 (half)",
+    "expected": true,
+    "observed": true,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B3",
+    "check": "TX windows agree at queue 7 (space)",
+    "expected": true,
+    "observed": true,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B3",
+    "check": "TX windows agree at queue 8 (half)",
+    "expected": true,
+    "observed": true,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B3",
+    "check": "TX windows agree at queue 8 (space)",
+    "expected": true,
+    "observed": true,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B3",
+    "check": "TX windows agree at queue 9 (half)",
+    "expected": true,
+    "observed": true,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B3",
+    "check": "TX windows agree at queue 9 (space)",
+    "expected": true,
+    "observed": true,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B3",
+    "check": "TX windows agree at queue 10 (half)",
+    "expected": true,
+    "observed": true,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B3",
+    "check": "TX windows agree at queue 10 (space)",
+    "expected": true,
+    "observed": true,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B3",
+    "check": "TX half flag flips exactly once, at the 8/9 boundary",
+    "expected": "[9]",
+    "observed": "[9]",
+    "passed": true,
+    "note": "flag polarity recorded as observed from the RTL encoding"
+  },
+  {
+    "test": "B4",
+    "check": "space flag (FIFO window) at queue 15",
+    "expected": 1,
+    "observed": 1,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B4",
+    "check": "space flag (TX window) at queue 15",
+    "expected": 1,
+    "observed": 1,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B4",
+    "check": "free counter at queue 15",
+    "expected": 1,
+    "observed": 1,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B4",
+    "check": "space flag (FIFO window) at queue 16",
+    "expected": 0,
+    "observed": 0,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B4",
+    "check": "space flag (TX window) at queue 16",
+    "expected": 0,
+    "observed": 0,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B4",
+    "check": "free counter at queue 16",
+    "expected": 0,
+    "observed": 0,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B4",
+    "check": "no overflow error while queueing 16",
+    "expected": "[]",
+    "observed": "[]",
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B4",
+    "check": "space returns after first byte leaves (FIFO window)",
+    "expected": 1,
+    "observed": 1,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B4",
+    "check": "space returns after first byte leaves (TX window)",
+    "expected": 1,
+    "observed": 1,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B5",
+    "check": "echo during transmission, probe 1",
+    "expected": "0xa5",
+    "observed": "0x000000a5",
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B5",
+    "check": "activity during transmission, probe 1",
+    "expected": 1,
+    "observed": 1,
+    "passed": true,
+    "note": "busy=1 while a frame is on the wire, formula value is 1"
+  },
+  {
+    "test": "B5",
+    "check": "echo during transmission, probe 2",
+    "expected": "0xa5",
+    "observed": "0x000000a5",
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B5",
+    "check": "activity during transmission, probe 2",
+    "expected": 1,
+    "observed": 1,
+    "passed": true,
+    "note": "busy=1 while a frame is on the wire, formula value is 1"
+  },
+  {
+    "test": "B5",
+    "check": "echo during transmission, probe 3",
+    "expected": "0xa5",
+    "observed": "0x000000a5",
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B5",
+    "check": "activity during transmission, probe 3",
+    "expected": 1,
+    "observed": 1,
+    "passed": true,
+    "note": "busy=1 while a frame is on the wire, formula value is 1"
+  },
+  {
+    "test": "B5",
+    "check": "activity after drain matches formula (busy=0, so activity == space)",
+    "expected": 1,
+    "observed": 1,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B5",
+    "check": "echo after drain, Step 3 rule as written (expects 0)",
+    "expected": "0x00",
+    "observed": "0x000000a5",
+    "passed": false,
+    "note": "Step 4 finding: echo mirrors the last bus byte while space is available, so the RTL-derived expectation is 0xa5"
+  },
+  {
+    "test": "B5",
+    "check": "echo after drain, RTL-derived expectation (last bus byte)",
+    "expected": "0xa5",
+    "observed": "0x000000a5",
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B6",
+    "check": "bit period at divisor 16",
+    "expected": 16,
+    "observed": "[16, 16, 16, 16]...",
+    "passed": true,
+    "note": "all spacings=[16, 16, 16, 16, 16, 16, 16, 16, 16]"
+  },
+  {
+    "test": "B6",
+    "check": "bit period at divisor 64",
+    "expected": 64,
+    "observed": "[64, 64, 64, 64]...",
+    "passed": true,
+    "note": "all spacings=[64, 64, 64, 64, 64, 64, 64, 64, 64]"
+  },
+  {
+    "test": "B6",
+    "check": "bit period at divisor 256",
+    "expected": 256,
+    "observed": "[256, 256, 256, 256]...",
+    "passed": true,
+    "note": "all spacings=[256, 256, 256, 256, 256, 256, 256, 256, 256]"
+  },
+  {
+    "test": "B7",
+    "check": "parity bit with bit24=1 for 0x01 (RTL formula)",
+    "expected": 0,
+    "observed": 0,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B7",
+    "check": "parity bit with bit24=1 for 0x03 (RTL formula)",
+    "expected": 1,
+    "observed": 1,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B7",
+    "check": "parity bit with bit24=0 for 0x01 (RTL formula)",
+    "expected": 1,
+    "observed": 1,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B7",
+    "check": "parity bit with bit24=0 for 0x03 (RTL formula)",
+    "expected": 0,
+    "observed": 0,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B7",
+    "check": "header label for bit24 vs RTL formula",
+    "expected": "inverted (header says bit24=1 is even; RTL makes it odd)",
+    "observed": "inverted (observed on the wire for 0x01 and 0x03)",
+    "passed": true,
+    "note": "spec-vs-RTL mismatch; implementation self-consistent"
+  },
+  {
+    "test": "B7",
+    "check": "frame period with parity on (11 bit-times)",
+    "expected": 176,
+    "observed": 176,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B7",
+    "check": "fixed parity bit (mark) for 0x00",
+    "expected": 1,
+    "observed": 1,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B7",
+    "check": "fixed parity bit (mark) for 0xff",
+    "expected": 1,
+    "observed": 1,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B7",
+    "check": "fixed parity bit (mark) for 0x55",
+    "expected": 1,
+    "observed": 1,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B7",
+    "check": "good-parity frame received, data byte",
+    "expected": "0x37",
+    "observed": "0x00000037",
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B7",
+    "check": "good-parity frame: RX parity-error bit stays 0",
+    "expected": 0,
+    "observed": 0,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B8",
+    "check": "frame period, one stop bit",
+    "expected": 160,
+    "observed": 160,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B8",
+    "check": "frame period, two stop bits",
+    "expected": 176,
+    "observed": 176,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B8",
+    "check": "stop region grows by exactly one bit-time",
+    "expected": 16,
+    "observed": 16,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B8",
+    "check": "frame period at 7 data bits",
+    "expected": 144,
+    "observed": 144,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B8",
+    "check": "received byte at 7 data bits keeps low bits only",
+    "expected": "0x0000007f",
+    "observed": "0x0000007f",
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B8",
+    "check": "frame period at 6 data bits",
+    "expected": 128,
+    "observed": 128,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B8",
+    "check": "received byte at 6 data bits keeps low bits only",
+    "expected": "0x0000003f",
+    "observed": "0x0000003f",
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B8",
+    "check": "frame period at 5 data bits",
+    "expected": 112,
+    "observed": 112,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B8",
+    "check": "received byte at 5 data bits keeps low bits only",
+    "expected": "0x0000001f",
+    "observed": "0x0000001f",
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B9",
+    "check": "0x00 frame, low phase: TX line report bit",
+    "expected": 0,
+    "observed": 0,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B9",
+    "check": "0x00 frame, low phase: RX line report bit",
+    "expected": 0,
+    "observed": 0,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B9",
+    "check": "after 0x00 frame, idle: TX line report bit",
+    "expected": 1,
+    "observed": 1,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B9",
+    "check": "after 0x00 frame, idle: RX line report bit",
+    "expected": 1,
+    "observed": 1,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B9",
+    "check": "0xFF frame, high phase: TX line report bit",
+    "expected": 1,
+    "observed": 1,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B9",
+    "check": "0xFF frame, high phase: RX line report bit",
+    "expected": 1,
+    "observed": 1,
+    "passed": true,
+    "note": ""
+  }
+]

@@ -1,0 +1,90 @@
+[
+  {
+    "test": "B7",
+    "check": "parity bit with bit24=1 for 0x01 (RTL formula)",
+    "expected": 0,
+    "observed": 1,
+    "passed": false,
+    "note": ""
+  },
+  {
+    "test": "B7",
+    "check": "parity bit with bit24=1 for 0x03 (RTL formula)",
+    "expected": 1,
+    "observed": 1,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B7",
+    "check": "parity bit with bit24=0 for 0x01 (RTL formula)",
+    "expected": 1,
+    "observed": 1,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B7",
+    "check": "parity bit with bit24=0 for 0x03 (RTL formula)",
+    "expected": 0,
+    "observed": 1,
+    "passed": false,
+    "note": ""
+  },
+  {
+    "test": "B7",
+    "check": "header label for bit24 vs RTL formula",
+    "expected": "inverted (header says bit24=1 is even; RTL makes it odd)",
+    "observed": "inverted (observed on the wire for 0x01 and 0x03)",
+    "passed": true,
+    "note": "spec-vs-RTL mismatch; implementation self-consistent"
+  },
+  {
+    "test": "B7",
+    "check": "frame period with parity on (11 bit-times)",
+    "expected": 176,
+    "observed": 208,
+    "passed": false,
+    "note": ""
+  },
+  {
+    "test": "B7",
+    "check": "fixed parity bit (mark) for 0x00",
+    "expected": 1,
+    "observed": 1,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B7",
+    "check": "fixed parity bit (mark) for 0xff",
+    "expected": 1,
+    "observed": 1,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B7",
+    "check": "fixed parity bit (mark) for 0x55",
+    "expected": 1,
+    "observed": 1,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B7",
+    "check": "good-parity frame received, data byte",
+    "expected": "0x37",
+    "observed": "0x00000037",
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B7",
+    "check": "good-parity frame: RX parity-error bit stays 0",
+    "expected": 0,
+    "observed": 0,
+    "passed": true,
+    "note": ""
+  }
+]

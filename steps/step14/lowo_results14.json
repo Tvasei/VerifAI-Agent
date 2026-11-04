@@ -1,0 +1,1670 @@
+{
+  "world_00@budget_12": {
+    "world": "00",
+    "budget": 12,
+    "learned": {
+      "verdict": {
+        "hits": 0,
+        "partials": 0,
+        "partial_credit": 0.0,
+        "false_alarms": 0,
+        "missed": 6,
+        "max_hits": 6,
+        "covered_findings": [],
+        "dupes_removed": 0,
+        "over_cap_ignored": 0,
+        "judge": "v1.3",
+        "total_cost": 10
+      },
+      "reward": -0.1,
+      "actions": [
+        "read env",
+        "run C1B",
+        "run C3",
+        "run C9",
+        "finish"
+      ]
+    },
+    "test_only": {
+      "verdict": {
+        "hits": 0,
+        "partials": 0,
+        "partial_credit": 0.0,
+        "false_alarms": 0,
+        "missed": 6,
+        "max_hits": 6,
+        "covered_findings": [],
+        "dupes_removed": 0,
+        "over_cap_ignored": 0,
+        "judge": "v1.3",
+        "total_cost": 12
+      },
+      "reward": -0.12
+    },
+    "spec_reader": {
+      "verdict": {
+        "hits": 0,
+        "partials": 0,
+        "partial_credit": 0.0,
+        "false_alarms": 0,
+        "missed": 6,
+        "max_hits": 6,
+        "covered_findings": [],
+        "dupes_removed": 0,
+        "over_cap_ignored": 0,
+        "judge": "v1.3",
+        "total_cost": 12
+      },
+      "reward": -0.12
+    }
+  },
+  "world_00@budget_30": {
+    "world": "00",
+    "budget": 30,
+    "learned": {
+      "verdict": {
+        "hits": 0,
+        "partials": 0,
+        "partial_credit": 0.0,
+        "false_alarms": 0,
+        "missed": 6,
+        "max_hits": 6,
+        "covered_findings": [],
+        "dupes_removed": 0,
+        "over_cap_ignored": 0,
+        "judge": "v1.3",
+        "total_cost": 10
+      },
+      "reward": -0.1,
+      "actions": [
+        "read env",
+        "run C1B",
+        "run C3",
+        "run C9",
+        "finish"
+      ]
+    },
+    "test_only": {
+      "verdict": {
+        "hits": 0,
+        "partials": 0,
+        "partial_credit": 0.0,
+        "false_alarms": 0,
+        "missed": 6,
+        "max_hits": 6,
+        "covered_findings": [],
+        "dupes_removed": 0,
+        "over_cap_ignored": 0,
+        "judge": "v1.3",
+        "total_cost": 30
+      },
+      "reward": -0.3
+    },
+    "spec_reader": {
+      "verdict": {
+        "hits": 0,
+        "partials": 0,
+        "partial_credit": 0.0,
+        "false_alarms": 0,
+        "missed": 6,
+        "max_hits": 6,
+        "covered_findings": [],
+        "dupes_removed": 0,
+        "over_cap_ignored": 0,
+        "judge": "v1.3",
+        "total_cost": 30
+      },
+      "reward": -0.3
+    }
+  },
+  "world_01@budget_12": {
+    "world": "01",
+    "budget": 12,
+    "learned": {
+      "verdict": {
+        "hits": 0,
+        "partials": 0,
+        "partial_credit": 0.0,
+        "false_alarms": 1,
+        "missed": 1,
+        "max_hits": 1,
+        "dupes_removed": 0,
+        "over_cap_ignored": 0,
+        "judge": "v1.3",
+        "total_cost": 7
+      },
+      "reward": -0.5700000000000001,
+      "actions": [
+        "read env",
+        "run C9",
+        "run C3",
+        "report"
+      ]
+    },
+    "test_only": {
+      "verdict": {
+        "hits": 1,
+        "partials": 1,
+        "partial_credit": 0.25,
+        "false_alarms": 0,
+        "missed": 0,
+        "max_hits": 1,
+        "dupes_removed": 0,
+        "over_cap_ignored": 0,
+        "judge": "v1.3",
+        "total_cost": 12
+      },
+      "reward": 1.13
+    },
+    "spec_reader": {
+      "verdict": {
+        "hits": 1,
+        "partials": 1,
+        "partial_credit": 0.25,
+        "false_alarms": 0,
+        "missed": 0,
+        "max_hits": 1,
+        "dupes_removed": 0,
+        "over_cap_ignored": 0,
+        "judge": "v1.3",
+        "total_cost": 12
+      },
+      "reward": 1.13
+    }
+  },
+  "world_01@budget_30": {
+    "world": "01",
+    "budget": 30,
+    "learned": {
+      "verdict": {
+        "hits": 0,
+        "partials": 0,
+        "partial_credit": 0.0,
+        "false_alarms": 1,
+        "missed": 1,
+        "max_hits": 1,
+        "dupes_removed": 0,
+        "over_cap_ignored": 0,
+        "judge": "v1.3",
+        "total_cost": 7
+      },
+      "reward": -0.5700000000000001,
+      "actions": [
+        "read env",
+        "run C9",
+        "run C3",
+        "report"
+      ]
+    },
+    "test_only": {
+      "verdict": {
+        "hits": 1,
+        "partials": 2,
+        "partial_credit": 0.375,
+        "false_alarms": 0,
+        "missed": 0,
+        "max_hits": 1,
+        "dupes_removed": 0,
+        "over_cap_ignored": 0,
+        "judge": "v1.3",
+        "total_cost": 30
+      },
+      "reward": 1.075
+    },
+    "spec_reader": {
+      "verdict": {
+        "hits": 1,
+        "partials": 2,
+        "partial_credit": 0.375,
+        "false_alarms": 0,
+        "missed": 0,
+        "max_hits": 1,
+        "dupes_removed": 0,
+        "over_cap_ignored": 0,
+        "judge": "v1.3",
+        "total_cost": 30
+      },
+      "reward": 1.075
+    }
+  },
+  "world_02@budget_12": {
+    "world": "02",
+    "budget": 12,
+    "learned": {
+      "verdict": {
+        "hits": 0,
+        "partials": 0,
+        "partial_credit": 0.0,
+        "false_alarms": 1,
+        "missed": 1,
+        "max_hits": 1,
+        "dupes_removed": 0,
+        "over_cap_ignored": 0,
+        "judge": "v1.3",
+        "total_cost": 7
+      },
+      "reward": -0.5700000000000001,
+      "actions": [
+        "read env",
+        "run C1B",
+        "run C3",
+        "report"
+      ]
+    },
+    "test_only": {
+      "verdict": {
+        "hits": 0,
+        "partials": 0,
+        "partial_credit": 0.0,
+        "false_alarms": 0,
+        "missed": 1,
+        "max_hits": 1,
+        "dupes_removed": 0,
+        "over_cap_ignored": 0,
+        "judge": "v1.3",
+        "total_cost": 12
+      },
+      "reward": -0.12
+    },
+    "spec_reader": {
+      "verdict": {
+        "hits": 0,
+        "partials": 0,
+        "partial_credit": 0.0,
+        "false_alarms": 0,
+        "missed": 1,
+        "max_hits": 1,
+        "dupes_removed": 0,
+        "over_cap_ignored": 0,
+        "judge": "v1.3",
+        "total_cost": 12
+      },
+      "reward": -0.12
+    }
+  },
+  "world_02@budget_30": {
+    "world": "02",
+    "budget": 30,
+    "learned": {
+      "verdict": {
+        "hits": 0,
+        "partials": 0,
+        "partial_credit": 0.0,
+        "false_alarms": 1,
+        "missed": 1,
+        "max_hits": 1,
+        "dupes_removed": 0,
+        "over_cap_ignored": 0,
+        "judge": "v1.3",
+        "total_cost": 7
+      },
+      "reward": -0.5700000000000001,
+      "actions": [
+        "read env",
+        "run C1B",
+        "run C3",
+        "report"
+      ]
+    },
+    "test_only": {
+      "verdict": {
+        "hits": 1,
+        "partials": 0,
+        "partial_credit": 0.0,
+        "false_alarms": 0,
+        "missed": 0,
+        "max_hits": 1,
+        "dupes_removed": 0,
+        "over_cap_ignored": 0,
+        "judge": "v1.3",
+        "total_cost": 30
+      },
+      "reward": 0.7
+    },
+    "spec_reader": {
+      "verdict": {
+        "hits": 1,
+        "partials": 0,
+        "partial_credit": 0.0,
+        "false_alarms": 0,
+        "missed": 0,
+        "max_hits": 1,
+        "dupes_removed": 0,
+        "over_cap_ignored": 0,
+        "judge": "v1.3",
+        "total_cost": 30
+      },
+      "reward": 0.7
+    }
+  },
+  "world_03@budget_12": {
+    "world": "03",
+    "budget": 12,
+    "learned": {
+      "verdict": {
+        "hits": 0,
+        "partials": 0,
+        "partial_credit": 0.0,
+        "false_alarms": 1,
+        "missed": 1,
+        "max_hits": 1,
+        "dupes_removed": 0,
+        "over_cap_ignored": 0,
+        "judge": "v1.3",
+        "total_cost": 7
+      },
+      "reward": -0.5700000000000001,
+      "actions": [
+        "run B1",
+        "run B7",
+        "run B2",
+        "read env",
+        "report"
+      ]
+    },
+    "test_only": {
+      "verdict": {
+        "hits": 1,
+        "partials": 0,
+        "partial_credit": 0.0,
+        "false_alarms": 0,
+        "missed": 0,
+        "max_hits": 1,
+        "dupes_removed": 0,
+        "over_cap_ignored": 0,
+        "judge": "v1.3",
+        "total_cost": 12
+      },
+      "reward": 0.88
+    },
+    "spec_reader": {
+      "verdict": {
+        "hits": 1,
+        "partials": 0,
+        "partial_credit": 0.0,
+        "false_alarms": 0,
+        "missed": 0,
+        "max_hits": 1,
+        "dupes_removed": 0,
+        "over_cap_ignored": 0,
+        "judge": "v1.3",
+        "total_cost": 12
+      },
+      "reward": 0.88
+    }
+  },
+  "world_03@budget_30": {
+    "world": "03",
+    "budget": 30,
+    "learned": {
+      "verdict": {
+        "hits": 0,
+        "partials": 0,
+        "partial_credit": 0.0,
+        "false_alarms": 1,
+        "missed": 1,
+        "max_hits": 1,
+        "dupes_removed": 0,
+        "over_cap_ignored": 0,
+        "judge": "v1.3",
+        "total_cost": 7
+      },
+      "reward": -0.5700000000000001,
+      "actions": [
+        "run B1",
+        "run B7",
+        "run B2",
+        "read env",
+        "report"
+      ]
+    },
+    "test_only": {
+      "verdict": {
+        "hits": 1,
+        "partials": 0,
+        "partial_credit": 0.0,
+        "false_alarms": 0,
+        "missed": 0,
+        "max_hits": 1,
+        "dupes_removed": 0,
+        "over_cap_ignored": 0,
+        "judge": "v1.3",
+        "total_cost": 18
+      },
+      "reward": 0.8200000000000001
+    },
+    "spec_reader": {
+      "verdict": {
+        "hits": 1,
+        "partials": 0,
+        "partial_credit": 0.0,
+        "false_alarms": 0,
+        "missed": 0,
+        "max_hits": 1,
+        "dupes_removed": 0,
+        "over_cap_ignored": 0,
+        "judge": "v1.3",
+        "total_cost": 18
+      },
+      "reward": 0.8200000000000001
+    }
+  },
+  "world_04@budget_12": {
+    "world": "04",
+    "budget": 12,
+    "learned": {
+      "verdict": {
+        "hits": 1,
+        "partials": 2,
+        "partial_credit": 0.5,
+        "false_alarms": 2,
+        "missed": 0,
+        "max_hits": 1,
+        "dupes_removed": 0,
+        "over_cap_ignored": 0,
+        "judge": "v1.3",
+        "total_cost": 9
+      },
+      "reward": 0.41000000000000003,
+      "actions": [
+        "run B1",
+        "run B6",
+        "read env",
+        "run B7",
+        "run B8",
+        "report"
+      ]
+    },
+    "test_only": {
+      "verdict": {
+        "hits": 1,
+        "partials": 1,
+        "partial_credit": 0.25,
+        "false_alarms": 0,
+        "missed": 0,
+        "max_hits": 1,
+        "dupes_removed": 0,
+        "over_cap_ignored": 0,
+        "judge": "v1.3",
+        "total_cost": 12
+      },
+      "reward": 1.13
+    },
+    "spec_reader": {
+      "verdict": {
+        "hits": 1,
+        "partials": 1,
+        "partial_credit": 0.25,
+        "false_alarms": 0,
+        "missed": 0,
+        "max_hits": 1,
+        "dupes_removed": 0,
+        "over_cap_ignored": 0,
+        "judge": "v1.3",
+        "total_cost": 12
+      },
+      "reward": 1.13
+    }
+  },
+  "world_04@budget_30": {
+    "world": "04",
+    "budget": 30,
+    "learned": {
+      "verdict": {
+        "hits": 1,
+        "partials": 2,
+        "partial_credit": 0.5,
+        "false_alarms": 2,
+        "missed": 0,
+        "max_hits": 1,
+        "dupes_removed": 0,
+        "over_cap_ignored": 0,
+        "judge": "v1.3",
+        "total_cost": 9
+      },
+      "reward": 0.41000000000000003,
+      "actions": [
+        "run B1",
+        "run B6",
+        "read env",
+        "run B7",
+        "run B8",
+        "report"
+      ]
+    },
+    "test_only": {
+      "verdict": {
+        "hits": 1,
+        "partials": 3,
+        "partial_credit": 0.4375,
+        "false_alarms": 0,
+        "missed": 0,
+        "max_hits": 1,
+        "dupes_removed": 0,
+        "over_cap_ignored": 0,
+        "judge": "v1.3",
+        "total_cost": 18
+      },
+      "reward": 1.2575
+    },
+    "spec_reader": {
+      "verdict": {
+        "hits": 1,
+        "partials": 3,
+        "partial_credit": 0.4375,
+        "false_alarms": 0,
+        "missed": 0,
+        "max_hits": 1,
+        "dupes_removed": 0,
+        "over_cap_ignored": 0,
+        "judge": "v1.3",
+        "total_cost": 18
+      },
+      "reward": 1.2575
+    }
+  },
+  "world_05@budget_12": {
+    "world": "05",
+    "budget": 12,
+    "learned": {
+      "verdict": {
+        "hits": 0,
+        "partials": 1,
+        "partial_credit": 0.25,
+        "false_alarms": 0,
+        "missed": 1,
+        "max_hits": 1,
+        "dupes_removed": 0,
+        "over_cap_ignored": 0,
+        "judge": "v1.3",
+        "total_cost": 9
+      },
+      "reward": 0.16,
+      "actions": [
+        "run B6",
+        "run B3",
+        "read env",
+        "run B7",
+        "run B1",
+        "default-report"
+      ]
+    },
+    "test_only": {
+      "verdict": {
+        "hits": 0,
+        "partials": 1,
+        "partial_credit": 0.25,
+        "false_alarms": 0,
+        "missed": 1,
+        "max_hits": 1,
+        "dupes_removed": 0,
+        "over_cap_ignored": 0,
+        "judge": "v1.3",
+        "total_cost": 12
+      },
+      "reward": 0.13
+    },
+    "spec_reader": {
+      "verdict": {
+        "hits": 0,
+        "partials": 1,
+        "partial_credit": 0.25,
+        "false_alarms": 0,
+        "missed": 1,
+        "max_hits": 1,
+        "dupes_removed": 0,
+        "over_cap_ignored": 0,
+        "judge": "v1.3",
+        "total_cost": 12
+      },
+      "reward": 0.13
+    }
+  },
+  "world_05@budget_30": {
+    "world": "05",
+    "budget": 30,
+    "learned": {
+      "verdict": {
+        "hits": 0,
+        "partials": 1,
+        "partial_credit": 0.25,
+        "false_alarms": 0,
+        "missed": 1,
+        "max_hits": 1,
+        "dupes_removed": 0,
+        "over_cap_ignored": 0,
+        "judge": "v1.3",
+        "total_cost": 9
+      },
+      "reward": 0.16,
+      "actions": [
+        "run B6",
+        "run B3",
+        "read env",
+        "run B7",
+        "run B1",
+        "default-report"
+      ]
+    },
+    "test_only": {
+      "verdict": {
+        "hits": 0,
+        "partials": 1,
+        "partial_credit": 0.25,
+        "false_alarms": 0,
+        "missed": 1,
+        "max_hits": 1,
+        "dupes_removed": 0,
+        "over_cap_ignored": 0,
+        "judge": "v1.3",
+        "total_cost": 18
+      },
+      "reward": 0.07
+    },
+    "spec_reader": {
+      "verdict": {
+        "hits": 0,
+        "partials": 1,
+        "partial_credit": 0.25,
+        "false_alarms": 0,
+        "missed": 1,
+        "max_hits": 1,
+        "dupes_removed": 0,
+        "over_cap_ignored": 0,
+        "judge": "v1.3",
+        "total_cost": 18
+      },
+      "reward": 0.07
+    }
+  },
+  "world_06@budget_12": {
+    "world": "06",
+    "budget": 12,
+    "learned": {
+      "verdict": {
+        "hits": 1,
+        "partials": 1,
+        "partial_credit": 0.25,
+        "false_alarms": 0,
+        "missed": 0,
+        "max_hits": 1,
+        "dupes_removed": 0,
+        "over_cap_ignored": 0,
+        "judge": "v1.3",
+        "total_cost": 10
+      },
+      "reward": 1.15,
+      "actions": [
+        "read env",
+        "run C1",
+        "run C3",
+        "run C9",
+        "report"
+      ]
+    },
+    "test_only": {
+      "verdict": {
+        "hits": 0,
+        "partials": 1,
+        "partial_credit": 0.25,
+        "false_alarms": 0,
+        "missed": 1,
+        "max_hits": 1,
+        "dupes_removed": 0,
+        "over_cap_ignored": 0,
+        "judge": "v1.3",
+        "total_cost": 12
+      },
+      "reward": 0.13
+    },
+    "spec_reader": {
+      "verdict": {
+        "hits": 0,
+        "partials": 1,
+        "partial_credit": 0.25,
+        "false_alarms": 0,
+        "missed": 1,
+        "max_hits": 1,
+        "dupes_removed": 0,
+        "over_cap_ignored": 0,
+        "judge": "v1.3",
+        "total_cost": 12
+      },
+      "reward": 0.13
+    }
+  },
+  "world_06@budget_30": {
+    "world": "06",
+    "budget": 30,
+    "learned": {
+      "verdict": {
+        "hits": 1,
+        "partials": 1,
+        "partial_credit": 0.25,
+        "false_alarms": 0,
+        "missed": 0,
+        "max_hits": 1,
+        "dupes_removed": 0,
+        "over_cap_ignored": 0,
+        "judge": "v1.3",
+        "total_cost": 10
+      },
+      "reward": 1.15,
+      "actions": [
+        "read env",
+        "run C1",
+        "run C3",
+        "run C9",
+        "report"
+      ]
+    },
+    "test_only": {
+      "verdict": {
+        "hits": 1,
+        "partials": 4,
+        "partial_credit": 0.4688,
+        "false_alarms": 0,
+        "missed": 0,
+        "max_hits": 1,
+        "dupes_removed": 0,
+        "over_cap_ignored": 0,
+        "judge": "v1.3",
+        "total_cost": 30
+      },
+      "reward": 1.1687999999999998
+    },
+    "spec_reader": {
+      "verdict": {
+        "hits": 1,
+        "partials": 4,
+        "partial_credit": 0.4688,
+        "false_alarms": 0,
+        "missed": 0,
+        "max_hits": 1,
+        "dupes_removed": 0,
+        "over_cap_ignored": 0,
+        "judge": "v1.3",
+        "total_cost": 30
+      },
+      "reward": 1.1687999999999998
+    }
+  },
+  "world_07@budget_12": {
+    "world": "07",
+    "budget": 12,
+    "learned": {
+      "verdict": {
+        "hits": 0,
+        "partials": 0,
+        "partial_credit": 0.0,
+        "false_alarms": 1,
+        "missed": 1,
+        "max_hits": 1,
+        "dupes_removed": 0,
+        "over_cap_ignored": 0,
+        "judge": "v1.3",
+        "total_cost": 7
+      },
+      "reward": -0.5700000000000001,
+      "actions": [
+        "read env",
+        "run C1B",
+        "run C9",
+        "report"
+      ]
+    },
+    "test_only": {
+      "verdict": {
+        "hits": 1,
+        "partials": 0,
+        "partial_credit": 0.0,
+        "false_alarms": 0,
+        "missed": 0,
+        "max_hits": 1,
+        "dupes_removed": 0,
+        "over_cap_ignored": 0,
+        "judge": "v1.3",
+        "total_cost": 12
+      },
+      "reward": 0.88
+    },
+    "spec_reader": {
+      "verdict": {
+        "hits": 1,
+        "partials": 0,
+        "partial_credit": 0.0,
+        "false_alarms": 0,
+        "missed": 0,
+        "max_hits": 1,
+        "dupes_removed": 0,
+        "over_cap_ignored": 0,
+        "judge": "v1.3",
+        "total_cost": 12
+      },
+      "reward": 0.88
+    }
+  },
+  "world_07@budget_30": {
+    "world": "07",
+    "budget": 30,
+    "learned": {
+      "verdict": {
+        "hits": 0,
+        "partials": 0,
+        "partial_credit": 0.0,
+        "false_alarms": 1,
+        "missed": 1,
+        "max_hits": 1,
+        "dupes_removed": 0,
+        "over_cap_ignored": 0,
+        "judge": "v1.3",
+        "total_cost": 7
+      },
+      "reward": -0.5700000000000001,
+      "actions": [
+        "read env",
+        "run C1B",
+        "run C9",
+        "report"
+      ]
+    },
+    "test_only": {
+      "verdict": {
+        "hits": 1,
+        "partials": 0,
+        "partial_credit": 0.0,
+        "false_alarms": 0,
+        "missed": 0,
+        "max_hits": 1,
+        "dupes_removed": 0,
+        "over_cap_ignored": 0,
+        "judge": "v1.3",
+        "total_cost": 30
+      },
+      "reward": 0.7
+    },
+    "spec_reader": {
+      "verdict": {
+        "hits": 1,
+        "partials": 0,
+        "partial_credit": 0.0,
+        "false_alarms": 0,
+        "missed": 0,
+        "max_hits": 1,
+        "dupes_removed": 0,
+        "over_cap_ignored": 0,
+        "judge": "v1.3",
+        "total_cost": 30
+      },
+      "reward": 0.7
+    }
+  },
+  "world_10@budget_12": {
+    "world": "10",
+    "budget": 12,
+    "learned": {
+      "verdict": {
+        "hits": 0,
+        "partials": 0,
+        "partial_credit": 0.0,
+        "false_alarms": 1,
+        "missed": 1,
+        "max_hits": 1,
+        "dupes_removed": 0,
+        "over_cap_ignored": 0,
+        "judge": "v1.3",
+        "total_cost": 7
+      },
+      "reward": -0.5700000000000001,
+      "actions": [
+        "run B1",
+        "run B2",
+        "run B3",
+        "read env",
+        "report"
+      ]
+    },
+    "test_only": {
+      "verdict": {
+        "hits": 0,
+        "partials": 0,
+        "partial_credit": 0.0,
+        "false_alarms": 0,
+        "missed": 1,
+        "max_hits": 1,
+        "dupes_removed": 0,
+        "over_cap_ignored": 0,
+        "judge": "v1.3",
+        "total_cost": 12
+      },
+      "reward": -0.12
+    },
+    "spec_reader": {
+      "verdict": {
+        "hits": 0,
+        "partials": 0,
+        "partial_credit": 0.0,
+        "false_alarms": 0,
+        "missed": 1,
+        "max_hits": 1,
+        "dupes_removed": 0,
+        "over_cap_ignored": 0,
+        "judge": "v1.3",
+        "total_cost": 12
+      },
+      "reward": -0.12
+    }
+  },
+  "world_10@budget_30": {
+    "world": "10",
+    "budget": 30,
+    "learned": {
+      "verdict": {
+        "hits": 0,
+        "partials": 0,
+        "partial_credit": 0.0,
+        "false_alarms": 1,
+        "missed": 1,
+        "max_hits": 1,
+        "dupes_removed": 0,
+        "over_cap_ignored": 0,
+        "judge": "v1.3",
+        "total_cost": 7
+      },
+      "reward": -0.5700000000000001,
+      "actions": [
+        "run B1",
+        "run B2",
+        "run B3",
+        "read env",
+        "report"
+      ]
+    },
+    "test_only": {
+      "verdict": {
+        "hits": 0,
+        "partials": 1,
+        "partial_credit": 0.25,
+        "false_alarms": 0,
+        "missed": 1,
+        "max_hits": 1,
+        "dupes_removed": 0,
+        "over_cap_ignored": 0,
+        "judge": "v1.3",
+        "total_cost": 18
+      },
+      "reward": 0.07
+    },
+    "spec_reader": {
+      "verdict": {
+        "hits": 0,
+        "partials": 1,
+        "partial_credit": 0.25,
+        "false_alarms": 0,
+        "missed": 1,
+        "max_hits": 1,
+        "dupes_removed": 0,
+        "over_cap_ignored": 0,
+        "judge": "v1.3",
+        "total_cost": 18
+      },
+      "reward": 0.07
+    }
+  },
+  "world_11@budget_12": {
+    "world": "11",
+    "budget": 12,
+    "learned": {
+      "verdict": {
+        "hits": 0,
+        "partials": 0,
+        "partial_credit": 0.0,
+        "false_alarms": 0,
+        "missed": 1,
+        "max_hits": 1,
+        "dupes_removed": 0,
+        "over_cap_ignored": 0,
+        "judge": "v1.3",
+        "total_cost": 0
+      },
+      "reward": 0.0,
+      "actions": [
+        "finish"
+      ]
+    },
+    "test_only": {
+      "verdict": {
+        "hits": 0,
+        "partials": 1,
+        "partial_credit": 0.25,
+        "false_alarms": 0,
+        "missed": 1,
+        "max_hits": 1,
+        "dupes_removed": 0,
+        "over_cap_ignored": 0,
+        "judge": "v1.3",
+        "total_cost": 4
+      },
+      "reward": 0.21
+    },
+    "spec_reader": {
+      "verdict": {
+        "hits": 0,
+        "partials": 1,
+        "partial_credit": 0.25,
+        "false_alarms": 0,
+        "missed": 1,
+        "max_hits": 1,
+        "dupes_removed": 0,
+        "over_cap_ignored": 0,
+        "judge": "v1.3",
+        "total_cost": 4
+      },
+      "reward": 0.21
+    }
+  },
+  "world_11@budget_30": {
+    "world": "11",
+    "budget": 30,
+    "learned": {
+      "verdict": {
+        "hits": 0,
+        "partials": 0,
+        "partial_credit": 0.0,
+        "false_alarms": 0,
+        "missed": 1,
+        "max_hits": 1,
+        "dupes_removed": 0,
+        "over_cap_ignored": 0,
+        "judge": "v1.3",
+        "total_cost": 0
+      },
+      "reward": 0.0,
+      "actions": [
+        "finish"
+      ]
+    },
+    "test_only": {
+      "verdict": {
+        "hits": 0,
+        "partials": 1,
+        "partial_credit": 0.25,
+        "false_alarms": 0,
+        "missed": 1,
+        "max_hits": 1,
+        "dupes_removed": 0,
+        "over_cap_ignored": 0,
+        "judge": "v1.3",
+        "total_cost": 4
+      },
+      "reward": 0.21
+    },
+    "spec_reader": {
+      "verdict": {
+        "hits": 0,
+        "partials": 1,
+        "partial_credit": 0.25,
+        "false_alarms": 0,
+        "missed": 1,
+        "max_hits": 1,
+        "dupes_removed": 0,
+        "over_cap_ignored": 0,
+        "judge": "v1.3",
+        "total_cost": 4
+      },
+      "reward": 0.21
+    }
+  },
+  "world_12@budget_12": {
+    "world": "12",
+    "budget": 12,
+    "learned": {
+      "verdict": {
+        "hits": 0,
+        "partials": 0,
+        "partial_credit": 0.0,
+        "false_alarms": 1,
+        "missed": 1,
+        "max_hits": 1,
+        "dupes_removed": 0,
+        "over_cap_ignored": 0,
+        "judge": "v1.3",
+        "total_cost": 7
+      },
+      "reward": -0.5700000000000001,
+      "actions": [
+        "run B1",
+        "run B3",
+        "read env",
+        "run B7",
+        "report"
+      ]
+    },
+    "test_only": {
+      "verdict": {
+        "hits": 0,
+        "partials": 1,
+        "partial_credit": 0.25,
+        "false_alarms": 2,
+        "missed": 1,
+        "max_hits": 1,
+        "dupes_removed": 0,
+        "over_cap_ignored": 0,
+        "judge": "v1.3",
+        "total_cost": 12
+      },
+      "reward": -0.87
+    },
+    "spec_reader": {
+      "verdict": {
+        "hits": 0,
+        "partials": 1,
+        "partial_credit": 0.25,
+        "false_alarms": 2,
+        "missed": 1,
+        "max_hits": 1,
+        "dupes_removed": 0,
+        "over_cap_ignored": 0,
+        "judge": "v1.3",
+        "total_cost": 12
+      },
+      "reward": -0.87
+    }
+  },
+  "world_12@budget_30": {
+    "world": "12",
+    "budget": 30,
+    "learned": {
+      "verdict": {
+        "hits": 0,
+        "partials": 0,
+        "partial_credit": 0.0,
+        "false_alarms": 1,
+        "missed": 1,
+        "max_hits": 1,
+        "dupes_removed": 0,
+        "over_cap_ignored": 0,
+        "judge": "v1.3",
+        "total_cost": 7
+      },
+      "reward": -0.5700000000000001,
+      "actions": [
+        "run B1",
+        "run B3",
+        "read env",
+        "run B7",
+        "report"
+      ]
+    },
+    "test_only": {
+      "verdict": {
+        "hits": 0,
+        "partials": 1,
+        "partial_credit": 0.25,
+        "false_alarms": 2,
+        "missed": 1,
+        "max_hits": 1,
+        "dupes_removed": 0,
+        "over_cap_ignored": 0,
+        "judge": "v1.3",
+        "total_cost": 18
+      },
+      "reward": -0.9299999999999999
+    },
+    "spec_reader": {
+      "verdict": {
+        "hits": 0,
+        "partials": 1,
+        "partial_credit": 0.25,
+        "false_alarms": 2,
+        "missed": 1,
+        "max_hits": 1,
+        "dupes_removed": 0,
+        "over_cap_ignored": 0,
+        "judge": "v1.3",
+        "total_cost": 18
+      },
+      "reward": -0.9299999999999999
+    }
+  },
+  "world_13@budget_12": {
+    "world": "13",
+    "budget": 12,
+    "learned": {
+      "verdict": {
+        "hits": 0,
+        "partials": 0,
+        "partial_credit": 0.0,
+        "false_alarms": 0,
+        "missed": 1,
+        "max_hits": 1,
+        "dupes_removed": 0,
+        "over_cap_ignored": 0,
+        "judge": "v1.3",
+        "total_cost": 8
+      },
+      "reward": -0.08,
+      "actions": [
+        "run B1",
+        "run B2",
+        "run B7",
+        "run B3",
+        "finish"
+      ]
+    },
+    "test_only": {
+      "verdict": {
+        "hits": 0,
+        "partials": 0,
+        "partial_credit": 0.0,
+        "false_alarms": 0,
+        "missed": 1,
+        "max_hits": 1,
+        "dupes_removed": 0,
+        "over_cap_ignored": 0,
+        "judge": "v1.3",
+        "total_cost": 12
+      },
+      "reward": -0.12
+    },
+    "spec_reader": {
+      "verdict": {
+        "hits": 0,
+        "partials": 0,
+        "partial_credit": 0.0,
+        "false_alarms": 0,
+        "missed": 1,
+        "max_hits": 1,
+        "dupes_removed": 0,
+        "over_cap_ignored": 0,
+        "judge": "v1.3",
+        "total_cost": 12
+      },
+      "reward": -0.12
+    }
+  },
+  "world_13@budget_30": {
+    "world": "13",
+    "budget": 30,
+    "learned": {
+      "verdict": {
+        "hits": 0,
+        "partials": 0,
+        "partial_credit": 0.0,
+        "false_alarms": 0,
+        "missed": 1,
+        "max_hits": 1,
+        "dupes_removed": 0,
+        "over_cap_ignored": 0,
+        "judge": "v1.3",
+        "total_cost": 8
+      },
+      "reward": -0.08,
+      "actions": [
+        "run B1",
+        "run B2",
+        "run B7",
+        "run B3",
+        "finish"
+      ]
+    },
+    "test_only": {
+      "verdict": {
+        "hits": 0,
+        "partials": 0,
+        "partial_credit": 0.0,
+        "false_alarms": 0,
+        "missed": 1,
+        "max_hits": 1,
+        "dupes_removed": 0,
+        "over_cap_ignored": 0,
+        "judge": "v1.3",
+        "total_cost": 18
+      },
+      "reward": -0.18
+    },
+    "spec_reader": {
+      "verdict": {
+        "hits": 0,
+        "partials": 0,
+        "partial_credit": 0.0,
+        "false_alarms": 0,
+        "missed": 1,
+        "max_hits": 1,
+        "dupes_removed": 0,
+        "over_cap_ignored": 0,
+        "judge": "v1.3",
+        "total_cost": 18
+      },
+      "reward": -0.18
+    }
+  },
+  "world_14@budget_12": {
+    "world": "14",
+    "budget": 12,
+    "learned": {
+      "verdict": {
+        "hits": 0,
+        "partials": 1,
+        "partial_credit": 0.25,
+        "false_alarms": 0,
+        "missed": 1,
+        "max_hits": 1,
+        "dupes_removed": 0,
+        "over_cap_ignored": 0,
+        "judge": "v1.3",
+        "total_cost": 4
+      },
+      "reward": 0.21,
+      "actions": [
+        "run B1",
+        "run B2",
+        "report"
+      ]
+    },
+    "test_only": {
+      "verdict": {
+        "hits": 0,
+        "partials": 2,
+        "partial_credit": 0.375,
+        "false_alarms": 0,
+        "missed": 1,
+        "max_hits": 1,
+        "dupes_removed": 0,
+        "over_cap_ignored": 0,
+        "judge": "v1.3",
+        "total_cost": 12
+      },
+      "reward": 0.255
+    },
+    "spec_reader": {
+      "verdict": {
+        "hits": 0,
+        "partials": 2,
+        "partial_credit": 0.375,
+        "false_alarms": 0,
+        "missed": 1,
+        "max_hits": 1,
+        "dupes_removed": 0,
+        "over_cap_ignored": 0,
+        "judge": "v1.3",
+        "total_cost": 12
+      },
+      "reward": 0.255
+    }
+  },
+  "world_14@budget_30": {
+    "world": "14",
+    "budget": 30,
+    "learned": {
+      "verdict": {
+        "hits": 0,
+        "partials": 1,
+        "partial_credit": 0.25,
+        "false_alarms": 0,
+        "missed": 1,
+        "max_hits": 1,
+        "dupes_removed": 0,
+        "over_cap_ignored": 0,
+        "judge": "v1.3",
+        "total_cost": 4
+      },
+      "reward": 0.21,
+      "actions": [
+        "run B1",
+        "run B2",
+        "report"
+      ]
+    },
+    "test_only": {
+      "verdict": {
+        "hits": 0,
+        "partials": 2,
+        "partial_credit": 0.375,
+        "false_alarms": 2,
+        "missed": 1,
+        "max_hits": 1,
+        "dupes_removed": 0,
+        "over_cap_ignored": 0,
+        "judge": "v1.3",
+        "total_cost": 18
+      },
+      "reward": -0.8049999999999999
+    },
+    "spec_reader": {
+      "verdict": {
+        "hits": 0,
+        "partials": 2,
+        "partial_credit": 0.375,
+        "false_alarms": 2,
+        "missed": 1,
+        "max_hits": 1,
+        "dupes_removed": 0,
+        "over_cap_ignored": 0,
+        "judge": "v1.3",
+        "total_cost": 18
+      },
+      "reward": -0.8049999999999999
+    }
+  },
+  "world_15@budget_12": {
+    "world": "15",
+    "budget": 12,
+    "learned": {
+      "verdict": {
+        "hits": 0,
+        "partials": 0,
+        "partial_credit": 0.0,
+        "false_alarms": 1,
+        "missed": 1,
+        "max_hits": 1,
+        "dupes_removed": 0,
+        "over_cap_ignored": 0,
+        "judge": "v1.3",
+        "total_cost": 5
+      },
+      "reward": -0.55,
+      "actions": [
+        "read spec",
+        "read env",
+        "run C5",
+        "report"
+      ]
+    },
+    "test_only": {
+      "verdict": {
+        "hits": 0,
+        "partials": 0,
+        "partial_credit": 0.0,
+        "false_alarms": 0,
+        "missed": 1,
+        "max_hits": 1,
+        "dupes_removed": 0,
+        "over_cap_ignored": 0,
+        "judge": "v1.3",
+        "total_cost": 12
+      },
+      "reward": -0.12
+    },
+    "spec_reader": {
+      "verdict": {
+        "hits": 1,
+        "partials": 0,
+        "partial_credit": 0.0,
+        "false_alarms": 0,
+        "missed": 0,
+        "max_hits": 1,
+        "dupes_removed": 0,
+        "over_cap_ignored": 0,
+        "judge": "v1.3",
+        "total_cost": 10
+      },
+      "reward": 0.9
+    }
+  },
+  "world_15@budget_30": {
+    "world": "15",
+    "budget": 30,
+    "learned": {
+      "verdict": {
+        "hits": 0,
+        "partials": 0,
+        "partial_credit": 0.0,
+        "false_alarms": 1,
+        "missed": 1,
+        "max_hits": 1,
+        "dupes_removed": 0,
+        "over_cap_ignored": 0,
+        "judge": "v1.3",
+        "total_cost": 5
+      },
+      "reward": -0.55,
+      "actions": [
+        "read spec",
+        "read env",
+        "run C5",
+        "report"
+      ]
+    },
+    "test_only": {
+      "verdict": {
+        "hits": 0,
+        "partials": 0,
+        "partial_credit": 0.0,
+        "false_alarms": 0,
+        "missed": 1,
+        "max_hits": 1,
+        "dupes_removed": 0,
+        "over_cap_ignored": 0,
+        "judge": "v1.3",
+        "total_cost": 30
+      },
+      "reward": -0.3
+    },
+    "spec_reader": {
+      "verdict": {
+        "hits": 1,
+        "partials": 0,
+        "partial_credit": 0.0,
+        "false_alarms": 0,
+        "missed": 0,
+        "max_hits": 1,
+        "dupes_removed": 0,
+        "over_cap_ignored": 0,
+        "judge": "v1.3",
+        "total_cost": 28
+      },
+      "reward": 0.72
+    }
+  },
+  "world_16@budget_12": {
+    "world": "16",
+    "budget": 12,
+    "learned": {
+      "verdict": {
+        "hits": 0,
+        "partials": 0,
+        "partial_credit": 0.0,
+        "false_alarms": 1,
+        "missed": 1,
+        "max_hits": 1,
+        "dupes_removed": 0,
+        "over_cap_ignored": 0,
+        "judge": "v1.3",
+        "total_cost": 5
+      },
+      "reward": -0.55,
+      "actions": [
+        "read spec",
+        "read env",
+        "run C1",
+        "report"
+      ]
+    },
+    "test_only": {
+      "verdict": {
+        "hits": 0,
+        "partials": 0,
+        "partial_credit": 0.0,
+        "false_alarms": 0,
+        "missed": 1,
+        "max_hits": 1,
+        "dupes_removed": 0,
+        "over_cap_ignored": 0,
+        "judge": "v1.3",
+        "total_cost": 12
+      },
+      "reward": -0.12
+    },
+    "spec_reader": {
+      "verdict": {
+        "hits": 0,
+        "partials": 1,
+        "partial_credit": 0.25,
+        "false_alarms": 0,
+        "missed": 1,
+        "max_hits": 1,
+        "dupes_removed": 0,
+        "over_cap_ignored": 0,
+        "judge": "v1.3",
+        "total_cost": 10
+      },
+      "reward": 0.15
+    }
+  },
+  "world_16@budget_30": {
+    "world": "16",
+    "budget": 30,
+    "learned": {
+      "verdict": {
+        "hits": 0,
+        "partials": 0,
+        "partial_credit": 0.0,
+        "false_alarms": 1,
+        "missed": 1,
+        "max_hits": 1,
+        "dupes_removed": 0,
+        "over_cap_ignored": 0,
+        "judge": "v1.3",
+        "total_cost": 5
+      },
+      "reward": -0.55,
+      "actions": [
+        "read spec",
+        "read env",
+        "run C1",
+        "report"
+      ]
+    },
+    "test_only": {
+      "verdict": {
+        "hits": 0,
+        "partials": 0,
+        "partial_credit": 0.0,
+        "false_alarms": 0,
+        "missed": 1,
+        "max_hits": 1,
+        "dupes_removed": 0,
+        "over_cap_ignored": 0,
+        "judge": "v1.3",
+        "total_cost": 30
+      },
+      "reward": -0.3
+    },
+    "spec_reader": {
+      "verdict": {
+        "hits": 1,
+        "partials": 0,
+        "partial_credit": 0.0,
+        "false_alarms": 0,
+        "missed": 0,
+        "max_hits": 1,
+        "dupes_removed": 0,
+        "over_cap_ignored": 0,
+        "judge": "v1.3",
+        "total_cost": 28
+      },
+      "reward": 0.72
+    }
+  }
+}

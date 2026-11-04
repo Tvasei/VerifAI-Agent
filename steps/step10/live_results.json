@@ -1,0 +1,1454 @@
+{
+  "learned_12@world_00": {
+    "config": "learned_12",
+    "world": "00",
+    "verdict": {
+      "total_cost": 9,
+      "budget": 12,
+      "hits": 0,
+      "partials": 0,
+      "false_alarms": 0,
+      "missed": 6,
+      "max_hits": 6,
+      "covered_findings": [],
+      "efficiency": 0.0
+    },
+    "info": {
+      "strategy": "learned",
+      "ran": [
+        "C1B",
+        "C3",
+        "C9"
+      ],
+      "read": false
+    },
+    "seconds": 5.7,
+    "offline_match": "offline-match OK"
+  },
+  "learned_12@world_01": {
+    "config": "learned_12",
+    "world": "01",
+    "verdict": {
+      "total_cost": 12,
+      "budget": 12,
+      "hits": 1,
+      "partials": 3,
+      "false_alarms": 0,
+      "missed": 0,
+      "max_hits": 1,
+      "efficiency": 0.0833
+    },
+    "info": {
+      "strategy": "learned",
+      "ran": [
+        "C1",
+        "C1B",
+        "C2",
+        "C7"
+      ],
+      "read": false
+    },
+    "seconds": 8.0,
+    "offline_match": "offline-match OK"
+  },
+  "learned_12@world_02": {
+    "config": "learned_12",
+    "world": "02",
+    "verdict": {
+      "total_cost": 9,
+      "budget": 12,
+      "hits": 1,
+      "partials": 0,
+      "false_alarms": 0,
+      "missed": 0,
+      "max_hits": 1,
+      "efficiency": 0.1111
+    },
+    "info": {
+      "strategy": "learned",
+      "ran": [
+        "C1B",
+        "C3",
+        "C9"
+      ],
+      "read": false
+    },
+    "seconds": 6.2,
+    "offline_match": "offline-match OK"
+  },
+  "learned_12@world_03": {
+    "config": "learned_12",
+    "world": "03",
+    "verdict": {
+      "total_cost": 4,
+      "budget": 12,
+      "hits": 1,
+      "partials": 0,
+      "false_alarms": 0,
+      "missed": 0,
+      "max_hits": 1,
+      "efficiency": 0.25
+    },
+    "info": {
+      "strategy": "learned",
+      "ran": [
+        "B3",
+        "B6"
+      ],
+      "read": false
+    },
+    "seconds": 4.3,
+    "offline_match": "offline-match OK"
+  },
+  "learned_12@world_04": {
+    "config": "learned_12",
+    "world": "04",
+    "verdict": {
+      "total_cost": 10,
+      "budget": 12,
+      "hits": 1,
+      "partials": 4,
+      "false_alarms": 0,
+      "missed": 0,
+      "max_hits": 1,
+      "efficiency": 0.1
+    },
+    "info": {
+      "strategy": "learned",
+      "ran": [
+        "B1",
+        "B2",
+        "B6",
+        "B7",
+        "B8"
+      ],
+      "read": false
+    },
+    "seconds": 12.5,
+    "offline_match": "offline-match OK"
+  },
+  "learned_12@world_05": {
+    "config": "learned_12",
+    "world": "05",
+    "verdict": {
+      "total_cost": 6,
+      "budget": 12,
+      "hits": 0,
+      "partials": 1,
+      "false_alarms": 0,
+      "missed": 1,
+      "max_hits": 1,
+      "efficiency": 0.0
+    },
+    "info": {
+      "strategy": "learned",
+      "ran": [
+        "B1",
+        "B3",
+        "B6"
+      ],
+      "read": false
+    },
+    "seconds": 7.4,
+    "offline_match": "offline-match OK"
+  },
+  "learned_12@world_06": {
+    "config": "learned_12",
+    "world": "06",
+    "verdict": {
+      "total_cost": 12,
+      "budget": 12,
+      "hits": 1,
+      "partials": 2,
+      "false_alarms": 0,
+      "missed": 0,
+      "max_hits": 1,
+      "efficiency": 0.0833
+    },
+    "info": {
+      "strategy": "learned",
+      "ran": [
+        "C1",
+        "C1B",
+        "C4",
+        "C9"
+      ],
+      "read": false
+    },
+    "seconds": 155.2,
+    "offline_match": "offline-match OK"
+  },
+  "learned_12@world_07": {
+    "config": "learned_12",
+    "world": "07",
+    "verdict": {
+      "total_cost": 6,
+      "budget": 12,
+      "hits": 1,
+      "partials": 0,
+      "false_alarms": 0,
+      "missed": 0,
+      "max_hits": 1,
+      "efficiency": 0.1667
+    },
+    "info": {
+      "strategy": "learned",
+      "ran": [
+        "C1B",
+        "C3"
+      ],
+      "read": false
+    },
+    "seconds": 3.7,
+    "offline_match": "offline-match OK"
+  },
+  "learned_12@world_10": {
+    "config": "learned_12",
+    "world": "10",
+    "verdict": {
+      "total_cost": 8,
+      "budget": 12,
+      "hits": 1,
+      "partials": 0,
+      "false_alarms": 0,
+      "missed": 0,
+      "max_hits": 1,
+      "efficiency": 0.125
+    },
+    "info": {
+      "strategy": "learned",
+      "ran": [
+        "B1",
+        "B3",
+        "B6",
+        "B7"
+      ],
+      "read": false
+    },
+    "seconds": 8.0,
+    "offline_match": "offline-match OK"
+  },
+  "learned_12@world_11": {
+    "config": "learned_12",
+    "world": "11",
+    "verdict": {
+      "total_cost": 1,
+      "budget": 12,
+      "hits": 1,
+      "partials": 0,
+      "false_alarms": 0,
+      "missed": 0,
+      "max_hits": 1,
+      "efficiency": 1.0
+    },
+    "info": {
+      "strategy": "learned",
+      "ran": [
+        "A2"
+      ],
+      "read": false
+    },
+    "seconds": 1.7,
+    "offline_match": "offline-match OK"
+  },
+  "learned_12@world_12": {
+    "config": "learned_12",
+    "world": "12",
+    "verdict": {
+      "total_cost": 8,
+      "budget": 12,
+      "hits": 1,
+      "partials": 2,
+      "false_alarms": 0,
+      "missed": 0,
+      "max_hits": 1,
+      "efficiency": 0.125
+    },
+    "info": {
+      "strategy": "learned",
+      "ran": [
+        "B1",
+        "B2",
+        "B4",
+        "B6"
+      ],
+      "read": false
+    },
+    "seconds": 41.1,
+    "offline_match": "offline-match OK"
+  },
+  "learned_12@world_13": {
+    "config": "learned_12",
+    "world": "13",
+    "verdict": {
+      "total_cost": 8,
+      "budget": 12,
+      "hits": 0,
+      "partials": 0,
+      "false_alarms": 0,
+      "missed": 1,
+      "max_hits": 1,
+      "efficiency": 0.0
+    },
+    "info": {
+      "strategy": "learned",
+      "ran": [
+        "B1",
+        "B3",
+        "B6",
+        "B7"
+      ],
+      "read": false
+    },
+    "seconds": 8.4,
+    "offline_match": "offline-match OK"
+  },
+  "learned_12@world_14": {
+    "config": "learned_12",
+    "world": "14",
+    "verdict": {
+      "total_cost": 10,
+      "budget": 12,
+      "hits": 1,
+      "partials": 3,
+      "false_alarms": 0,
+      "missed": 0,
+      "max_hits": 1,
+      "efficiency": 0.1
+    },
+    "info": {
+      "strategy": "learned",
+      "ran": [
+        "B1",
+        "B2",
+        "B6",
+        "B7",
+        "B8"
+      ],
+      "read": false
+    },
+    "seconds": 10.7,
+    "offline_match": "offline-match OK"
+  },
+  "learned_12@world_15": {
+    "config": "learned_12",
+    "world": "15",
+    "verdict": {
+      "total_cost": 7,
+      "budget": 12,
+      "hits": 1,
+      "partials": 0,
+      "false_alarms": 0,
+      "missed": 0,
+      "max_hits": 1,
+      "efficiency": 0.1429
+    },
+    "info": {
+      "strategy": "learned",
+      "ran": [
+        "C1",
+        "C5"
+      ],
+      "read": true
+    },
+    "seconds": 4.0,
+    "offline_match": "offline-match OK"
+  },
+  "learned_12@world_16": {
+    "config": "learned_12",
+    "world": "16",
+    "verdict": {
+      "total_cost": 7,
+      "budget": 12,
+      "hits": 1,
+      "partials": 0,
+      "false_alarms": 0,
+      "missed": 0,
+      "max_hits": 1,
+      "efficiency": 0.1429
+    },
+    "info": {
+      "strategy": "learned",
+      "ran": [
+        "C1",
+        "C5"
+      ],
+      "read": true
+    },
+    "seconds": 3.8,
+    "offline_match": "offline-match OK"
+  },
+  "learned_30@world_00": {
+    "config": "learned_30",
+    "world": "00",
+    "verdict": {
+      "total_cost": 9,
+      "budget": 30,
+      "hits": 0,
+      "partials": 0,
+      "false_alarms": 0,
+      "missed": 6,
+      "max_hits": 6,
+      "covered_findings": [],
+      "efficiency": 0.0
+    },
+    "info": {
+      "strategy": "learned",
+      "ran": [
+        "C1B",
+        "C3",
+        "C9"
+      ],
+      "read": false
+    },
+    "seconds": 5.8,
+    "offline_match": "offline-match OK"
+  },
+  "learned_30@world_01": {
+    "config": "learned_30",
+    "world": "01",
+    "verdict": {
+      "total_cost": 12,
+      "budget": 30,
+      "hits": 1,
+      "partials": 3,
+      "false_alarms": 0,
+      "missed": 0,
+      "max_hits": 1,
+      "efficiency": 0.0833
+    },
+    "info": {
+      "strategy": "learned",
+      "ran": [
+        "C1",
+        "C1B",
+        "C2",
+        "C7"
+      ],
+      "read": false
+    },
+    "seconds": 7.0,
+    "offline_match": "offline-match OK"
+  },
+  "learned_30@world_02": {
+    "config": "learned_30",
+    "world": "02",
+    "verdict": {
+      "total_cost": 9,
+      "budget": 30,
+      "hits": 1,
+      "partials": 0,
+      "false_alarms": 0,
+      "missed": 0,
+      "max_hits": 1,
+      "efficiency": 0.1111
+    },
+    "info": {
+      "strategy": "learned",
+      "ran": [
+        "C1B",
+        "C3",
+        "C9"
+      ],
+      "read": false
+    },
+    "seconds": 5.3,
+    "offline_match": "offline-match OK"
+  },
+  "learned_30@world_03": {
+    "config": "learned_30",
+    "world": "03",
+    "verdict": {
+      "total_cost": 4,
+      "budget": 30,
+      "hits": 1,
+      "partials": 0,
+      "false_alarms": 0,
+      "missed": 0,
+      "max_hits": 1,
+      "efficiency": 0.25
+    },
+    "info": {
+      "strategy": "learned",
+      "ran": [
+        "B3",
+        "B6"
+      ],
+      "read": false
+    },
+    "seconds": 4.0,
+    "offline_match": "offline-match OK"
+  },
+  "learned_30@world_04": {
+    "config": "learned_30",
+    "world": "04",
+    "verdict": {
+      "total_cost": 10,
+      "budget": 30,
+      "hits": 1,
+      "partials": 4,
+      "false_alarms": 0,
+      "missed": 0,
+      "max_hits": 1,
+      "efficiency": 0.1
+    },
+    "info": {
+      "strategy": "learned",
+      "ran": [
+        "B1",
+        "B2",
+        "B6",
+        "B7",
+        "B8"
+      ],
+      "read": false
+    },
+    "seconds": 11.9,
+    "offline_match": "offline-match OK"
+  },
+  "learned_30@world_05": {
+    "config": "learned_30",
+    "world": "05",
+    "verdict": {
+      "total_cost": 6,
+      "budget": 30,
+      "hits": 0,
+      "partials": 1,
+      "false_alarms": 0,
+      "missed": 1,
+      "max_hits": 1,
+      "efficiency": 0.0
+    },
+    "info": {
+      "strategy": "learned",
+      "ran": [
+        "B1",
+        "B3",
+        "B6"
+      ],
+      "read": false
+    },
+    "seconds": 6.9,
+    "offline_match": "offline-match OK"
+  },
+  "learned_30@world_06": {
+    "config": "learned_30",
+    "world": "06",
+    "verdict": {
+      "total_cost": 18,
+      "budget": 30,
+      "hits": 1,
+      "partials": 4,
+      "false_alarms": 0,
+      "missed": 0,
+      "max_hits": 1,
+      "efficiency": 0.0556
+    },
+    "info": {
+      "strategy": "learned",
+      "ran": [
+        "C1",
+        "C1B",
+        "C4",
+        "C6",
+        "C8",
+        "C9"
+      ],
+      "read": false
+    },
+    "seconds": 341.7,
+    "offline_match": "offline-match OK"
+  },
+  "learned_30@world_07": {
+    "config": "learned_30",
+    "world": "07",
+    "verdict": {
+      "total_cost": 6,
+      "budget": 30,
+      "hits": 1,
+      "partials": 0,
+      "false_alarms": 0,
+      "missed": 0,
+      "max_hits": 1,
+      "efficiency": 0.1667
+    },
+    "info": {
+      "strategy": "learned",
+      "ran": [
+        "C1B",
+        "C3"
+      ],
+      "read": false
+    },
+    "seconds": 3.6,
+    "offline_match": "offline-match OK"
+  },
+  "learned_30@world_10": {
+    "config": "learned_30",
+    "world": "10",
+    "verdict": {
+      "total_cost": 8,
+      "budget": 30,
+      "hits": 1,
+      "partials": 0,
+      "false_alarms": 0,
+      "missed": 0,
+      "max_hits": 1,
+      "efficiency": 0.125
+    },
+    "info": {
+      "strategy": "learned",
+      "ran": [
+        "B1",
+        "B3",
+        "B6",
+        "B7"
+      ],
+      "read": false
+    },
+    "seconds": 8.2,
+    "offline_match": "offline-match OK"
+  },
+  "learned_30@world_11": {
+    "config": "learned_30",
+    "world": "11",
+    "verdict": {
+      "total_cost": 1,
+      "budget": 30,
+      "hits": 1,
+      "partials": 0,
+      "false_alarms": 0,
+      "missed": 0,
+      "max_hits": 1,
+      "efficiency": 1.0
+    },
+    "info": {
+      "strategy": "learned",
+      "ran": [
+        "A2"
+      ],
+      "read": false
+    },
+    "seconds": 1.8,
+    "offline_match": "offline-match OK"
+  },
+  "learned_30@world_12": {
+    "config": "learned_30",
+    "world": "12",
+    "verdict": {
+      "total_cost": 8,
+      "budget": 30,
+      "hits": 1,
+      "partials": 2,
+      "false_alarms": 0,
+      "missed": 0,
+      "max_hits": 1,
+      "efficiency": 0.125
+    },
+    "info": {
+      "strategy": "learned",
+      "ran": [
+        "B1",
+        "B2",
+        "B4",
+        "B6"
+      ],
+      "read": false
+    },
+    "seconds": 40.3,
+    "offline_match": "offline-match OK"
+  },
+  "learned_30@world_13": {
+    "config": "learned_30",
+    "world": "13",
+    "verdict": {
+      "total_cost": 8,
+      "budget": 30,
+      "hits": 0,
+      "partials": 0,
+      "false_alarms": 0,
+      "missed": 1,
+      "max_hits": 1,
+      "efficiency": 0.0
+    },
+    "info": {
+      "strategy": "learned",
+      "ran": [
+        "B1",
+        "B3",
+        "B6",
+        "B7"
+      ],
+      "read": false
+    },
+    "seconds": 8.0,
+    "offline_match": "offline-match OK"
+  },
+  "learned_30@world_14": {
+    "config": "learned_30",
+    "world": "14",
+    "verdict": {
+      "total_cost": 10,
+      "budget": 30,
+      "hits": 1,
+      "partials": 3,
+      "false_alarms": 0,
+      "missed": 0,
+      "max_hits": 1,
+      "efficiency": 0.1
+    },
+    "info": {
+      "strategy": "learned",
+      "ran": [
+        "B1",
+        "B2",
+        "B6",
+        "B7",
+        "B8"
+      ],
+      "read": false
+    },
+    "seconds": 10.7,
+    "offline_match": "offline-match OK"
+  },
+  "learned_30@world_15": {
+    "config": "learned_30",
+    "world": "15",
+    "verdict": {
+      "total_cost": 7,
+      "budget": 30,
+      "hits": 1,
+      "partials": 0,
+      "false_alarms": 0,
+      "missed": 0,
+      "max_hits": 1,
+      "efficiency": 0.1429
+    },
+    "info": {
+      "strategy": "learned",
+      "ran": [
+        "C1",
+        "C5"
+      ],
+      "read": true
+    },
+    "seconds": 3.8,
+    "offline_match": "offline-match OK"
+  },
+  "learned_30@world_16": {
+    "config": "learned_30",
+    "world": "16",
+    "verdict": {
+      "total_cost": 7,
+      "budget": 30,
+      "hits": 1,
+      "partials": 0,
+      "false_alarms": 0,
+      "missed": 0,
+      "max_hits": 1,
+      "efficiency": 0.1429
+    },
+    "info": {
+      "strategy": "learned",
+      "ran": [
+        "C1",
+        "C5"
+      ],
+      "read": true
+    },
+    "seconds": 3.8,
+    "offline_match": "offline-match OK"
+  },
+  "test_only_12@world_00": {
+    "config": "test_only_12",
+    "world": "00",
+    "verdict": {
+      "total_cost": 12,
+      "budget": 12,
+      "hits": 0,
+      "partials": 0,
+      "false_alarms": 0,
+      "missed": 6,
+      "max_hits": 6,
+      "covered_findings": [],
+      "efficiency": 0.0
+    },
+    "info": {
+      "strategy": "test_only",
+      "reports_from_tests": []
+    },
+    "seconds": 7.0,
+    "offline_match": ""
+  },
+  "test_only_12@world_01": {
+    "config": "test_only_12",
+    "world": "01",
+    "verdict": {
+      "total_cost": 12,
+      "budget": 12,
+      "hits": 1,
+      "partials": 1,
+      "false_alarms": 0,
+      "missed": 0,
+      "max_hits": 1,
+      "efficiency": 0.0833
+    },
+    "info": {
+      "strategy": "test_only",
+      "reports_from_tests": [
+        "C1",
+        "C1B",
+        "C2"
+      ]
+    },
+    "seconds": 7.4,
+    "offline_match": ""
+  },
+  "test_only_12@world_02": {
+    "config": "test_only_12",
+    "world": "02",
+    "verdict": {
+      "total_cost": 12,
+      "budget": 12,
+      "hits": 0,
+      "partials": 0,
+      "false_alarms": 0,
+      "missed": 1,
+      "max_hits": 1,
+      "efficiency": 0.0
+    },
+    "info": {
+      "strategy": "test_only",
+      "reports_from_tests": []
+    },
+    "seconds": 6.9,
+    "offline_match": ""
+  },
+  "test_only_12@world_03": {
+    "config": "test_only_12",
+    "world": "03",
+    "verdict": {
+      "total_cost": 12,
+      "budget": 12,
+      "hits": 1,
+      "partials": 0,
+      "false_alarms": 0,
+      "missed": 0,
+      "max_hits": 1,
+      "efficiency": 0.0833
+    },
+    "info": {
+      "strategy": "test_only",
+      "reports_from_tests": [
+        "B3"
+      ]
+    },
+    "seconds": 21.3,
+    "offline_match": ""
+  },
+  "test_only_12@world_04": {
+    "config": "test_only_12",
+    "world": "04",
+    "verdict": {
+      "total_cost": 12,
+      "budget": 12,
+      "hits": 1,
+      "partials": 1,
+      "false_alarms": 0,
+      "missed": 0,
+      "max_hits": 1,
+      "efficiency": 0.0833
+    },
+    "info": {
+      "strategy": "test_only",
+      "reports_from_tests": [
+        "B1",
+        "B2",
+        "B6"
+      ]
+    },
+    "seconds": 23.0,
+    "offline_match": ""
+  },
+  "test_only_12@world_05": {
+    "config": "test_only_12",
+    "world": "05",
+    "verdict": {
+      "total_cost": 12,
+      "budget": 12,
+      "hits": 0,
+      "partials": 1,
+      "false_alarms": 0,
+      "missed": 1,
+      "max_hits": 1,
+      "efficiency": 0.0
+    },
+    "info": {
+      "strategy": "test_only",
+      "reports_from_tests": [
+        "B1"
+      ]
+    },
+    "seconds": 22.1,
+    "offline_match": ""
+  },
+  "test_only_12@world_06": {
+    "config": "test_only_12",
+    "world": "06",
+    "verdict": {
+      "total_cost": 12,
+      "budget": 12,
+      "hits": 0,
+      "partials": 1,
+      "false_alarms": 0,
+      "missed": 1,
+      "max_hits": 1,
+      "efficiency": 0.0
+    },
+    "info": {
+      "strategy": "test_only",
+      "reports_from_tests": [
+        "C1B"
+      ]
+    },
+    "seconds": 150.5,
+    "offline_match": ""
+  },
+  "test_only_12@world_07": {
+    "config": "test_only_12",
+    "world": "07",
+    "verdict": {
+      "total_cost": 12,
+      "budget": 12,
+      "hits": 1,
+      "partials": 0,
+      "false_alarms": 0,
+      "missed": 0,
+      "max_hits": 1,
+      "efficiency": 0.0833
+    },
+    "info": {
+      "strategy": "test_only",
+      "reports_from_tests": [
+        "C3"
+      ]
+    },
+    "seconds": 7.9,
+    "offline_match": ""
+  },
+  "test_only_12@world_10": {
+    "config": "test_only_12",
+    "world": "10",
+    "verdict": {
+      "total_cost": 12,
+      "budget": 12,
+      "hits": 0,
+      "partials": 0,
+      "false_alarms": 0,
+      "missed": 1,
+      "max_hits": 1,
+      "efficiency": 0.0
+    },
+    "info": {
+      "strategy": "test_only",
+      "reports_from_tests": []
+    },
+    "seconds": 21.3,
+    "offline_match": ""
+  },
+  "test_only_12@world_11": {
+    "config": "test_only_12",
+    "world": "11",
+    "verdict": {
+      "total_cost": 4,
+      "budget": 12,
+      "hits": 0,
+      "partials": 1,
+      "false_alarms": 0,
+      "missed": 1,
+      "max_hits": 1,
+      "efficiency": 0.0
+    },
+    "info": {
+      "strategy": "test_only",
+      "reports_from_tests": [
+        "A2"
+      ]
+    },
+    "seconds": 6.8,
+    "offline_match": ""
+  },
+  "test_only_12@world_12": {
+    "config": "test_only_12",
+    "world": "12",
+    "verdict": {
+      "total_cost": 12,
+      "budget": 12,
+      "hits": 0,
+      "partials": 1,
+      "false_alarms": 2,
+      "missed": 1,
+      "max_hits": 1,
+      "efficiency": 0.0
+    },
+    "info": {
+      "strategy": "test_only",
+      "reports_from_tests": [
+        "B2",
+        "B4",
+        "B6"
+      ]
+    },
+    "seconds": 48.1,
+    "offline_match": ""
+  },
+  "test_only_12@world_13": {
+    "config": "test_only_12",
+    "world": "13",
+    "verdict": {
+      "total_cost": 12,
+      "budget": 12,
+      "hits": 0,
+      "partials": 0,
+      "false_alarms": 0,
+      "missed": 1,
+      "max_hits": 1,
+      "efficiency": 0.0
+    },
+    "info": {
+      "strategy": "test_only",
+      "reports_from_tests": []
+    },
+    "seconds": 27.8,
+    "offline_match": ""
+  },
+  "test_only_12@world_14": {
+    "config": "test_only_12",
+    "world": "14",
+    "verdict": {
+      "total_cost": 12,
+      "budget": 12,
+      "hits": 0,
+      "partials": 2,
+      "false_alarms": 0,
+      "missed": 1,
+      "max_hits": 1,
+      "efficiency": 0.0
+    },
+    "info": {
+      "strategy": "test_only",
+      "reports_from_tests": [
+        "B1",
+        "B6"
+      ]
+    },
+    "seconds": 21.0,
+    "offline_match": ""
+  },
+  "test_only_12@world_15": {
+    "config": "test_only_12",
+    "world": "15",
+    "verdict": {
+      "total_cost": 12,
+      "budget": 12,
+      "hits": 0,
+      "partials": 0,
+      "false_alarms": 0,
+      "missed": 1,
+      "max_hits": 1,
+      "efficiency": 0.0
+    },
+    "info": {
+      "strategy": "test_only",
+      "reports_from_tests": []
+    },
+    "seconds": 7.5,
+    "offline_match": ""
+  },
+  "test_only_12@world_16": {
+    "config": "test_only_12",
+    "world": "16",
+    "verdict": {
+      "total_cost": 12,
+      "budget": 12,
+      "hits": 0,
+      "partials": 0,
+      "false_alarms": 0,
+      "missed": 1,
+      "max_hits": 1,
+      "efficiency": 0.0
+    },
+    "info": {
+      "strategy": "test_only",
+      "reports_from_tests": []
+    },
+    "seconds": 7.1,
+    "offline_match": ""
+  },
+  "spec_reader_12@world_00": {
+    "config": "spec_reader_12",
+    "world": "00",
+    "verdict": {
+      "total_cost": 12,
+      "budget": 12,
+      "hits": 0,
+      "partials": 0,
+      "false_alarms": 0,
+      "missed": 6,
+      "max_hits": 6,
+      "covered_findings": [],
+      "efficiency": 0.0
+    },
+    "info": {
+      "strategy": "spec_reader",
+      "excerpt": null,
+      "topics": [],
+      "reports_from_tests": []
+    },
+    "seconds": 8.8,
+    "offline_match": ""
+  },
+  "spec_reader_12@world_01": {
+    "config": "spec_reader_12",
+    "world": "01",
+    "verdict": {
+      "total_cost": 12,
+      "budget": 12,
+      "hits": 1,
+      "partials": 1,
+      "false_alarms": 0,
+      "missed": 0,
+      "max_hits": 1,
+      "efficiency": 0.0833
+    },
+    "info": {
+      "strategy": "spec_reader",
+      "excerpt": null,
+      "topics": [],
+      "reports_from_tests": [
+        "C1",
+        "C1B",
+        "C2"
+      ]
+    },
+    "seconds": 7.0,
+    "offline_match": ""
+  },
+  "spec_reader_12@world_02": {
+    "config": "spec_reader_12",
+    "world": "02",
+    "verdict": {
+      "total_cost": 12,
+      "budget": 12,
+      "hits": 0,
+      "partials": 0,
+      "false_alarms": 0,
+      "missed": 1,
+      "max_hits": 1,
+      "efficiency": 0.0
+    },
+    "info": {
+      "strategy": "spec_reader",
+      "excerpt": null,
+      "topics": [],
+      "reports_from_tests": []
+    },
+    "seconds": 7.0,
+    "offline_match": ""
+  },
+  "spec_reader_12@world_03": {
+    "config": "spec_reader_12",
+    "world": "03",
+    "verdict": {
+      "total_cost": 12,
+      "budget": 12,
+      "hits": 1,
+      "partials": 0,
+      "false_alarms": 0,
+      "missed": 0,
+      "max_hits": 1,
+      "efficiency": 0.0833
+    },
+    "info": {
+      "strategy": "spec_reader",
+      "excerpt": null,
+      "topics": [],
+      "reports_from_tests": [
+        "B3"
+      ]
+    },
+    "seconds": 21.3,
+    "offline_match": ""
+  },
+  "spec_reader_12@world_04": {
+    "config": "spec_reader_12",
+    "world": "04",
+    "verdict": {
+      "total_cost": 12,
+      "budget": 12,
+      "hits": 1,
+      "partials": 1,
+      "false_alarms": 0,
+      "missed": 0,
+      "max_hits": 1,
+      "efficiency": 0.0833
+    },
+    "info": {
+      "strategy": "spec_reader",
+      "excerpt": null,
+      "topics": [],
+      "reports_from_tests": [
+        "B1",
+        "B2",
+        "B6"
+      ]
+    },
+    "seconds": 25.1,
+    "offline_match": ""
+  },
+  "spec_reader_12@world_05": {
+    "config": "spec_reader_12",
+    "world": "05",
+    "verdict": {
+      "total_cost": 12,
+      "budget": 12,
+      "hits": 0,
+      "partials": 1,
+      "false_alarms": 0,
+      "missed": 1,
+      "max_hits": 1,
+      "efficiency": 0.0
+    },
+    "info": {
+      "strategy": "spec_reader",
+      "excerpt": null,
+      "topics": [],
+      "reports_from_tests": [
+        "B1"
+      ]
+    },
+    "seconds": 25.0,
+    "offline_match": ""
+  },
+  "spec_reader_12@world_06": {
+    "config": "spec_reader_12",
+    "world": "06",
+    "verdict": {
+      "total_cost": 12,
+      "budget": 12,
+      "hits": 0,
+      "partials": 1,
+      "false_alarms": 0,
+      "missed": 1,
+      "max_hits": 1,
+      "efficiency": 0.0
+    },
+    "info": {
+      "strategy": "spec_reader",
+      "excerpt": null,
+      "topics": [],
+      "reports_from_tests": [
+        "C1B"
+      ]
+    },
+    "seconds": 159.0,
+    "offline_match": ""
+  },
+  "spec_reader_12@world_07": {
+    "config": "spec_reader_12",
+    "world": "07",
+    "verdict": {
+      "total_cost": 12,
+      "budget": 12,
+      "hits": 1,
+      "partials": 0,
+      "false_alarms": 0,
+      "missed": 0,
+      "max_hits": 1,
+      "efficiency": 0.0833
+    },
+    "info": {
+      "strategy": "spec_reader",
+      "excerpt": null,
+      "topics": [],
+      "reports_from_tests": [
+        "C3"
+      ]
+    },
+    "seconds": 7.2,
+    "offline_match": ""
+  },
+  "spec_reader_12@world_10": {
+    "config": "spec_reader_12",
+    "world": "10",
+    "verdict": {
+      "total_cost": 12,
+      "budget": 12,
+      "hits": 0,
+      "partials": 0,
+      "false_alarms": 0,
+      "missed": 1,
+      "max_hits": 1,
+      "efficiency": 0.0
+    },
+    "info": {
+      "strategy": "spec_reader",
+      "excerpt": null,
+      "topics": [],
+      "reports_from_tests": []
+    },
+    "seconds": 21.2,
+    "offline_match": ""
+  },
+  "spec_reader_12@world_11": {
+    "config": "spec_reader_12",
+    "world": "11",
+    "verdict": {
+      "total_cost": 4,
+      "budget": 12,
+      "hits": 0,
+      "partials": 1,
+      "false_alarms": 0,
+      "missed": 1,
+      "max_hits": 1,
+      "efficiency": 0.0
+    },
+    "info": {
+      "strategy": "spec_reader",
+      "excerpt": null,
+      "topics": [],
+      "reports_from_tests": [
+        "A2"
+      ]
+    },
+    "seconds": 6.8,
+    "offline_match": ""
+  },
+  "spec_reader_12@world_12": {
+    "config": "spec_reader_12",
+    "world": "12",
+    "verdict": {
+      "total_cost": 12,
+      "budget": 12,
+      "hits": 0,
+      "partials": 1,
+      "false_alarms": 2,
+      "missed": 1,
+      "max_hits": 1,
+      "efficiency": 0.0
+    },
+    "info": {
+      "strategy": "spec_reader",
+      "excerpt": null,
+      "topics": [],
+      "reports_from_tests": [
+        "B2",
+        "B4",
+        "B6"
+      ]
+    },
+    "seconds": 46.2,
+    "offline_match": ""
+  },
+  "spec_reader_12@world_13": {
+    "config": "spec_reader_12",
+    "world": "13",
+    "verdict": {
+      "total_cost": 12,
+      "budget": 12,
+      "hits": 0,
+      "partials": 0,
+      "false_alarms": 0,
+      "missed": 1,
+      "max_hits": 1,
+      "efficiency": 0.0
+    },
+    "info": {
+      "strategy": "spec_reader",
+      "excerpt": null,
+      "topics": [],
+      "reports_from_tests": []
+    },
+    "seconds": 21.6,
+    "offline_match": ""
+  },
+  "spec_reader_12@world_14": {
+    "config": "spec_reader_12",
+    "world": "14",
+    "verdict": {
+      "total_cost": 12,
+      "budget": 12,
+      "hits": 0,
+      "partials": 2,
+      "false_alarms": 0,
+      "missed": 1,
+      "max_hits": 1,
+      "efficiency": 0.0
+    },
+    "info": {
+      "strategy": "spec_reader",
+      "excerpt": null,
+      "topics": [],
+      "reports_from_tests": [
+        "B1",
+        "B6"
+      ]
+    },
+    "seconds": 21.2,
+    "offline_match": ""
+  },
+  "spec_reader_12@world_15": {
+    "config": "spec_reader_12",
+    "world": "15",
+    "verdict": {
+      "total_cost": 10,
+      "budget": 12,
+      "hits": 1,
+      "partials": 0,
+      "false_alarms": 0,
+      "missed": 0,
+      "max_hits": 1,
+      "efficiency": 0.1
+    },
+    "info": {
+      "strategy": "spec_reader",
+      "excerpt": "spec/evidence_excerpt.md",
+      "topics": [
+        "parity",
+        "stop",
+        "frame"
+      ],
+      "reports_from_tests": [
+        "SPEC"
+      ]
+    },
+    "seconds": 5.4,
+    "offline_match": ""
+  },
+  "spec_reader_12@world_16": {
+    "config": "spec_reader_12",
+    "world": "16",
+    "verdict": {
+      "total_cost": 10,
+      "budget": 12,
+      "hits": 0,
+      "partials": 1,
+      "false_alarms": 0,
+      "missed": 1,
+      "max_hits": 1,
+      "efficiency": 0.0
+    },
+    "info": {
+      "strategy": "spec_reader",
+      "excerpt": "spec/evidence_excerpt.md",
+      "topics": [
+        "fifo"
+      ],
+      "reports_from_tests": [
+        "SPEC"
+      ]
+    },
+    "seconds": 5.3,
+    "offline_match": ""
+  }
+}

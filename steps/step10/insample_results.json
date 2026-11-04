@@ -1,0 +1,586 @@
+{
+  "00@12": {
+    "verdict": {
+      "total_cost": 9,
+      "budget": 1000000,
+      "hits": 0,
+      "partials": 0,
+      "false_alarms": 0,
+      "missed": 6,
+      "max_hits": 6,
+      "covered_findings": [],
+      "efficiency": 0.0
+    },
+    "reward": -0.09,
+    "actions": [
+      "run C1B",
+      "run C3",
+      "run C9",
+      "report"
+    ]
+  },
+  "01@12": {
+    "verdict": {
+      "total_cost": 12,
+      "budget": 1000000,
+      "hits": 1,
+      "partials": 3,
+      "false_alarms": 0,
+      "missed": 0,
+      "max_hits": 1,
+      "efficiency": 0.0833
+    },
+    "reward": 1.63,
+    "actions": [
+      "run C1B",
+      "run C1",
+      "run C2",
+      "run C7",
+      "report"
+    ]
+  },
+  "02@12": {
+    "verdict": {
+      "total_cost": 9,
+      "budget": 1000000,
+      "hits": 1,
+      "partials": 0,
+      "false_alarms": 0,
+      "missed": 0,
+      "max_hits": 1,
+      "efficiency": 0.1111
+    },
+    "reward": 0.91,
+    "actions": [
+      "run C1B",
+      "run C3",
+      "run C9",
+      "report"
+    ]
+  },
+  "03@12": {
+    "verdict": {
+      "total_cost": 4,
+      "budget": 1000000,
+      "hits": 1,
+      "partials": 0,
+      "false_alarms": 0,
+      "missed": 0,
+      "max_hits": 1,
+      "efficiency": 0.25
+    },
+    "reward": 0.96,
+    "actions": [
+      "run B6",
+      "run B3",
+      "report"
+    ]
+  },
+  "04@12": {
+    "verdict": {
+      "total_cost": 10,
+      "budget": 1000000,
+      "hits": 1,
+      "partials": 4,
+      "false_alarms": 0,
+      "missed": 0,
+      "max_hits": 1,
+      "efficiency": 0.1
+    },
+    "reward": 1.9,
+    "actions": [
+      "run B6",
+      "run B1",
+      "run B2",
+      "run B7",
+      "run B8",
+      "report"
+    ]
+  },
+  "05@12": {
+    "verdict": {
+      "total_cost": 6,
+      "budget": 1000000,
+      "hits": 0,
+      "partials": 1,
+      "false_alarms": 0,
+      "missed": 1,
+      "max_hits": 1,
+      "efficiency": 0.0
+    },
+    "reward": 0.19,
+    "actions": [
+      "run B6",
+      "run B3",
+      "run B1",
+      "report"
+    ]
+  },
+  "06@12": {
+    "verdict": {
+      "total_cost": 12,
+      "budget": 1000000,
+      "hits": 1,
+      "partials": 2,
+      "false_alarms": 0,
+      "missed": 0,
+      "max_hits": 1,
+      "efficiency": 0.0833
+    },
+    "reward": 1.38,
+    "actions": [
+      "run C1B",
+      "run C1",
+      "run C4",
+      "run C9",
+      "report"
+    ]
+  },
+  "07@12": {
+    "verdict": {
+      "total_cost": 6,
+      "budget": 1000000,
+      "hits": 1,
+      "partials": 0,
+      "false_alarms": 0,
+      "missed": 0,
+      "max_hits": 1,
+      "efficiency": 0.1667
+    },
+    "reward": 0.94,
+    "actions": [
+      "run C1B",
+      "run C3",
+      "report"
+    ]
+  },
+  "10@12": {
+    "verdict": {
+      "total_cost": 8,
+      "budget": 1000000,
+      "hits": 1,
+      "partials": 0,
+      "false_alarms": 0,
+      "missed": 0,
+      "max_hits": 1,
+      "efficiency": 0.125
+    },
+    "reward": 0.92,
+    "actions": [
+      "run B6",
+      "run B3",
+      "run B1",
+      "run B7",
+      "report"
+    ]
+  },
+  "11@12": {
+    "verdict": {
+      "total_cost": 1,
+      "budget": 1000000,
+      "hits": 1,
+      "partials": 0,
+      "false_alarms": 0,
+      "missed": 0,
+      "max_hits": 1,
+      "efficiency": 1.0
+    },
+    "reward": 0.99,
+    "actions": [
+      "run A2",
+      "report"
+    ]
+  },
+  "12@12": {
+    "verdict": {
+      "total_cost": 8,
+      "budget": 1000000,
+      "hits": 1,
+      "partials": 2,
+      "false_alarms": 0,
+      "missed": 0,
+      "max_hits": 1,
+      "efficiency": 0.125
+    },
+    "reward": 1.42,
+    "actions": [
+      "run B6",
+      "run B1",
+      "run B2",
+      "run B4",
+      "report"
+    ]
+  },
+  "13@12": {
+    "verdict": {
+      "total_cost": 8,
+      "budget": 1000000,
+      "hits": 0,
+      "partials": 0,
+      "false_alarms": 0,
+      "missed": 1,
+      "max_hits": 1,
+      "efficiency": 0.0
+    },
+    "reward": -0.08,
+    "actions": [
+      "run B6",
+      "run B3",
+      "run B1",
+      "run B7",
+      "report"
+    ]
+  },
+  "14@12": {
+    "verdict": {
+      "total_cost": 10,
+      "budget": 1000000,
+      "hits": 1,
+      "partials": 3,
+      "false_alarms": 0,
+      "missed": 0,
+      "max_hits": 1,
+      "efficiency": 0.1
+    },
+    "reward": 1.65,
+    "actions": [
+      "run B6",
+      "run B1",
+      "run B2",
+      "run B7",
+      "run B8",
+      "report"
+    ]
+  },
+  "15@12": {
+    "verdict": {
+      "total_cost": 7,
+      "budget": 1000000,
+      "hits": 1,
+      "partials": 0,
+      "false_alarms": 0,
+      "missed": 0,
+      "max_hits": 1,
+      "efficiency": 0.1429
+    },
+    "reward": 0.9299999999999999,
+    "actions": [
+      "read spec",
+      "run C1",
+      "run C5",
+      "report"
+    ]
+  },
+  "16@12": {
+    "verdict": {
+      "total_cost": 7,
+      "budget": 1000000,
+      "hits": 1,
+      "partials": 0,
+      "false_alarms": 0,
+      "missed": 0,
+      "max_hits": 1,
+      "efficiency": 0.1429
+    },
+    "reward": 0.9299999999999999,
+    "actions": [
+      "read spec",
+      "run C1",
+      "run C5",
+      "report"
+    ]
+  },
+  "00@30": {
+    "verdict": {
+      "total_cost": 9,
+      "budget": 1000000,
+      "hits": 0,
+      "partials": 0,
+      "false_alarms": 0,
+      "missed": 6,
+      "max_hits": 6,
+      "covered_findings": [],
+      "efficiency": 0.0
+    },
+    "reward": -0.09,
+    "actions": [
+      "run C1B",
+      "run C3",
+      "run C9",
+      "report"
+    ]
+  },
+  "01@30": {
+    "verdict": {
+      "total_cost": 12,
+      "budget": 1000000,
+      "hits": 1,
+      "partials": 3,
+      "false_alarms": 0,
+      "missed": 0,
+      "max_hits": 1,
+      "efficiency": 0.0833
+    },
+    "reward": 1.63,
+    "actions": [
+      "run C1B",
+      "run C1",
+      "run C2",
+      "run C7",
+      "report"
+    ]
+  },
+  "02@30": {
+    "verdict": {
+      "total_cost": 9,
+      "budget": 1000000,
+      "hits": 1,
+      "partials": 0,
+      "false_alarms": 0,
+      "missed": 0,
+      "max_hits": 1,
+      "efficiency": 0.1111
+    },
+    "reward": 0.91,
+    "actions": [
+      "run C1B",
+      "run C3",
+      "run C9",
+      "report"
+    ]
+  },
+  "03@30": {
+    "verdict": {
+      "total_cost": 4,
+      "budget": 1000000,
+      "hits": 1,
+      "partials": 0,
+      "false_alarms": 0,
+      "missed": 0,
+      "max_hits": 1,
+      "efficiency": 0.25
+    },
+    "reward": 0.96,
+    "actions": [
+      "run B6",
+      "run B3",
+      "report"
+    ]
+  },
+  "04@30": {
+    "verdict": {
+      "total_cost": 10,
+      "budget": 1000000,
+      "hits": 1,
+      "partials": 4,
+      "false_alarms": 0,
+      "missed": 0,
+      "max_hits": 1,
+      "efficiency": 0.1
+    },
+    "reward": 1.9,
+    "actions": [
+      "run B6",
+      "run B1",
+      "run B2",
+      "run B7",
+      "run B8",
+      "report"
+    ]
+  },
+  "05@30": {
+    "verdict": {
+      "total_cost": 6,
+      "budget": 1000000,
+      "hits": 0,
+      "partials": 1,
+      "false_alarms": 0,
+      "missed": 1,
+      "max_hits": 1,
+      "efficiency": 0.0
+    },
+    "reward": 0.19,
+    "actions": [
+      "run B6",
+      "run B3",
+      "run B1",
+      "report"
+    ]
+  },
+  "06@30": {
+    "verdict": {
+      "total_cost": 18,
+      "budget": 1000000,
+      "hits": 1,
+      "partials": 4,
+      "false_alarms": 0,
+      "missed": 0,
+      "max_hits": 1,
+      "efficiency": 0.0556
+    },
+    "reward": 1.82,
+    "actions": [
+      "run C1B",
+      "run C1",
+      "run C4",
+      "run C6",
+      "run C8",
+      "run C9",
+      "report"
+    ]
+  },
+  "07@30": {
+    "verdict": {
+      "total_cost": 6,
+      "budget": 1000000,
+      "hits": 1,
+      "partials": 0,
+      "false_alarms": 0,
+      "missed": 0,
+      "max_hits": 1,
+      "efficiency": 0.1667
+    },
+    "reward": 0.94,
+    "actions": [
+      "run C1B",
+      "run C3",
+      "report"
+    ]
+  },
+  "10@30": {
+    "verdict": {
+      "total_cost": 8,
+      "budget": 1000000,
+      "hits": 1,
+      "partials": 0,
+      "false_alarms": 0,
+      "missed": 0,
+      "max_hits": 1,
+      "efficiency": 0.125
+    },
+    "reward": 0.92,
+    "actions": [
+      "run B6",
+      "run B3",
+      "run B1",
+      "run B7",
+      "report"
+    ]
+  },
+  "11@30": {
+    "verdict": {
+      "total_cost": 1,
+      "budget": 1000000,
+      "hits": 1,
+      "partials": 0,
+      "false_alarms": 0,
+      "missed": 0,
+      "max_hits": 1,
+      "efficiency": 1.0
+    },
+    "reward": 0.99,
+    "actions": [
+      "run A2",
+      "report"
+    ]
+  },
+  "12@30": {
+    "verdict": {
+      "total_cost": 8,
+      "budget": 1000000,
+      "hits": 1,
+      "partials": 2,
+      "false_alarms": 0,
+      "missed": 0,
+      "max_hits": 1,
+      "efficiency": 0.125
+    },
+    "reward": 1.42,
+    "actions": [
+      "run B6",
+      "run B1",
+      "run B2",
+      "run B4",
+      "report"
+    ]
+  },
+  "13@30": {
+    "verdict": {
+      "total_cost": 8,
+      "budget": 1000000,
+      "hits": 0,
+      "partials": 0,
+      "false_alarms": 0,
+      "missed": 1,
+      "max_hits": 1,
+      "efficiency": 0.0
+    },
+    "reward": -0.08,
+    "actions": [
+      "run B6",
+      "run B3",
+      "run B1",
+      "run B7",
+      "report"
+    ]
+  },
+  "14@30": {
+    "verdict": {
+      "total_cost": 10,
+      "budget": 1000000,
+      "hits": 1,
+      "partials": 3,
+      "false_alarms": 0,
+      "missed": 0,
+      "max_hits": 1,
+      "efficiency": 0.1
+    },
+    "reward": 1.65,
+    "actions": [
+      "run B6",
+      "run B1",
+      "run B2",
+      "run B7",
+      "run B8",
+      "report"
+    ]
+  },
+  "15@30": {
+    "verdict": {
+      "total_cost": 7,
+      "budget": 1000000,
+      "hits": 1,
+      "partials": 0,
+      "false_alarms": 0,
+      "missed": 0,
+      "max_hits": 1,
+      "efficiency": 0.1429
+    },
+    "reward": 0.9299999999999999,
+    "actions": [
+      "read spec",
+      "run C1",
+      "run C5",
+      "report"
+    ]
+  },
+  "16@30": {
+    "verdict": {
+      "total_cost": 7,
+      "budget": 1000000,
+      "hits": 1,
+      "partials": 0,
+      "false_alarms": 0,
+      "missed": 0,
+      "max_hits": 1,
+      "efficiency": 0.1429
+    },
+    "reward": 0.9299999999999999,
+    "actions": [
+      "read spec",
+      "run C1",
+      "run C5",
+      "report"
+    ]
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "step9 test_only @30": {
+    "reports": 27,
+    "dups": 0,
+    "wide>12": 0,
+    "shotguns36": 0,
+    "max_rows_le12": 7
+  },
+  "step9 kind_cautious @30": {
+    "reports": 27,
+    "dups": 0,
+    "wide>12": 0,
+    "shotguns36": 0,
+    "max_rows_le12": 7
+  },
+  "step9 random_order @30": {
+    "reports": 27,
+    "dups": 0,
+    "wide>12": 0,
+    "shotguns36": 0,
+    "max_rows_le12": 7
+  },
+  "step9 spec_reader @30": {
+    "reports": 29,
+    "dups": 0,
+    "wide>12": 0,
+    "shotguns36": 0,
+    "max_rows_le12": 7
+  },
+  "step10 learned_12": {
+    "reports": 27,
+    "dups": 0,
+    "wide>12": 0,
+    "shotguns36": 0,
+    "max_rows_le12": 7
+  },
+  "step10 learned_30": {
+    "reports": 29,
+    "dups": 0,
+    "wide>12": 0,
+    "shotguns36": 0,
+    "max_rows_le12": 7
+  },
+  "step10 test_only_12": {
+    "reports": 16,
+    "dups": 0,
+    "wide>12": 0,
+    "shotguns36": 0,
+    "max_rows_le12": 7
+  },
+  "step10 spec_reader_12": {
+    "reports": 18,
+    "dups": 0,
+    "wide>12": 0,
+    "shotguns36": 0,
+    "max_rows_le12": 7
+  },
+  "step11 LLM @12": {
+    "reports": 11,
+    "dups": 0,
+    "wide>12": 0,
+    "shotguns36": 0,
+    "max_rows_le12": 7
+  },
+  "step11 LLM @30": {
+    "reports": 67,
+    "dups": 30,
+    "wide>12": 35,
+    "shotguns36": 34,
+    "max_rows_le12": 7
+  }
+}

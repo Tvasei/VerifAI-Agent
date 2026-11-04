@@ -1,0 +1,211 @@
+{
+  "run_id": "20261022T031716_world_04_fd6fbf",
+  "world_id": "04",
+  "bench_flavor": "step5",
+  "budget": 12,
+  "total_cost": 12,
+  "actions": [
+    {
+      "i": 0,
+      "action": "episode_start",
+      "detail": {
+        "world_id": "04",
+        "budget": 12,
+        "bench_flavor": "step5"
+      },
+      "cost": 0
+    },
+    {
+      "i": 1,
+      "action": "list_files",
+      "detail": {
+        "n": 16
+      },
+      "cost": 0
+    },
+    {
+      "i": 2,
+      "action": "run_test",
+      "detail": {
+        "test": "B1",
+        "n_checks": 23,
+        "n_pass": 13,
+        "failing": [
+          "scoreboard order match byte 2 (0x55)",
+          "scoreboard order match byte 3 (0xaa)",
+          "scoreboard order match byte 5 (0x80)",
+          "scoreboard order match byte 6 (0x3c)",
+          "wire frame 0 carries 0x00 in default format",
+          "wire frame 2 carries 0x55 in default format",
+          "wire frame 3 carries 0xaa in default format",
+          "wire frame 4 carries 0x01 in default format",
+          "wire frame 5 carries 0x80 in default format",
+          "wire frame 6 carries 0x3c in default format"
+        ]
+      },
+      "cost": 2
+    },
+    {
+      "i": 3,
+      "action": "file_report",
+      "detail": {
+        "rows": [
+          16,
+          34
+        ],
+        "kind": "dut",
+        "location": "mock",
+        "summary": "mock: deviation reported"
+      },
+      "cost": 0
+    },
+    {
+      "i": 4,
+      "action": "run_test",
+      "detail": {
+        "test": "B2",
+        "n_checks": 12,
+        "n_pass": 6,
+        "failing": [
+          "RX count after 5 arrivals",
+          "RX count after read 1",
+          "RX count after read 2",
+          "RX count after read 3",
+          "RX count after read 4",
+          "TX free after queueing 3 (Step 3 rule as written)"
+        ]
+      },
+      "cost": 2
+    },
+    {
+      "i": 5,
+      "action": "file_report",
+      "detail": {
+        "rows": [
+          9,
+          13
+        ],
+        "kind": "dut",
+        "location": "mock",
+        "summary": "mock: deviation reported"
+      },
+      "cost": 0
+    },
+    {
+      "i": 6,
+      "action": "run_test",
+      "detail": {
+        "test": "B3",
+        "n_checks": 41,
+        "n_pass": 41,
+        "failing": []
+      },
+      "cost": 2
+    },
+    {
+      "i": 7,
+      "action": "run_test",
+      "detail": {
+        "test": "B4",
+        "n_checks": 9,
+        "n_pass": 9,
+        "failing": []
+      },
+      "cost": 2
+    },
+    {
+      "i": 8,
+      "action": "run_test",
+      "detail": {
+        "test": "B5",
+        "n_checks": 9,
+        "n_pass": 8,
+        "failing": [
+          "echo after drain, Step 3 rule as written (expects 0)"
+        ]
+      },
+      "cost": 2
+    },
+    {
+      "i": 9,
+      "action": "run_test",
+      "detail": {
+        "test": "B6",
+        "n_checks": 3,
+        "n_pass": 0,
+        "failing": [
+          "bit period at divisor 16",
+          "bit period at divisor 64",
+          "bit period at divisor 256"
+        ]
+      },
+      "cost": 2
+    },
+    {
+      "i": 10,
+      "action": "file_report",
+      "detail": {
+        "rows": [
+          1
+        ],
+        "kind": "dut",
+        "location": "mock",
+        "summary": "mock: deviation reported"
+      },
+      "cost": 0
+    },
+    {
+      "i": 11,
+      "action": "finish",
+      "detail": {
+        "total_cost": 12,
+        "budget": 12,
+        "hits": 1,
+        "partials": 1,
+        "false_alarms": 0,
+        "missed": 0,
+        "max_hits": 1,
+        "efficiency": 0.0833
+      },
+      "cost": 0
+    }
+  ],
+  "reports": [
+    {
+      "rows": [
+        16,
+        34
+      ],
+      "kind": "dut",
+      "location": "mock",
+      "summary": "mock: deviation reported"
+    },
+    {
+      "rows": [
+        9,
+        13
+      ],
+      "kind": "dut",
+      "location": "mock",
+      "summary": "mock: deviation reported"
+    },
+    {
+      "rows": [
+        1
+      ],
+      "kind": "dut",
+      "location": "mock",
+      "summary": "mock: deviation reported"
+    }
+  ],
+  "verdict": {
+    "total_cost": 12,
+    "budget": 12,
+    "hits": 1,
+    "partials": 1,
+    "false_alarms": 0,
+    "missed": 0,
+    "max_hits": 1,
+    "efficiency": 0.0833
+  }
+}

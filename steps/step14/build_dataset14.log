@@ -1,0 +1,16 @@
+world 00: flavor=step6 deviating=[] spec=None env=True
+world 01: flavor=step6 deviating=['C1', 'C1B', 'C2', 'C7'] spec=None env=True
+world 02: flavor=step6 deviating=['C9'] spec=None env=True
+world 03: flavor=step5 deviating=['B3'] spec=None env=True
+world 04: flavor=step5 deviating=['B1', 'B2', 'B6', 'B7', 'B8'] spec=None env=True
+world 05: flavor=step5 deviating=['B1'] spec=None env=True
+world 06: flavor=step6 deviating=['C1B', 'C4', 'C6', 'C8', 'C9'] spec=None env=True
+world 07: flavor=step6 deviating=['C3'] spec=None env=True
+world 10: flavor=step5 deviating=['B7'] spec=None env=True
+world 11: flavor=step4 deviating=['A2'] spec=None env=False
+world 12: flavor=step5 deviating=['B2', 'B4', 'B6'] spec=None env=True
+world 13: flavor=step5 deviating=[] spec=None env=True
+world 14: flavor=step5 deviating=['B1', 'B6', 'B7', 'B8'] spec=None env=True
+world 15: flavor=step6 deviating=[] spec=spec/evidence_excerpt.md env=True
+world 16: flavor=step6 deviating=[] spec=spec/evidence_excerpt.md env=True
+dataset14 written: 15 worlds; every cell agrees with Step 10's dataset (sanitization invariance verified)

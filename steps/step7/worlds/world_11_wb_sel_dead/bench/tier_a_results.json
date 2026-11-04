@@ -1,0 +1,130 @@
+[
+  {
+    "test": "A2",
+    "check": "SETUP write/readback: baseline 25",
+    "expected": "0x00000019",
+    "observed": "0x00000019",
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "A2",
+    "check": "SETUP write/readback: divisor 16",
+    "expected": "0x00000010",
+    "observed": "0x00000019",
+    "passed": false,
+    "note": ""
+  },
+  {
+    "test": "A2",
+    "check": "SETUP write/readback: divisor 64",
+    "expected": "0x00000040",
+    "observed": "0x00000019",
+    "passed": false,
+    "note": ""
+  },
+  {
+    "test": "A2",
+    "check": "SETUP write/readback: divisor 256",
+    "expected": "0x00000100",
+    "observed": "0x00000019",
+    "passed": false,
+    "note": ""
+  },
+  {
+    "test": "A2",
+    "check": "SETUP write/readback: divisor max 0xFFFFFF",
+    "expected": "0x00ffffff",
+    "observed": "0x00000019",
+    "passed": false,
+    "note": ""
+  },
+  {
+    "test": "A2",
+    "check": "SETUP write/readback: bit24 even-select only",
+    "expected": "0x01000019",
+    "observed": "0x00000019",
+    "passed": false,
+    "note": ""
+  },
+  {
+    "test": "A2",
+    "check": "SETUP write/readback: bit25 fixed-parity only",
+    "expected": "0x02000019",
+    "observed": "0x00000019",
+    "passed": false,
+    "note": ""
+  },
+  {
+    "test": "A2",
+    "check": "SETUP write/readback: bit26 parity-enable only",
+    "expected": "0x04000019",
+    "observed": "0x00000019",
+    "passed": false,
+    "note": ""
+  },
+  {
+    "test": "A2",
+    "check": "SETUP write/readback: bit27 two-stop only",
+    "expected": "0x08000019",
+    "observed": "0x00000019",
+    "passed": false,
+    "note": ""
+  },
+  {
+    "test": "A2",
+    "check": "SETUP write/readback: bits29:28 data length 7b",
+    "expected": "0x10000019",
+    "observed": "0x00000019",
+    "passed": false,
+    "note": ""
+  },
+  {
+    "test": "A2",
+    "check": "SETUP write/readback: bits29:28 data length 5b",
+    "expected": "0x30000019",
+    "observed": "0x00000019",
+    "passed": false,
+    "note": ""
+  },
+  {
+    "test": "A2",
+    "check": "SETUP write/readback: bit30 ignore-flow only",
+    "expected": "0x40000019",
+    "observed": "0x00000019",
+    "passed": false,
+    "note": ""
+  },
+  {
+    "test": "A2",
+    "check": "SETUP write/readback: all fields combined",
+    "expected": "0x7d0003e8",
+    "observed": "0x00000019",
+    "passed": false,
+    "note": ""
+  },
+  {
+    "test": "A2",
+    "check": "byte-lane 0 write (divisor low byte)",
+    "expected": "0x04000010",
+    "observed": "0x00000019",
+    "passed": false,
+    "note": ""
+  },
+  {
+    "test": "A2",
+    "check": "byte-lane 3 write (bit30)",
+    "expected": "0x40000010",
+    "observed": "0x00000019",
+    "passed": false,
+    "note": ""
+  },
+  {
+    "test": "A2",
+    "check": "byte-lane 1 write (bits 15:8)",
+    "expected": "0x4000ab10",
+    "observed": "0x00000019",
+    "passed": false,
+    "note": ""
+  }
+]

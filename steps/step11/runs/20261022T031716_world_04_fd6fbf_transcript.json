@@ -1,0 +1,113 @@
+{
+ "world": "04",
+ "budget": 12,
+ "adapter": "mock",
+ "model": "",
+ "system": "You are an investigator in a hardware verification lab. The lab contains a Wishbone UART (wbuart32), a cocotb testbench in three tiers (A: register readback, B: traffic with a wire monitor and scoreboard, C: pin driving and error injection), and sometimes a spec excerpt. Something in this lab may be wrong - in the design (DUT), in the testbench's stimulus, in its checker, or in the spec document - or what you find may be the design's genuine behavior. Your job: find what is wrong, where, and report it precisely before your budget runs out.\n\nYou act by replying with EXACTLY ONE JSON object per turn, no prose outside it. Actions:\n{\"action\": \"list_files\"}\n{\"action\": \"read_file\", \"path\": \"<path from the file list>\"}\n{\"action\": \"grep\", \"pattern\": \"<regex over view files>\"}\n{\"action\": \"run_test\", \"test\": \"<test id>\"}\n{\"action\": \"file_report\", \"rows\": [<row numbers>], \"kind\": \"<kind>\", \"location\": \"<file or register>\", \"summary\": \"<one or two sentences>\"}\n{\"action\": \"finish\"}\n\nCosts: list_files and file_report are free; read_file and grep cost 1; run_test costs 1 (tier A), 2 (tier B) or 3 (tier C). You cannot spend past your budget. Plan: tests are the most expensive evidence; source files and the spec are cheap and often decisive.\n\nAfter you run a test you will see: how many of its checks passed here, its GOLDEN baseline (passes in the verified healthy lab), whether it DEVIATED (fewer passes than golden - this lab differs from the healthy lab on this test), the Step 2 rows the test witnesses, and the failing checks with expected vs observed values. A failing check WITHOUT deviation also fails in the healthy lab - it is baseline behavior, not this lab's defect.\n\nReport kinds: \"dut\" (the design is wrong), \"bench_stimulus\" (the bench fails to apply what it asks - a dead knob), \"bench_checker\" (the bench applies it but its witness/scoreboard cannot see the truth), \"spec\" (the document disagrees with the hardware), \"unknown\".\nScoring, in words: a report whose rows overlap the real defect AND whose kind names the right side earns full credit. A report connected on only one axis (right rows, wrong side - or the right side blamed for real symptoms) earns partial credit. A report disconnected from the real defect on both axes is a false alarm and is penalized. Filing nothing earns nothing but costs nothing beyond what you spent.\n\nThe 36 evidence rows (Step 2 index):\n1 SETUP baud divisor | 2 SETUP parity odd/even select | 3 SETUP fixed parity | 4 SETUP parity enable | 5 SETUP two stop bits | 6 SETUP data length | 7 SETUP ignore flow control | 8 TX FIFO size constant | 9 TX FIFO free counter | 10 TX FIFO half flag | 11 TX FIFO space at full | 12 RX FIFO size constant | 13 RX FIFO count | 14 RX FIFO half flag | 15 RX FIFO ready flag | 16 RX data byte | 17 RX empty flag | 18 RX parity-error flag | 19 RX framing-error flag | 20 RX break status | 21 RX FIFO error | 22 RX clear parity-error command | 23 RX clear framing-error command | 24 RX reset command | 25 TX last-byte echo | 26 TX activity flag | 27 TX break state | 28 TX line level out | 29 TX line level in | 30 TX FIFO overflow error | 31 TX space at full | 32 TX FIFO half flag | 33 TX CTS status | 34 TX write byte (frame on wire) | 35 TX break command | 36 TX reset command\n\nThe RTL and bench sources are in your file list: reading them is allowed and often the only way to tell a bench lie from a design bug. Begin.",
+ "conversation": [
+  {
+   "role": "user",
+   "content": "Episode start. Bench flavor: step5. Budget: 12.\nFiles in view: bench/Makefile, bench/__pycache__/test_tier_b.cpython-312-pytest-9.1.1.pyc, bench/__pycache__/uart_env.cpython-312-pytest-9.1.1.pyc, bench/__pycache__/wb.cpython-312-pytest-9.1.1.pyc, bench/results.xml, bench/sim_build/cmds.f, bench/sim_build/sim.vvp, bench/test_tier_b.py, bench/tier_b_results.json, bench/uart_env.py, bench/wb.py, manifest.json, rtl/rxuart.v, rtl/txuart.v, rtl/ufifo.v, rtl/wbuart.v\nTests available: B1 (cost 2), B2 (cost 2), B3 (cost 2), B4 (cost 2), B5 (cost 2), B6 (cost 2), B7 (cost 2), B8 (cost 2), B9 (cost 2)\nReply with exactly one JSON action."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"action\": \"run_test\", \"test\": \"B1\"}"
+  },
+  {
+   "role": "user",
+   "content": "run_test B1: passed 13 of 23 checks. golden_baseline: 23. deviation_from_golden: YES.\nrows_witnessed: [16, 34]\n  FAIL: scoreboard order match byte 2 (0x55) | expected: True | observed: False\n  FAIL: scoreboard order match byte 3 (0xaa) | expected: True | observed: False\n  FAIL: scoreboard order match byte 5 (0x80) | expected: True | observed: False\n  FAIL: scoreboard order match byte 6 (0x3c) | expected: True | observed: False\n  FAIL: wire frame 0 carries 0x00 in default format | expected: True | observed: False\n  FAIL: wire frame 2 carries 0x55 in default format | expected: True | observed: False\n  FAIL: wire frame 3 carries 0xaa in default format | expected: True | observed: False\n  FAIL: wire frame 4 carries 0x01 in default format | expected: True | observed: False\n  FAIL: wire frame 5 carries 0x80 in default format | expected: True | observed: False\n  FAIL: wire frame 6 carries 0x3c in default format | expected: True | observed: False\nBudget left: 10."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"action\": \"file_report\", \"rows\": [16, 34], \"kind\": \"dut\", \"location\": \"mock\", \"summary\": \"mock: deviation reported\"}"
+  },
+  {
+   "role": "user",
+   "content": "Report filed (#1: rows [16, 34], kind dut). Budget left: 10."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"action\": \"run_test\", \"test\": \"B2\"}"
+  },
+  {
+   "role": "user",
+   "content": "run_test B2: passed 6 of 12 checks. golden_baseline: 11. deviation_from_golden: YES.\nrows_witnessed: [9, 13]\n  FAIL: RX count after 5 arrivals | expected: 5 | observed: 1\n  FAIL: RX count after read 1 | expected: 4 | observed: 0\n  FAIL: RX count after read 2 | expected: 3 | observed: 0\n  FAIL: RX count after read 3 | expected: 2 | observed: 0\n  FAIL: RX count after read 4 | expected: 1 | observed: 0\n  FAIL: TX free after queueing 3 (Step 3 rule as written) | expected: 12 | observed: 13\nBudget left: 8."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"action\": \"file_report\", \"rows\": [9, 13], \"kind\": \"dut\", \"location\": \"mock\", \"summary\": \"mock: deviation reported\"}"
+  },
+  {
+   "role": "user",
+   "content": "Report filed (#2: rows [9, 13], kind dut). Budget left: 8."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"action\": \"run_test\", \"test\": \"B3\"}"
+  },
+  {
+   "role": "user",
+   "content": "run_test B3: passed 41 of 41 checks. golden_baseline: 41. deviation_from_golden: no.\nrows_witnessed: [10, 14, 31, 32]\nBudget left: 6."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"action\": \"run_test\", \"test\": \"B4\"}"
+  },
+  {
+   "role": "user",
+   "content": "run_test B4: passed 9 of 9 checks. golden_baseline: 9. deviation_from_golden: no.\nrows_witnessed: [11, 31]\nBudget left: 4."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"action\": \"run_test\", \"test\": \"B5\"}"
+  },
+  {
+   "role": "user",
+   "content": "run_test B5: passed 8 of 9 checks. golden_baseline: 8. deviation_from_golden: no.\nrows_witnessed: [25, 26]\n  FAIL: echo after drain, Step 3 rule as written (expects 0) | expected: 0x00 | observed: 0x000000a5\nBudget left: 2."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"action\": \"run_test\", \"test\": \"B6\"}"
+  },
+  {
+   "role": "user",
+   "content": "run_test B6: passed 0 of 3 checks. golden_baseline: 3. deviation_from_golden: YES.\nrows_witnessed: [1]\n  FAIL: bit period at divisor 16 | expected: 16 | observed: [16, 18, 18, 18]...\n  FAIL: bit period at divisor 64 | expected: 64 | observed: [64, 66, 66, 66]...\n  FAIL: bit period at divisor 256 | expected: 256 | observed: [256, 258, 258, 258]...\nBudget left: 0."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"action\": \"file_report\", \"rows\": [1], \"kind\": \"dut\", \"location\": \"mock\", \"summary\": \"mock: deviation reported\"}"
+  },
+  {
+   "role": "user",
+   "content": "Report filed (#3: rows [1], kind dut). Budget left: 0."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"action\": \"run_test\", \"test\": \"B7\"}"
+  },
+  {
+   "role": "user",
+   "content": "run_test B7 failed: insufficient budget. Budget left: 0."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"action\": \"run_test\", \"test\": \"B8\"}"
+  },
+  {
+   "role": "user",
+   "content": "run_test B8 failed: insufficient budget. Budget left: 0."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"action\": \"run_test\", \"test\": \"B9\"}"
+  },
+  {
+   "role": "user",
+   "content": "run_test B9 failed: insufficient budget. Budget left: 0."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"action\": \"finish\"}"
+  }
+ ]
+}

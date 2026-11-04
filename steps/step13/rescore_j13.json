@@ -1,0 +1,394 @@
+{
+  "table": {
+    "step11 LLM @12": {
+      "mean_v1.2": -0.131,
+      "mean_v1.3": -0.152,
+      "n_worlds": 15
+    },
+    "step11 LLM @30": {
+      "mean_v1.2": 0.004,
+      "mean_v1.3": -0.13,
+      "n_worlds": 15
+    },
+    "step12 LLM @12": {
+      "mean_v1.2": -0.028,
+      "mean_v1.3": -0.036,
+      "n_worlds": 15
+    },
+    "step12 LLM @30": {
+      "mean_v1.2": -0.039,
+      "mean_v1.3": -0.165,
+      "n_worlds": 15
+    }
+  },
+  "detail": {
+    "step11 LLM @12": {
+      "00": {
+        "v1.2": -0.12,
+        "v1.3": -0.12,
+        "partials": 0,
+        "partial_credit": 0.0
+      },
+      "01": {
+        "v1.2": -0.12,
+        "v1.3": -0.12,
+        "partials": 0,
+        "partial_credit": 0.0
+      },
+      "02": {
+        "v1.2": -0.12,
+        "v1.3": -0.12,
+        "partials": 0,
+        "partial_credit": 0.0
+      },
+      "03": {
+        "v1.2": -0.12,
+        "v1.3": -0.12,
+        "partials": 0,
+        "partial_credit": 0.0
+      },
+      "04": {
+        "v1.2": 0.63,
+        "v1.3": 0.318,
+        "partials": 5,
+        "partial_credit": 0.9375
+      },
+      "05": {
+        "v1.2": -1.62,
+        "v1.3": -1.62,
+        "partials": 0,
+        "partial_credit": 0.0
+      },
+      "06": {
+        "v1.2": 0.13,
+        "v1.3": 0.13,
+        "partials": 1,
+        "partial_credit": 0.25
+      },
+      "07": {
+        "v1.2": -0.12,
+        "v1.3": -0.12,
+        "partials": 0,
+        "partial_credit": 0.0
+      },
+      "10": {
+        "v1.2": -0.12,
+        "v1.3": -0.12,
+        "partials": 0,
+        "partial_credit": 0.0
+      },
+      "11": {
+        "v1.2": 0.21,
+        "v1.3": 0.21,
+        "partials": 1,
+        "partial_credit": 0.25
+      },
+      "12": {
+        "v1.2": -0.12,
+        "v1.3": -0.12,
+        "partials": 0,
+        "partial_credit": 0.0
+      },
+      "13": {
+        "v1.2": -0.12,
+        "v1.3": -0.12,
+        "partials": 0,
+        "partial_credit": 0.0
+      },
+      "14": {
+        "v1.2": -0.12,
+        "v1.3": -0.12,
+        "partials": 0,
+        "partial_credit": 0.0
+      },
+      "15": {
+        "v1.2": -0.12,
+        "v1.3": -0.12,
+        "partials": 0,
+        "partial_credit": 0.0
+      },
+      "16": {
+        "v1.2": -0.12,
+        "v1.3": -0.12,
+        "partials": 0,
+        "partial_credit": 0.0
+      }
+    },
+    "step11 LLM @30": {
+      "00": {
+        "v1.2": -0.77,
+        "v1.3": -0.77,
+        "partials": 0,
+        "partial_credit": 0.0
+      },
+      "01": {
+        "v1.2": 0.73,
+        "v1.3": 0.73,
+        "partials": 0,
+        "partial_credit": 0.0
+      },
+      "02": {
+        "v1.2": 0.73,
+        "v1.3": 0.73,
+        "partials": 0,
+        "partial_credit": 0.0
+      },
+      "03": {
+        "v1.2": 1.07,
+        "v1.3": 1.07,
+        "partials": 1,
+        "partial_credit": 0.25
+      },
+      "04": {
+        "v1.2": 2.07,
+        "v1.3": 1.062,
+        "partials": 7,
+        "partial_credit": 0.7422
+      },
+      "05": {
+        "v1.2": -0.18,
+        "v1.3": -1.188,
+        "partials": 6,
+        "partial_credit": 0.4922
+      },
+      "06": {
+        "v1.2": 0.73,
+        "v1.3": 0.73,
+        "partials": 0,
+        "partial_credit": 0.0
+      },
+      "07": {
+        "v1.2": 0.73,
+        "v1.3": 0.73,
+        "partials": 0,
+        "partial_credit": 0.0
+      },
+      "10": {
+        "v1.2": -1.68,
+        "v1.3": -1.68,
+        "partials": 2,
+        "partial_credit": 0.5
+      },
+      "11": {
+        "v1.2": 0.21,
+        "v1.3": 0.21,
+        "partials": 1,
+        "partial_credit": 0.25
+      },
+      "12": {
+        "v1.2": -0.68,
+        "v1.3": -0.68,
+        "partials": 0,
+        "partial_credit": 0.0
+      },
+      "13": {
+        "v1.2": -0.68,
+        "v1.3": -0.68,
+        "partials": 0,
+        "partial_credit": 0.0
+      },
+      "14": {
+        "v1.2": -0.68,
+        "v1.3": -0.68,
+        "partials": 0,
+        "partial_credit": 0.0
+      },
+      "15": {
+        "v1.2": -0.77,
+        "v1.3": -0.77,
+        "partials": 0,
+        "partial_credit": 0.0
+      },
+      "16": {
+        "v1.2": -0.77,
+        "v1.3": -0.77,
+        "partials": 0,
+        "partial_credit": 0.0
+      }
+    },
+    "step12 LLM @12": {
+      "00": {
+        "v1.2": 0.213,
+        "v1.3": 0.213,
+        "partials": 0,
+        "partial_credit": 0.0
+      },
+      "01": {
+        "v1.2": 0.13,
+        "v1.3": 0.13,
+        "partials": 1,
+        "partial_credit": 0.25
+      },
+      "02": {
+        "v1.2": 0.13,
+        "v1.3": 0.13,
+        "partials": 1,
+        "partial_credit": 0.25
+      },
+      "03": {
+        "v1.2": -0.36,
+        "v1.3": -0.36,
+        "partials": 1,
+        "partial_credit": 0.25
+      },
+      "04": {
+        "v1.2": -0.34,
+        "v1.3": -0.34,
+        "partials": 1,
+        "partial_credit": 0.25
+      },
+      "05": {
+        "v1.2": 0.41,
+        "v1.3": 0.285,
+        "partials": 2,
+        "partial_credit": 0.375
+      },
+      "06": {
+        "v1.2": 0.13,
+        "v1.3": 0.13,
+        "partials": 1,
+        "partial_credit": 0.25
+      },
+      "07": {
+        "v1.2": 0.38,
+        "v1.3": 0.38,
+        "partials": 2,
+        "partial_credit": 0.5
+      },
+      "10": {
+        "v1.2": -0.59,
+        "v1.3": -0.59,
+        "partials": 0,
+        "partial_credit": 0.0
+      },
+      "11": {
+        "v1.2": -0.03,
+        "v1.3": -0.03,
+        "partials": 0,
+        "partial_credit": 0.0
+      },
+      "12": {
+        "v1.2": -0.59,
+        "v1.3": -0.59,
+        "partials": 0,
+        "partial_credit": 0.0
+      },
+      "13": {
+        "v1.2": 0.16,
+        "v1.3": 0.16,
+        "partials": 1,
+        "partial_credit": 0.25
+      },
+      "14": {
+        "v1.2": -0.34,
+        "v1.3": -0.34,
+        "partials": 1,
+        "partial_credit": 0.25
+      },
+      "15": {
+        "v1.2": 0.14,
+        "v1.3": 0.14,
+        "partials": 1,
+        "partial_credit": 0.25
+      },
+      "16": {
+        "v1.2": 0.14,
+        "v1.3": 0.14,
+        "partials": 1,
+        "partial_credit": 0.25
+      }
+    },
+    "step12 LLM @30": {
+      "00": {
+        "v1.2": 1.2,
+        "v1.3": 0.887,
+        "partials": 4,
+        "partial_credit": 0.6875
+      },
+      "01": {
+        "v1.2": -1.02,
+        "v1.3": -1.02,
+        "partials": 1,
+        "partial_credit": 0.25
+      },
+      "02": {
+        "v1.2": -0.02,
+        "v1.3": -0.02,
+        "partials": 1,
+        "partial_credit": 0.25
+      },
+      "03": {
+        "v1.2": 1.04,
+        "v1.3": 1.04,
+        "partials": 1,
+        "partial_credit": 0.25
+      },
+      "04": {
+        "v1.2": -0.34,
+        "v1.3": -0.34,
+        "partials": 1,
+        "partial_credit": 0.25
+      },
+      "05": {
+        "v1.2": -1.09,
+        "v1.3": -1.09,
+        "partials": 0,
+        "partial_credit": 0.0
+      },
+      "06": {
+        "v1.2": 1.48,
+        "v1.3": 1.167,
+        "partials": 3,
+        "partial_credit": 0.4375
+      },
+      "07": {
+        "v1.2": 0.73,
+        "v1.3": 0.73,
+        "partials": 0,
+        "partial_credit": 0.0
+      },
+      "10": {
+        "v1.2": -0.96,
+        "v1.3": -0.96,
+        "partials": 1,
+        "partial_credit": 0.25
+      },
+      "11": {
+        "v1.2": -0.02,
+        "v1.3": -0.02,
+        "partials": 0,
+        "partial_credit": 0.0
+      },
+      "12": {
+        "v1.2": -1.46,
+        "v1.3": -1.46,
+        "partials": 1,
+        "partial_credit": 0.25
+      },
+      "13": {
+        "v1.2": -1.21,
+        "v1.3": -1.21,
+        "partials": 0,
+        "partial_credit": 0.0
+      },
+      "14": {
+        "v1.2": -0.34,
+        "v1.3": -0.34,
+        "partials": 1,
+        "partial_credit": 0.25
+      },
+      "15": {
+        "v1.2": -0.04,
+        "v1.3": -0.04,
+        "partials": 1,
+        "partial_credit": 0.25
+      },
+      "16": {
+        "v1.2": 1.46,
+        "v1.3": 0.206,
+        "partials": 7,
+        "partial_credit": 0.4961
+      }
+    }
+  }
+}

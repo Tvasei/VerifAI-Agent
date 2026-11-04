@@ -1,0 +1,74 @@
+[
+  {
+    "test": "B8",
+    "check": "frame period, one stop bit",
+    "expected": 160,
+    "observed": 178,
+    "passed": false,
+    "note": ""
+  },
+  {
+    "test": "B8",
+    "check": "frame period, two stop bits",
+    "expected": 176,
+    "observed": 196,
+    "passed": false,
+    "note": ""
+  },
+  {
+    "test": "B8",
+    "check": "stop region grows by exactly one bit-time",
+    "expected": 16,
+    "observed": 18,
+    "passed": false,
+    "note": ""
+  },
+  {
+    "test": "B8",
+    "check": "frame period at 7 data bits",
+    "expected": 144,
+    "observed": 160,
+    "passed": false,
+    "note": ""
+  },
+  {
+    "test": "B8",
+    "check": "received byte at 7 data bits keeps low bits only",
+    "expected": "0x0000007f",
+    "observed": "0x0000007f",
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B8",
+    "check": "frame period at 6 data bits",
+    "expected": 128,
+    "observed": 142,
+    "passed": false,
+    "note": ""
+  },
+  {
+    "test": "B8",
+    "check": "received byte at 6 data bits keeps low bits only",
+    "expected": "0x0000003f",
+    "observed": "0x0000003f",
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B8",
+    "check": "frame period at 5 data bits",
+    "expected": 112,
+    "observed": 124,
+    "passed": false,
+    "note": ""
+  },
+  {
+    "test": "B8",
+    "check": "received byte at 5 data bits keeps low bits only",
+    "expected": "0x0000001f",
+    "observed": "0x0000001f",
+    "passed": true,
+    "note": ""
+  }
+]

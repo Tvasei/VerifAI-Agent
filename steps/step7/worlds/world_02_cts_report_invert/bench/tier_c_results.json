@@ -1,0 +1,74 @@
+[
+  {
+    "test": "C9",
+    "check": "CTS report bit mirrors inactive pin",
+    "expected": 1,
+    "observed": 0,
+    "passed": false,
+    "note": ""
+  },
+  {
+    "test": "C9",
+    "check": "CTS report bit mirrors active pin",
+    "expected": 0,
+    "observed": 1,
+    "passed": false,
+    "note": ""
+  },
+  {
+    "test": "C9",
+    "check": "no transmission while CTS inactive and bit30=0",
+    "expected": 0,
+    "observed": 0,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "C9",
+    "check": "byte stays queued while blocked",
+    "expected": 14,
+    "observed": 14,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "C9",
+    "check": "the SETUP write itself flushes the TX queue (RTL behavior)",
+    "expected": 15,
+    "observed": 15,
+    "passed": true,
+    "note": "tx_uart_reset pulses on every SETUP write (wbuart.v)"
+  },
+  {
+    "test": "C9",
+    "check": "the flip does NOT release the transmitter (deadlock)",
+    "expected": 0,
+    "observed": 0,
+    "passed": true,
+    "note": "FINDING: r_setup latches only when !o_busy, and the held state is busy"
+  },
+  {
+    "test": "C9",
+    "check": "transmitter recovers when CTS asserts",
+    "expected": "[0xb1]",
+    "observed": "['0xb1']",
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "C9",
+    "check": "with bit30=1 set in advance, byte transmits despite inactive CTS",
+    "expected": "[0xb2]",
+    "observed": "['0xb2']",
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "C9",
+    "check": "byte transmits with bit30=0 when CTS is active (control)",
+    "expected": "[0xb3]",
+    "observed": "['0xb3']",
+    "passed": true,
+    "note": ""
+  }
+]

@@ -1,0 +1,50 @@
+[
+  {
+    "test": "C3",
+    "check": "three bytes queued before the break",
+    "expected": 3,
+    "observed": 3,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "C3",
+    "check": "break bit reported during the break",
+    "expected": 1,
+    "observed": 1,
+    "passed": true,
+    "note": "raw=0x00000821"
+  },
+  {
+    "test": "C3",
+    "check": "RX reads empty during the break (flushed)",
+    "expected": 1,
+    "observed": 0,
+    "passed": false,
+    "note": ""
+  },
+  {
+    "test": "C3",
+    "check": "FIFO ready clear during the break",
+    "expected": 0,
+    "observed": 1,
+    "passed": false,
+    "note": ""
+  },
+  {
+    "test": "C3",
+    "check": "first byte after the break is a phantom 0x00",
+    "expected": "0x00",
+    "observed": "0x00000022",
+    "passed": false,
+    "note": "FINDING: a stale write strobe fires when the receiver reaches IDLE"
+  },
+  {
+    "test": "C3",
+    "check": "receiver recovers after the break (byte 0x24)",
+    "expected": "0x24",
+    "observed": "0x00000023",
+    "passed": false,
+    "note": ""
+  }
+]

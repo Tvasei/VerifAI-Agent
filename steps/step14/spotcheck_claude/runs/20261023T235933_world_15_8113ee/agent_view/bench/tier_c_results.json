@@ -1,0 +1,50 @@
+[
+  {
+    "test": "C5",
+    "check": "error pulse fires on the 16th byte (the FIFO is already full)",
+    "expected": true,
+    "observed": true,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "C5",
+    "check": "FIFO raw with 15 stored + 1 refused (golden)",
+    "expected": "0x403f403f",
+    "observed": "0x403f403f",
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "C5",
+    "check": "error pulse fires on the 17th byte too",
+    "expected": true,
+    "observed": true,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "C5",
+    "check": "the 15 stored bytes read back in order",
+    "expected": "[48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62]",
+    "observed": "[48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62]",
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "C5",
+    "check": "the refused 16th slot still reads, as 0x00",
+    "expected": "0x00",
+    "observed": "0x00000000",
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "C5",
+    "check": "queue empty after 16 reads (the 17th byte never existed)",
+    "expected": 1,
+    "observed": 1,
+    "passed": true,
+    "note": ""
+  }
+]

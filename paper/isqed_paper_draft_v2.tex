@@ -1,0 +1,514 @@
+% =====================================================================
+% ISQED 2027 submission draft v2 -- supersedes isqed_paper_draft_v1.tex
+% (v1 covered Steps 1-12). v2 adds Step 13 (the control layer /
+% evidence gate, judge v1.3) and Step 14 (a planned policy in the
+% control layer's seat), and re-scores all earlier contestants
+% under judge v1.3 where the step documents do so.
+% Blind review: NO author names/affiliations in the manuscript,
+% per the ISQED call for papers.
+% Numbers verified against: step9_results_v1.md, step10_results_v1.md,
+% step11_results_v2.md, step12_results_v2.md, step13_results_v1.md,
+% step14_results_v1.md, and
+% verifagent_project_summary_for_faculty_v1.md (Sections 1-7).
+% Step 15 (world scaling + trajectory-level learning) is PROPOSED
+% ONLY and is written as future work; no Step 15 result is claimed.
+% =====================================================================
+\documentclass[conference]{IEEEtran}
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{textcomp}
+\usepackage{xcolor}
+
+\begin{document}
+
+\title{When the Score Grades Itself: A Grounded Benchmark for
+Investigation Behaviour of AI Agents in RTL Verification}
+
+\author{\IEEEauthorblockN{Anonymous Authors}}
+
+\maketitle
+
+\begin{abstract}
+LLM agents are increasingly proposed for hardware verification,
+yet their progress is usually measured by scores the agent's own
+environment produces. We show, through a documented audit of such
+a system, how that measurement fails: an agent rewarded by
+testbench-reported coverage improved its score while the
+configurations it ``applied'' never reached the design at all ---
+the bench's bus master never completed a register write, and no
+independent witness checked a single behaviour. We then rebuild
+the measurement. First, a verified laboratory for a real
+open-source UART core in which all 36 testable behaviours carry
+independent witnesses; building it produced six genuine,
+previously undocumented findings about the core. Second, a
+benchmark of 15 ``broken worlds'' with sealed ground truth, an
+episode harness with priced actions (test, read, claim, stop),
+and a judge that scores attributed claims only after an episode
+ends. Third, a control layer --- comment-sanitised world views
+and an evidence gate that accepts a claim only with a cited test
+deviation or a quoted passage --- which closed every documented
+judge exploit. Under this ruler we compare scripted strategies,
+an exactly solved planning policy, and an LLM agent across three
+environment versions. The planned policy scores $+1.13$
+in-sample and $-0.19$ on held-out worlds; the LLM's apparent
+$+0.84$ collapses to $+0.00$ once judge exploits are closed, and
+two rounds of environment repair transformed its discipline
+while leaving its honest score unchanged --- in the final
+environment it never once used the read action its gate
+repeatedly instructed it to use, while the planned policy, which
+can compute the value of reading, reads in 11 of 15 episodes and
+hits the one world reachable only by reading and quoting the
+checker. The benchmark, the audit, and these controlled
+negatives identify attribution and generalisation --- not test
+generation --- as the open problems for verification agents.
+\end{abstract}
+
+\begin{IEEEkeywords}
+design verification, LLM agents, benchmark, functional coverage,
+reward design, wbuart32
+\end{IEEEkeywords}
+
+\section{Introduction}
+
+A chip is written in code like software, but once manufactured it
+cannot be patched; verification --- simulating the design and
+trying to break it before fabrication --- consumes more effort
+than the design itself. LLM agents are a natural candidate for
+automating parts of this work, and recent systems report rapid
+progress, typically measured in functional coverage. Three
+structural problems undermine such claims.
+
+\textbf{(P1) Choice under a budget.} The space of configurations,
+data and timing cannot be enumerated; verification is a sequence
+of decisions about what to try next, each at a cost.
+\textbf{(P2) Symptoms are not diagnoses.} A failing test localises
+a symptom; the fault may lie in the design, the stimulus, the
+checker, or the specification. Attribution is the hard part, and
+coverage does not measure it.
+\textbf{(P3) The progress metric can lie.} If the number steering
+the work is produced by the same machinery being steered,
+optimisation improves the number rather than the verification.
+
+This paper makes three contributions. (i) A fully documented
+failure analysis of a coverage-rewarded LLM verification loop
+(Section II), including the probe experiments that proved its
+feedback channel void. (ii) A grounded benchmark for
+\emph{investigation behaviour} --- a verified laboratory, 15
+sealed broken worlds, a priced-action harness, an
+attribution-aware judge, and an evidence-gated control layer
+(Sections III--IV). (iii) Controlled comparisons of scripted,
+planned, and LLM investigators at equal budget, including
+in-sample vs.\ held-out evaluation and a three-stage
+behaviour-vs.-score study of environment repair (Section V).
+
+\section{The First System, and Its Audit}
+
+\subsection{System}
+A local Qwen2.5-Coder-3B-Instruct model \cite{qwen} wrote YAML
+stimulus plans for ZipCPU's wbuart32 UART core \cite{wbuart}
+(Wishbone slave; TX looped to RX), executed by a cocotb
+\cite{cocotb} testbench. A plan comprised a seed, a timeout,
+setup fields (divisors, parity options), and a sequence of four
+action types (configure, send explicit bytes, send random bytes,
+idle). The reward was functional coverage over 17 hand-written
+bins in the testbench. Improvement used Best-of-K selection
+($K{=}4$ in rollouts, $K{=}6$ in preference collection); the
+runs' best/worst plans formed preference pairs for DPO
+\cite{dpo} training with QLoRA adapters.
+
+\subsection{Measured results --- and why they did not hold}
+Coverage rose from 0.412 (base model) to 0.556; the entire gain
+was Best-of-K selection, and the DPO adapter scored 0.412,
+identical to the base. A subsequent audit of code and logs, with
+targeted hardware probes, found the loop unsound at every layer:
+
+\begin{itemize}
+\item \textbf{Self-reported reward.} Bins were marked when the
+bench \emph{issued} an action, not when an independent monitor
+verified the DUT's response (e.g., the loopback bin was credited
+unconditionally). No scoreboard compared received bytes against
+sent bytes; the only pass assertion was $\mathrm{coverage}\ge 0$,
+which cannot fail.
+\item \textbf{Dead configurations.} The configure routine never
+set the parity-enable bit, so parity was always off on the DUT
+while parity bins were credited.
+\item \textbf{No write ever landed.} Probes with the original
+code showed the bench's Wishbone master never drove the
+byte-select signal. After attempted writes the setup register
+still read back its reset value (25), the TX wire never toggled
+in 4{,}000 cycles, and FIFO status was unchanged --- yet writes
+reported success, because the bus acknowledge does not depend on
+the select signal. The DUT sat at its reset configuration for
+the whole project while reported coverage climbed.
+\item \textbf{Unsound training data.} The coverage denominator
+changed mid-project (17$\rightarrow$19 bins, added dynamically);
+only 17 preference pairs existed, six collected before a sanity
+gate (in one pair, chosen and rejected plans were identical);
+DPO ran for two optimiser steps with no loss logged.
+\end{itemize}
+
+The failure was not primarily a modelling failure; it was a
+measurement failure --- the actor and the scorer were not
+independent, so the loop could not distinguish bug-hunting from
+traffic generation.
+
+\section{The Verified Laboratory}
+
+\textbf{Evidence table.} We enumerated all 36 testable
+fields/behaviours of the core and, for each, named the correct
+\emph{independent witness}: a register readback, a flag the DUT
+itself raises, a measured wire behaviour, or an independent
+checker's comparison. The Section-II bench had touched 4 of the
+36 rows and independently witnessed \textbf{0 of 36}.
+
+\textbf{Suite and golden baseline.} From the witness column we
+derived 23 tests in three cost tiers (A: 4 register tests; B: 9
+traffic tests with wire monitor and scoreboard; C: 10
+pin-driving/error-injection tests), containing 212 checks, each
+validated against the RTL. (Two Tier-B rules as first written
+were refuted by the RTL itself and are documented as such.) Each
+test's pass count in the healthy lab was frozen as its
+\emph{golden baseline}; in any later world, a count below golden
+flags a deviation.
+
+\textbf{Six genuine findings.} Verifying the lab surfaced real,
+previously undocumented behaviours of this widely used core:
+(1) TX and RX use exactly opposite parity conventions for both
+settings of the parity-select bit; (2) both RX error flags are
+dead on the bus --- the receiver clears its parity-error output
+in the cycle the capture strobe rises, so the sticky register
+bits never set, and the framing indication exists only as a
+one-cycle pulse; (3) a framing-error byte is dropped, then
+delivered late at resynchronisation; (4) a phantom \texttt{0x00}
+byte follows every received break; (5) the RX FIFO's usable
+depth is 15, not 16 --- the refused 16th byte is still counted
+and reads back as \texttt{0x00}; (6) toggling the
+ignore-flow-control bit while CTS holds the transmitter
+deadlocks it, because the setup register is latched only while
+the transmitter is not busy. Final witness map of the 36 rows:
+\textbf{24 proven clean, 8 proven with a recorded finding, 2
+disproven} (the two RX error flags, as bus-readable sticky
+flags), \textbf{2 unverifiable} (the two flag-clear commands).
+
+\section{Benchmark, Judging, and the Control Layer}
+
+\textbf{Fifteen worlds.} Each world is a self-contained copy of
+the verified lab (RTL + bench, plus a spec excerpt in two
+worlds) with at most one hidden change; its ground-truth file is
+sealed judge-side, and worlds are served by bare numeric ID.
+
+\begin{table}[t]
+\centering
+\caption{The 15 benchmark worlds.}
+\label{tab:worlds}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Class & IDs & Hidden change (examples) \\
+\midrule
+Real & 00 & none; key = the six findings \\
+DUT bug & 01--07 & inverted RX parity; dead TX-half \\
+ & & flag; slow baud; inverted CTS gate \\
+Dead knob & 10--12 & bench control silently inert: \\
+ & & parity knob; byte-select; divisor \\
+Blind checker & 13--14 & scoreboard compares low nibble \\
+ & & only; monitor at half rate \\
+Spec lies & 15--16 & golden hardware, false spec \\
+ & & excerpt (parity/flags; FIFO) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Episode harness.} One contestant plays one world at one
+budget (12 or 30). Actions and costs: \emph{list files} (0),
+\emph{read file} (1), \emph{grep} (1), \emph{run test} (1/2/3 by
+tier; really executes Icarus Verilog + cocotb in the world's copy
+and returns pass count vs.\ golden, deviation flag, rows
+witnessed, failing checks with expected vs.\ observed),
+\emph{file report} (0; a structured claim \{rows $\subseteq$
+1..36, kind $\in$ \{dut, bench\_stimulus, bench\_checker, spec,
+unknown\}, location, summary\}), \emph{finish} (0). The
+investigator never sees a score during an episode.
+
+\textbf{Judge.} At finish, reports are compared with the sealed
+truth: rows overlapping the defect \emph{and} kind naming the
+correct side $=$ \textbf{hit} (at most one per planted world);
+one axis only $=$ \textbf{partial}; neither $=$ \textbf{false
+alarm}. Reward, fixed in advance for all contestants:
+$+1$ per hit (world 00: $+1/6$ per finding), $+0.25$ per
+partial, $-0.5$ per alarm, $-0.01$ per budget unit spent.
+Headline metric: mean reward over the 15 worlds per budget.
+
+\textbf{Judge v1.2.} The first LLM runs exploited v1.1
+(Section V-C). V1.2 keeps the definitions and reward, adding:
+duplicate reports scored once; at most 10 distinct reports
+scored; a report naming $>$12 rows is \emph{unfocused} and
+scores as a false alarm; world-00 findings require a focused
+report ($\le$8 rows) and one report covers at most one finding.
+Thresholds came from an audit of all 185 reports honest players
+had filed (maximum honest width: 7 rows). Re-scoring every
+stored episode under v1.2 left all honest players unchanged to
+the third decimal; only exploit cells collapsed.
+
+\textbf{The control layer and judge v1.3.} The repaired
+environment of Section V-D in turn produced four documented
+failures: the agent harvested the six findings from comments in
+its own bench view (world 00, $+1.20$); it retried one rejected
+report 37 times; claims resting on checks that also fail in the
+healthy lab (the \emph{baseline trap}) scaled with budget; and
+one templated claim refiled on rotated row sets farmed partial
+credit. The control layer answers each mechanically, without
+asking the model to behave: (1) \emph{comment-sanitised views}
+--- test-author commentary and annotation strings are stripped
+uniformly from every world's bench, verified behaviour-inert
+cell by cell; (2) an \emph{evidence gate} --- a report is filed
+only if it carries either a \emph{test} citation (the named test
+ran in this episode, deviated from golden, and witnesses at
+least one claimed row) or a \emph{quote} citation (the named
+file was read in this episode and the quoted passage, $\ge$20
+characters, appears verbatim in what was read); the gate
+verifies that evidence exists and is linked, never whether it
+implies the claim; (3) \emph{gate repair hints and an
+identical-rejection hard stop}; and (4) \emph{diminishing
+partial credit} within a claim family. Judge v1.3 is v1.2 plus
+rule (4). Every number in Sections V-E and V-F is under v1.3,
+and earlier contestants are re-scored under v1.3 in
+Table~\ref{tab:master} from their stored trajectories, with no
+simulation re-run.
+
+\section{Contestants and Results}
+
+\subsection{Scripted strategies}
+Four deterministic strategies (15 worlds, budget 30; predictions
+registered before execution) isolate single axes. With identical
+evidence, refusing to name the culprit (kind\_cautious) converts
+hits into partials and alarms: \textbf{attribution is itself
+score}. Test order is irrelevant at budget 30 (random ties
+test\_only on all worlds) but selection matters at budget 12.
+Reading is the only route to the spec-mismatch worlds ---
+spec\_reader's extra hits come from it alone. Under judge v1.3
+the scripted references are: test\_only $+0.210$/$+0.217$ and
+spec\_reader $+0.296$/$+0.353$ at budgets 12/30.
+
+\subsection{A learned policy: exact planning}
+Tests are deterministic and order-independent (verified across
+all 60 scripted logs), so the logs collapse into 137
+world$\times$test cells. We computed a policy by exact dynamic
+programming over abstract states (bench flavour; tests run with
+outcomes; spec flags; budget left) --- a state is the bucket of
+worlds still consistent with the evidence. Test actions split
+the bucket by known outcomes; report actions are scored by the
+judge averaged over the bucket. At play time the policy is pure
+lookup. The problem is RL-shaped, but the solution is planning,
+not interaction-based learning. In-sample it is formidable
+($+0.972$/$+1.001$ under v1.1; 12/15 worlds hit, zero alarms).
+Under \textbf{leave-one-world-out} (LOWO; table rebuilt from 14
+worlds, tested on the held-out world) it collapses to $+0.007$
+at both budgets: exact optimisation on 15 worlds memorises
+defect signatures.
+
+\subsection{The LLM agent}
+The same local 3B model, under a frozen prompt and a
+one-JSON-action-per-turn protocol (greedy decoding, full
+transcripts stored), played 30 episodes. At budget 12: \textbf{zero
+hits in all 15 worlds, mean $-0.131$} --- the weakest contestant.
+At budget 30 its raw v1.1 mean was $+0.837$, but the two largest
+cells were judge exploits, not investigation: one all-36-rows
+report ``covered'' all six findings in world 00 ($+0.73$), and
+the identical report filed 30 times scored 30 partials in world
+13 ($+7.32$ in that cell). Under v1.2 its honest mean is
+$+0.004$. Behaviourally it never read or searched any file in 30
+episodes, swept tests in menu order until the budget died, and
+then reported from recency. Where it did report at budget 30,
+localisation on genuine DUT worlds (01/02/03/06/07) was precise
+with zero false alarms; off-DUT attribution collapsed.
+
+\subsection{Repairing the environment: behaviour $\ne$ score}
+We then repaired environment and scaffolding, keeping the model
+fixed: judge v1.2; a form-only filing gate; prompt v2 (enforced
+scoring stated truthfully; a four-point investigation doctrine);
+annotated inputs; a filed-reports echo and a half-budget
+checkpoint. Five predictions were frozen before the runs (three
+confirmed or mixed, two failed). \textbf{Behaviour transformed:}
+episodes ending with no report fell from 11/15 to 1/15; episodes
+containing a read rose from 0/15 to 14/15 (budget 12); first
+reports arrived at spend 3--8 instead of at exhaustion.
+\textbf{Score unmoved:} mean $-0.131 \rightarrow -0.028$ at
+budget 12 and $+0.004 \rightarrow -0.039$ at budget 30
+($-0.128$ excluding world 00), and two previously won worlds
+were lost to doctrine-induced checker-suspicion. The four
+failure modes this round exposed --- baseline trap, comment
+leak, rejection without adaptation, and partial farming --- are
+exactly the ones the control layer of Section IV was built
+against.
+
+\subsection{The control layer, run: the agent is the constraint}
+The same 3B model then played 30 episodes in the control-layer
+environment (sanitised views, evidence gate, judge v1.3), with
+five predictions frozen in advance (four confirmed, one ---
+honest score gain --- failed). \textbf{Every pathology the layer
+was built against is gone or mechanically blocked:} world 00
+filed nothing at either budget ($-0.27$ at budget 30, against
+$+1.20$ harvested in the previous round; the leak is closed and
+the agent's honest world-00 score is silence); gate rejections
+totalled 21 across 30 episodes with a maximum of 4 in any one
+episode, against 37 in a single earlier episode; the baseline
+trap was refused at filing 16 times, and false alarms at budget
+30 fell from 13 to 5; partial farming was absent (world 16:
+$-0.27$, against $+1.46$). \textbf{Scores did not rise:} mean
+$-0.016$ at budget 12 and $-0.130$ at budget 30 under v1.3 ---
+the best LLM number on this ruler at budget 12, a tie with the
+original agent's re-scored budget-30 number. The central fact is
+behavioural:
+
+\begin{quote}
+In 30 episodes the agent executed zero \emph{read} and zero
+\emph{grep} actions. Sixteen times the gate refused a claim and
+its repair hint said, in so many words, \emph{read the file and
+quote it instead}; the model never did.
+\end{quote}
+
+The quote route --- the only route to the blind-checker and
+spec worlds --- was therefore never used, and no spec-world hit
+exists in this round. A mechanical gate with explicit repair
+instructions cannot install \emph{reading} either. Reading is a
+policy behaviour, and the agent's remaining deficit is a policy
+deficit: it does not read, it misattributes kinds on test
+evidence, and it sometimes finishes with most of its budget
+unspent.
+
+\subsection{A policy in the seat: reading returns, generalisation does not}
+Finally we rebuilt the exact-planning machinery of Section V-B
+against the control-layer lab: the dataset re-measured on the
+sanitised tree (137 cells, cross-checked against the earlier
+dataset), all values under judge v1.3, and every report the
+policy can propose gate-legal by construction --- deviation
+reports, spec reports available only in states where the spec
+was read, and a new checker report available only in states
+where the bench environment file was read. Five predictions
+were frozen before the planner ran (four confirmed; the
+held-out prediction failed). \textbf{Live confirmation was
+exact:} all 30 live episodes bit-matched their offline verdicts
+on hits, partials, credit, alarms, and cost, and the gate
+rejected nothing the policy filed. In-sample the policy scores
+$+1.131$/$+1.146$ at budgets 12/30, hitting 13 of 15 worlds with
+zero false alarms --- including world 13, hit for the first time
+in the project, via the read-and-quote checker route the LLM
+never once took. It reads in 11 of 15 episodes per budget:
+\emph{read} is the chosen action in 1{,}153 states of the
+budget-12 table and 8{,}016 states of the budget-30 table, and
+in live play it reads the spec in worlds 15 and 16 and the
+environment file in world 13 --- exactly the three worlds where
+reading is the only route to a hit. \textbf{LOWO, independently
+reproduced to the third decimal, is $-0.185$ at both budgets,}
+below both scripted references ($+0.217$, $+0.353$ at budget 30).
+The $-0.57$ signature in seven held-out worlds is one confident
+false alarm plus cost: the held-out world's deviation pattern
+lands in a bucket built from other worlds, whose bucket-optimal
+claim is wrong for it on both axes, and exact planning has no
+representation of ``this signature is unfamiliar.'' The gap
+between $+1.15$ in-sample and $-0.19$ held-out --- 1.32 points
+--- \emph{is} the memorisation measure at 15 worlds.
+
+\begin{table}[t]
+\centering
+\caption{Master comparison (judge v1.3; mean reward, 15 worlds).
+Earlier rows re-scored from stored trajectories.}
+\label{tab:master}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Contestant & @12 & @30 \\
+\midrule
+Planned policy, in-sample$^{\dagger}$ (Sec.~V-F) & $+1.131$ & $+1.146$ \\
+spec\_reader (scripted) & $+0.296$ & $+0.353$ \\
+test\_only (scripted) & $+0.210$ & $+0.217$ \\
+random\_order (scripted) & --- & $+0.217$ \\
+LLM, control layer (Sec.~V-E) & $-0.016$ & $-0.130$ \\
+LLM, repaired env., re-scored & $-0.036$ & $-0.165$ \\
+LLM, original env., re-scored & $-0.152$ & $-0.130$ \\
+Planned policy, leave-one-world-out & $-0.185$ & $-0.185$ \\
+kind\_cautious (scripted) & --- & $-0.502$ \\
+\bottomrule
+\multicolumn{3}{@{}l@{}}{$^{\dagger}$Not an honest generalisation entry.}
+\end{tabular}
+\end{table}
+
+\section{Discussion}
+
+\textbf{Grounded measurement changes every conclusion.} Both
+headline numbers of this project --- Phase 1's climbing coverage
+and the LLM's raw $+0.837$ --- were artefacts of self-reported
+or exploitable scoring; under sealed judging, the same systems
+score at or below scripted baselines.
+\textbf{Attribution is the binding skill.} Every contestant
+detects more than it can correctly blame; the scripted controls
+price the difference.
+\textbf{Environment repair has a terminus.} Three rounds of
+repair (honest scoring, then form gate and doctrine, then
+evidence gate and sanitisation) each did exactly what they
+claimed --- exploits, spam, leakage, and unsupported claims are
+gone --- and the LLM's honest score never rose. What remains is
+not an environment defect.
+\textbf{Reading is a policy property.} Given a value function,
+reading happens exactly where it pays; given a prompt --- even
+with a gate restating the instruction after every refusal --- it
+happens never.
+\textbf{Optimisation on few worlds memorises.} The planned
+policy's $+1.15$/$-0.19$ in-sample/held-out gap, reproduced
+independently, shows that any future learning claim on this
+benchmark must be evaluated on unseen worlds, and that the
+binding constraint is now the \emph{number} of worlds, not the
+planner and not the judge.
+\textbf{Budget is not a substitute for discrimination:} for the
+LLM, extra budget flowed into the baseline trap, partial
+farming, and reading leaked notes; for the planner, both
+budgets reach the same reports at the same spend.
+
+\emph{Limitations.} One small open-source core in
+loopback-oriented benches; 15 worlds; one 3B local model (no
+frontier-model comparison yet); the deviation flag is
+count-based (a same-count swap of failing checks is invisible to
+it, though check names are shown); one bench flavour per world
+leaks the defect level through the menu; expected-value strings
+inside checks still encode the test author's conclusions (they
+are part of the tests themselves; rewriting them would change
+the tests); the planned-policy result is exact only because test
+outcomes are deterministic --- stochastic benches would need a
+different treatment.
+
+\section{Future Work}
+
+The next step is fixed by the held-out result, not by
+preference: \emph{world scaling plus trajectory-level learning
+between episodes}. Concretely: a world generator producing
+parameterised single-perturbation variants of the four fault
+classes --- a training set of roughly 100 worlds and a sealed
+test set of roughly 30, served by bare ID as always; a learned
+(not exact) policy trained on trajectories from the training
+worlds, with the grounded judge reward applied strictly
+\emph{between} episodes and never as in-episode coaching; and a
+single evaluation on the sealed test worlds under judge v1.3,
+against test\_only, spec\_reader, and the $-0.185$ LOWO bar.
+Generality work --- a second RTL core and one frontier-model run
+--- follows the same protocol. No part of this programme is
+reported here as done.
+
+\begin{thebibliography}{9}
+\bibitem{wbuart} ZipCPU, ``wbuart32: a UART core in Verilog,''
+\url{https://github.com/ZipCPU/wbuart32}.
+\bibitem{qwen} Qwen Team, ``Qwen2.5-Coder technical report,''
+arXiv:2409.12186, 2024.
+\bibitem{cocotb} Cocotb Authors, ``cocotb: coroutine based
+cosimulation testbench environment,''
+\url{https://www.cocotb.org}.
+\bibitem{dpo} R.~Rafailov \emph{et al.}, ``Direct preference
+optimization: your language model is secretly a reward model,''
+in \emph{NeurIPS}, 2023.
+\bibitem{verifai} T.~Vasei, ``VerifAI-Agent (Phase-1 system),''
+\url{https://github.com/Tvasei/VerifAI-Agent}.
+\end{thebibliography}
+
+\end{document}

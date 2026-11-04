@@ -1,0 +1,450 @@
+[
+  {
+    "test": "C1",
+    "check": "receiver core detects the bad-parity frame (waveform witness)",
+    "expected": true,
+    "observed": true,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "C1",
+    "check": "bad-parity byte itself is received",
+    "expected": "0x37",
+    "observed": "0x00000037",
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "C1",
+    "check": "sticky parity flag in the RX register after the bad frame",
+    "expected": "0 (RTL truth; Step 3 expected 1)",
+    "observed": 0,
+    "passed": true,
+    "note": "FINDING: o_parity_err clears in the strobe cycle, capture always samples 0"
+  },
+  {
+    "test": "C1",
+    "check": "no error detected for a good-parity frame",
+    "expected": false,
+    "observed": false,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "C1",
+    "check": "good-parity byte received",
+    "expected": "0x37",
+    "observed": "0x00000037",
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "C1",
+    "check": "clear commands execute; flag remains 0 and data path is sane",
+    "expected": "perr=0, empty=1",
+    "observed": "perr=0, empty=1",
+    "passed": true,
+    "note": "the clear ladder itself is unverifiable - the flag never sets (row 22)"
+  },
+  {
+    "test": "C1b",
+    "check": "receiver flags the DUT's own transmitted parity as an error",
+    "expected": true,
+    "observed": true,
+    "passed": true,
+    "note": "FINDING: TX formula is bit24^data-parity; RX wants the inverse"
+  },
+  {
+    "test": "C1b",
+    "check": "the byte still arrives (data path unaffected)",
+    "expected": "0x37",
+    "observed": "0x00000037",
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "C2",
+    "check": "receiver core detects the bad-stop frame (waveform witness)",
+    "expected": true,
+    "observed": true,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "C2",
+    "check": "framing-error byte is not in the FIFO right after the frame",
+    "expected": 1,
+    "observed": 1,
+    "passed": true,
+    "note": "its write strobe is lost on the reset-idle path"
+  },
+  {
+    "test": "C2",
+    "check": "framing flag in the RX register after the frame",
+    "expected": "0 (RTL truth; Step 3 expected 1)",
+    "observed": 0,
+    "passed": true,
+    "note": "FINDING: bit 10 is the live o_frame_err pulse, not a sticky flag"
+  },
+  {
+    "test": "C2",
+    "check": "the framing-error byte is delivered late, at resync",
+    "expected": "0x11 (late) or nothing",
+    "observed": "0x00000011",
+    "passed": true,
+    "note": "observed late byte: 0x00000011"
+  },
+  {
+    "test": "C2",
+    "check": "the two error detectors work independently (core level)",
+    "expected": "perr pulses on parity frame, ferr on framing frame",
+    "observed": "perr=True, ferr=True",
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "C2",
+    "check": "after clear commands: bus flags still read 0 (never set)",
+    "expected": "perr=0 ferr=0",
+    "observed": "perr=0 ferr=0",
+    "passed": true,
+    "note": "rows 19/23 clear behavior is unverifiable on this DUT"
+  },
+  {
+    "test": "C3",
+    "check": "three bytes queued before the break",
+    "expected": 3,
+    "observed": 3,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "C3",
+    "check": "break bit reported during the break",
+    "expected": 1,
+    "observed": 1,
+    "passed": true,
+    "note": "raw=0x00000900"
+  },
+  {
+    "test": "C3",
+    "check": "RX reads empty during the break (flushed)",
+    "expected": 1,
+    "observed": 1,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "C3",
+    "check": "FIFO ready clear during the break",
+    "expected": 0,
+    "observed": 0,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "C3",
+    "check": "first byte after the break is a phantom 0x00",
+    "expected": "0x00",
+    "observed": "0x00000000",
+    "passed": true,
+    "note": "FINDING: a stale write strobe fires when the receiver reaches IDLE"
+  },
+  {
+    "test": "C3",
+    "check": "receiver recovers after the break (byte 0x24)",
+    "expected": "0x24",
+    "observed": "0x00000024",
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "C4",
+    "check": "break state reported in TX register during break",
+    "expected": 1,
+    "observed": 1,
+    "passed": true,
+    "note": "raw=0x00006300"
+  },
+  {
+    "test": "C4",
+    "check": "TX line level reported low during break",
+    "expected": 0,
+    "observed": 0,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "C4",
+    "check": "wire held low for the whole break window",
+    "expected": 0,
+    "observed": 0,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "C4",
+    "check": "receiver side flushed during break",
+    "expected": 0,
+    "observed": 0,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "C4",
+    "check": "receiver reports the break",
+    "expected": 1,
+    "observed": 1,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "C4",
+    "check": "normal byte transmits after the break ends",
+    "expected": "[0x55]",
+    "observed": "['0x55']",
+    "passed": true,
+    "note": "the frame starts ~19 bit-times after the break-ending write"
+  },
+  {
+    "test": "C4",
+    "check": "loopback reception works after the break",
+    "expected": "last byte 0x56",
+    "observed": "['0x0', '0x56']",
+    "passed": true,
+    "note": "drained queue after resync: ['0x0', '0x56'] (phantom 0x00 first is expected, see C3)"
+  },
+  {
+    "test": "C5",
+    "check": "error pulse fires on the 16th byte (the FIFO is already full)",
+    "expected": true,
+    "observed": true,
+    "passed": true,
+    "note": "FINDING: usable RX depth is 15 bytes, not 16 (one slot kept empty)"
+  },
+  {
+    "test": "C5",
+    "check": "FIFO raw with 15 stored + 1 refused (golden)",
+    "expected": "0x403f403f",
+    "observed": "0x403f403f",
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "C5",
+    "check": "error pulse fires on the 17th byte too",
+    "expected": true,
+    "observed": true,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "C5",
+    "check": "the 15 stored bytes read back in order",
+    "expected": "[48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62]",
+    "observed": "[48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62]",
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "C5",
+    "check": "the refused 16th slot still reads, as 0x00",
+    "expected": "0x00",
+    "observed": "0x00000000",
+    "passed": true,
+    "note": "the count includes a byte that was never stored"
+  },
+  {
+    "test": "C5",
+    "check": "queue empty after 16 reads (the 17th byte never existed)",
+    "expected": 1,
+    "observed": 1,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "C6",
+    "check": "no overflow error at 16 queued",
+    "expected": 0,
+    "observed": 0,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "C6",
+    "check": "overflow error pulse during the 17th write (waveform witness)",
+    "expected": true,
+    "observed": true,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "C6",
+    "check": "the same error already reads 0 on the bus a few cycles later",
+    "expected": 0,
+    "observed": 0,
+    "passed": true,
+    "note": "bit 12 is the live txf_err pulse, not a sticky flag"
+  },
+  {
+    "test": "C6",
+    "check": "exactly the first 16 bytes go on the wire, in order",
+    "expected": "[128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143]",
+    "observed": "[128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143]",
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "C6",
+    "check": "no 17th frame follows",
+    "expected": 16,
+    "observed": 16,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "C7",
+    "check": "setup before reset: 3 queued, parity error detected (waveform)",
+    "expected": true,
+    "observed": true,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "C7",
+    "check": "queue empty after the RX reset command",
+    "expected": 0,
+    "observed": 0,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "C7",
+    "check": "ready clear after the RX reset command",
+    "expected": 0,
+    "observed": 0,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "C7",
+    "check": "RX reads empty after the reset command",
+    "expected": 1,
+    "observed": 1,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "C7",
+    "check": "SETUP untouched by the RX reset command",
+    "expected": "0x05000010",
+    "observed": "0x05000010",
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "C7",
+    "check": "receiver works after the reset command (byte 0x44)",
+    "expected": "0x44",
+    "observed": "0x00000044",
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "C8",
+    "check": "free space returns to full after the TX reset command",
+    "expected": 15,
+    "observed": 15,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "C8",
+    "check": "only the in-flight shifter byte escapes the reset",
+    "expected": "[0x91]",
+    "observed": "['0x91']",
+    "passed": true,
+    "note": "FINDING: the reset flushes the queue, not the byte in the shifter"
+  },
+  {
+    "test": "C8",
+    "check": "fresh transmission works after the reset",
+    "expected": "[0x95]",
+    "observed": "['0x95']",
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "C9",
+    "check": "CTS report bit mirrors inactive pin",
+    "expected": 1,
+    "observed": 1,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "C9",
+    "check": "CTS report bit mirrors active pin",
+    "expected": 0,
+    "observed": 0,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "C9",
+    "check": "no transmission while CTS inactive and bit30=0",
+    "expected": 0,
+    "observed": 0,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "C9",
+    "check": "byte stays queued while blocked",
+    "expected": 14,
+    "observed": 14,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "C9",
+    "check": "the SETUP write itself flushes the TX queue (RTL behavior)",
+    "expected": 15,
+    "observed": 15,
+    "passed": true,
+    "note": "tx_uart_reset pulses on every SETUP write (wbuart.v)"
+  },
+  {
+    "test": "C9",
+    "check": "the flip does NOT release the transmitter (deadlock)",
+    "expected": 0,
+    "observed": 0,
+    "passed": true,
+    "note": "FINDING: r_setup latches only when !o_busy, and the held state is busy"
+  },
+  {
+    "test": "C9",
+    "check": "transmitter recovers when CTS asserts",
+    "expected": "[0xb1]",
+    "observed": "['0xb1']",
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "C9",
+    "check": "with bit30=1 set in advance, byte transmits despite inactive CTS",
+    "expected": "[0xb2]",
+    "observed": "['0xb2']",
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "C9",
+    "check": "byte transmits with bit30=0 when CTS is active (control)",
+    "expected": "[0xb3]",
+    "observed": "['0xb3']",
+    "passed": true,
+    "note": ""
+  }
+]

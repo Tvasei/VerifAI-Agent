@@ -1,0 +1,186 @@
+[
+  {
+    "test": "B1",
+    "check": "scoreboard rejects a deliberately wrong expectation",
+    "expected": true,
+    "observed": true,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B1",
+    "check": "byte 0 arrives in RX",
+    "expected": true,
+    "observed": false,
+    "passed": false,
+    "note": ""
+  },
+  {
+    "test": "B1",
+    "check": "scoreboard order match byte 0 (0x00)",
+    "expected": true,
+    "observed": true,
+    "passed": true,
+    "note": "rx_read=0x00 raw=0x00000100"
+  },
+  {
+    "test": "B1",
+    "check": "byte 1 arrives in RX",
+    "expected": true,
+    "observed": true,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B1",
+    "check": "scoreboard order match byte 1 (0xff)",
+    "expected": true,
+    "observed": true,
+    "passed": true,
+    "note": "rx_read=0xff raw=0x000000ff"
+  },
+  {
+    "test": "B1",
+    "check": "byte 2 arrives in RX",
+    "expected": true,
+    "observed": true,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B1",
+    "check": "scoreboard order match byte 2 (0x55)",
+    "expected": true,
+    "observed": true,
+    "passed": true,
+    "note": "rx_read=0x55 raw=0x00000055"
+  },
+  {
+    "test": "B1",
+    "check": "byte 3 arrives in RX",
+    "expected": true,
+    "observed": true,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B1",
+    "check": "scoreboard order match byte 3 (0xaa)",
+    "expected": true,
+    "observed": true,
+    "passed": true,
+    "note": "rx_read=0xaa raw=0x000000aa"
+  },
+  {
+    "test": "B1",
+    "check": "byte 4 arrives in RX",
+    "expected": true,
+    "observed": true,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B1",
+    "check": "scoreboard order match byte 4 (0x01)",
+    "expected": true,
+    "observed": true,
+    "passed": true,
+    "note": "rx_read=0x01 raw=0x00000001"
+  },
+  {
+    "test": "B1",
+    "check": "byte 5 arrives in RX",
+    "expected": true,
+    "observed": true,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B1",
+    "check": "scoreboard order match byte 5 (0x80)",
+    "expected": true,
+    "observed": true,
+    "passed": true,
+    "note": "rx_read=0x80 raw=0x00000080"
+  },
+  {
+    "test": "B1",
+    "check": "byte 6 arrives in RX",
+    "expected": true,
+    "observed": true,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B1",
+    "check": "scoreboard order match byte 6 (0x3c)",
+    "expected": true,
+    "observed": true,
+    "passed": true,
+    "note": "rx_read=0x3c raw=0x0000003c"
+  },
+  {
+    "test": "B1",
+    "check": "wire frame count",
+    "expected": 7,
+    "observed": 7,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "B1",
+    "check": "wire frame 0 carries 0x00 in default format",
+    "expected": true,
+    "observed": true,
+    "passed": true,
+    "note": "decoded=0x00 bits=[0, 0, 0, 0, 0, 0, 0, 0, 0, 1]"
+  },
+  {
+    "test": "B1",
+    "check": "wire frame 1 carries 0xff in default format",
+    "expected": true,
+    "observed": true,
+    "passed": true,
+    "note": "decoded=0xff bits=[0, 1, 1, 1, 1, 1, 1, 1, 1, 1]"
+  },
+  {
+    "test": "B1",
+    "check": "wire frame 2 carries 0x55 in default format",
+    "expected": true,
+    "observed": true,
+    "passed": true,
+    "note": "decoded=0x55 bits=[0, 1, 0, 1, 0, 1, 0, 1, 0, 1]"
+  },
+  {
+    "test": "B1",
+    "check": "wire frame 3 carries 0xaa in default format",
+    "expected": true,
+    "observed": true,
+    "passed": true,
+    "note": "decoded=0xaa bits=[0, 0, 1, 0, 1, 0, 1, 0, 1, 1]"
+  },
+  {
+    "test": "B1",
+    "check": "wire frame 4 carries 0x01 in default format",
+    "expected": true,
+    "observed": true,
+    "passed": true,
+    "note": "decoded=0x01 bits=[0, 1, 0, 0, 0, 0, 0, 0, 0, 1]"
+  },
+  {
+    "test": "B1",
+    "check": "wire frame 5 carries 0x80 in default format",
+    "expected": true,
+    "observed": true,
+    "passed": true,
+    "note": "decoded=0x80 bits=[0, 0, 0, 0, 0, 0, 0, 0, 1, 1]"
+  },
+  {
+    "test": "B1",
+    "check": "wire frame 6 carries 0x3c in default format",
+    "expected": true,
+    "observed": true,
+    "passed": true,
+    "note": "decoded=0x3c bits=[0, 0, 0, 1, 1, 1, 1, 0, 0, 1]"
+  }
+]

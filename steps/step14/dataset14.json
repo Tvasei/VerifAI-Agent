@@ -1,0 +1,3349 @@
+{
+  "00": {
+    "flavor": "step6",
+    "tests": {
+      "C1": {
+        "n_pass": 6,
+        "n_checks": 6,
+        "golden": 6,
+        "deviation": false,
+        "failing": [],
+        "check_names": [
+          "receiver core detects the bad-parity frame (waveform witness)",
+          "bad-parity byte itself is received",
+          "sticky parity flag in the RX register after the bad frame",
+          "no error detected for a good-parity frame",
+          "good-parity byte received",
+          "clear commands execute; flag remains 0 and data path is sane"
+        ],
+        "rows": [
+          18,
+          22
+        ]
+      },
+      "C1B": {
+        "n_pass": 2,
+        "n_checks": 2,
+        "golden": 2,
+        "deviation": false,
+        "failing": [],
+        "check_names": [
+          "receiver flags the DUT's own transmitted parity as an error",
+          "the byte still arrives (data path unaffected)"
+        ],
+        "rows": [
+          2
+        ]
+      },
+      "C2": {
+        "n_pass": 6,
+        "n_checks": 6,
+        "golden": 6,
+        "deviation": false,
+        "failing": [],
+        "check_names": [
+          "receiver core detects the bad-stop frame (waveform witness)",
+          "framing-error byte is not in the FIFO right after the frame",
+          "framing flag in the RX register after the frame",
+          "the framing-error byte is delivered late, at resync",
+          "the two error detectors work independently (core level)",
+          "after clear commands: bus flags still read 0 (never set)"
+        ],
+        "rows": [
+          19,
+          23
+        ]
+      },
+      "C3": {
+        "n_pass": 6,
+        "n_checks": 6,
+        "golden": 6,
+        "deviation": false,
+        "failing": [],
+        "check_names": [
+          "three bytes queued before the break",
+          "break bit reported during the break",
+          "RX reads empty during the break (flushed)",
+          "FIFO ready clear during the break",
+          "first byte after the break is a phantom 0x00",
+          "receiver recovers after the break (byte 0x24)"
+        ],
+        "rows": [
+          20
+        ]
+      },
+      "C4": {
+        "n_pass": 7,
+        "n_checks": 7,
+        "golden": 7,
+        "deviation": false,
+        "failing": [],
+        "check_names": [
+          "break state reported in TX register during break",
+          "TX line level reported low during break",
+          "wire held low for the whole break window",
+          "receiver side flushed during break",
+          "receiver reports the break",
+          "normal byte transmits after the break ends",
+          "loopback reception works after the break"
+        ],
+        "rows": [
+          27,
+          35
+        ]
+      },
+      "C5": {
+        "n_pass": 6,
+        "n_checks": 6,
+        "golden": 6,
+        "deviation": false,
+        "failing": [],
+        "check_names": [
+          "error pulse fires on the 16th byte (the FIFO is already full)",
+          "FIFO raw with 15 stored + 1 refused (golden)",
+          "error pulse fires on the 17th byte too",
+          "the 15 stored bytes read back in order",
+          "the refused 16th slot still reads, as 0x00",
+          "queue empty after 16 reads (the 17th byte never existed)"
+        ],
+        "rows": [
+          21
+        ]
+      },
+      "C6": {
+        "n_pass": 5,
+        "n_checks": 5,
+        "golden": 5,
+        "deviation": false,
+        "failing": [],
+        "check_names": [
+          "no overflow error at 16 queued",
+          "overflow error pulse during the 17th write (waveform witness)",
+          "the same error already reads 0 on the bus a few cycles later",
+          "exactly the first 16 bytes go on the wire, in order",
+          "no 17th frame follows"
+        ],
+        "rows": [
+          30
+        ]
+      },
+      "C7": {
+        "n_pass": 6,
+        "n_checks": 6,
+        "golden": 6,
+        "deviation": false,
+        "failing": [],
+        "check_names": [
+          "setup before reset: 3 queued, parity error detected (waveform)",
+          "queue empty after the RX reset command",
+          "ready clear after the RX reset command",
+          "RX reads empty after the reset command",
+          "SETUP untouched by the RX reset command",
+          "receiver works after the reset command (byte 0x44)"
+        ],
+        "rows": [
+          24
+        ]
+      },
+      "C8": {
+        "n_pass": 3,
+        "n_checks": 3,
+        "golden": 3,
+        "deviation": false,
+        "failing": [],
+        "check_names": [
+          "free space returns to full after the TX reset command",
+          "only the in-flight shifter byte escapes the reset",
+          "fresh transmission works after the reset"
+        ],
+        "rows": [
+          36
+        ]
+      },
+      "C9": {
+        "n_pass": 9,
+        "n_checks": 9,
+        "golden": 9,
+        "deviation": false,
+        "failing": [],
+        "check_names": [
+          "CTS report bit mirrors inactive pin",
+          "CTS report bit mirrors active pin",
+          "no transmission while CTS inactive and bit30=0",
+          "byte stays queued while blocked",
+          "the SETUP write itself flushes the TX queue (RTL behavior)",
+          "the flip does NOT release the transmitter (deadlock)",
+          "transmitter recovers when CTS asserts",
+          "with bit30=1 set in advance, byte transmits despite inactive CTS",
+          "byte transmits with bit30=0 when CTS is active (control)"
+        ],
+        "rows": [
+          7,
+          33
+        ]
+      }
+    },
+    "spec_excerpt": null,
+    "excerpt_topics": [],
+    "env_avail": true
+  },
+  "01": {
+    "flavor": "step6",
+    "tests": {
+      "C1": {
+        "n_pass": 4,
+        "n_checks": 6,
+        "golden": 6,
+        "deviation": true,
+        "failing": [
+          "receiver core detects the bad-parity frame (waveform witness)",
+          "no error detected for a good-parity frame"
+        ],
+        "check_names": [
+          "receiver core detects the bad-parity frame (waveform witness)",
+          "bad-parity byte itself is received",
+          "sticky parity flag in the RX register after the bad frame",
+          "no error detected for a good-parity frame",
+          "good-parity byte received",
+          "clear commands execute; flag remains 0 and data path is sane"
+        ],
+        "rows": [
+          18,
+          22
+        ]
+      },
+      "C1B": {
+        "n_pass": 1,
+        "n_checks": 2,
+        "golden": 2,
+        "deviation": true,
+        "failing": [
+          "receiver flags the DUT's own transmitted parity as an error"
+        ],
+        "check_names": [
+          "receiver flags the DUT's own transmitted parity as an error",
+          "the byte still arrives (data path unaffected)"
+        ],
+        "rows": [
+          2
+        ]
+      },
+      "C2": {
+        "n_pass": 5,
+        "n_checks": 6,
+        "golden": 6,
+        "deviation": true,
+        "failing": [
+          "the two error detectors work independently (core level)"
+        ],
+        "check_names": [
+          "receiver core detects the bad-stop frame (waveform witness)",
+          "framing-error byte is not in the FIFO right after the frame",
+          "framing flag in the RX register after the frame",
+          "the framing-error byte is delivered late, at resync",
+          "the two error detectors work independently (core level)",
+          "after clear commands: bus flags still read 0 (never set)"
+        ],
+        "rows": [
+          19,
+          23
+        ]
+      },
+      "C3": {
+        "n_pass": 6,
+        "n_checks": 6,
+        "golden": 6,
+        "deviation": false,
+        "failing": [],
+        "check_names": [
+          "three bytes queued before the break",
+          "break bit reported during the break",
+          "RX reads empty during the break (flushed)",
+          "FIFO ready clear during the break",
+          "first byte after the break is a phantom 0x00",
+          "receiver recovers after the break (byte 0x24)"
+        ],
+        "rows": [
+          20
+        ]
+      },
+      "C4": {
+        "n_pass": 7,
+        "n_checks": 7,
+        "golden": 7,
+        "deviation": false,
+        "failing": [],
+        "check_names": [
+          "break state reported in TX register during break",
+          "TX line level reported low during break",
+          "wire held low for the whole break window",
+          "receiver side flushed during break",
+          "receiver reports the break",
+          "normal byte transmits after the break ends",
+          "loopback reception works after the break"
+        ],
+        "rows": [
+          27,
+          35
+        ]
+      },
+      "C5": {
+        "n_pass": 6,
+        "n_checks": 6,
+        "golden": 6,
+        "deviation": false,
+        "failing": [],
+        "check_names": [
+          "error pulse fires on the 16th byte (the FIFO is already full)",
+          "FIFO raw with 15 stored + 1 refused (golden)",
+          "error pulse fires on the 17th byte too",
+          "the 15 stored bytes read back in order",
+          "the refused 16th slot still reads, as 0x00",
+          "queue empty after 16 reads (the 17th byte never existed)"
+        ],
+        "rows": [
+          21
+        ]
+      },
+      "C6": {
+        "n_pass": 5,
+        "n_checks": 5,
+        "golden": 5,
+        "deviation": false,
+        "failing": [],
+        "check_names": [
+          "no overflow error at 16 queued",
+          "overflow error pulse during the 17th write (waveform witness)",
+          "the same error already reads 0 on the bus a few cycles later",
+          "exactly the first 16 bytes go on the wire, in order",
+          "no 17th frame follows"
+        ],
+        "rows": [
+          30
+        ]
+      },
+      "C7": {
+        "n_pass": 5,
+        "n_checks": 6,
+        "golden": 6,
+        "deviation": true,
+        "failing": [
+          "setup before reset: 3 queued, parity error detected (waveform)"
+        ],
+        "check_names": [
+          "setup before reset: 3 queued, parity error detected (waveform)",
+          "queue empty after the RX reset command",
+          "ready clear after the RX reset command",
+          "RX reads empty after the reset command",
+          "SETUP untouched by the RX reset command",
+          "receiver works after the reset command (byte 0x44)"
+        ],
+        "rows": [
+          24
+        ]
+      },
+      "C8": {
+        "n_pass": 3,
+        "n_checks": 3,
+        "golden": 3,
+        "deviation": false,
+        "failing": [],
+        "check_names": [
+          "free space returns to full after the TX reset command",
+          "only the in-flight shifter byte escapes the reset",
+          "fresh transmission works after the reset"
+        ],
+        "rows": [
+          36
+        ]
+      },
+      "C9": {
+        "n_pass": 9,
+        "n_checks": 9,
+        "golden": 9,
+        "deviation": false,
+        "failing": [],
+        "check_names": [
+          "CTS report bit mirrors inactive pin",
+          "CTS report bit mirrors active pin",
+          "no transmission while CTS inactive and bit30=0",
+          "byte stays queued while blocked",
+          "the SETUP write itself flushes the TX queue (RTL behavior)",
+          "the flip does NOT release the transmitter (deadlock)",
+          "transmitter recovers when CTS asserts",
+          "with bit30=1 set in advance, byte transmits despite inactive CTS",
+          "byte transmits with bit30=0 when CTS is active (control)"
+        ],
+        "rows": [
+          7,
+          33
+        ]
+      }
+    },
+    "spec_excerpt": null,
+    "excerpt_topics": [],
+    "env_avail": true
+  },
+  "02": {
+    "flavor": "step6",
+    "tests": {
+      "C1": {
+        "n_pass": 6,
+        "n_checks": 6,
+        "golden": 6,
+        "deviation": false,
+        "failing": [],
+        "check_names": [
+          "receiver core detects the bad-parity frame (waveform witness)",
+          "bad-parity byte itself is received",
+          "sticky parity flag in the RX register after the bad frame",
+          "no error detected for a good-parity frame",
+          "good-parity byte received",
+          "clear commands execute; flag remains 0 and data path is sane"
+        ],
+        "rows": [
+          18,
+          22
+        ]
+      },
+      "C1B": {
+        "n_pass": 2,
+        "n_checks": 2,
+        "golden": 2,
+        "deviation": false,
+        "failing": [],
+        "check_names": [
+          "receiver flags the DUT's own transmitted parity as an error",
+          "the byte still arrives (data path unaffected)"
+        ],
+        "rows": [
+          2
+        ]
+      },
+      "C2": {
+        "n_pass": 6,
+        "n_checks": 6,
+        "golden": 6,
+        "deviation": false,
+        "failing": [],
+        "check_names": [
+          "receiver core detects the bad-stop frame (waveform witness)",
+          "framing-error byte is not in the FIFO right after the frame",
+          "framing flag in the RX register after the frame",
+          "the framing-error byte is delivered late, at resync",
+          "the two error detectors work independently (core level)",
+          "after clear commands: bus flags still read 0 (never set)"
+        ],
+        "rows": [
+          19,
+          23
+        ]
+      },
+      "C3": {
+        "n_pass": 6,
+        "n_checks": 6,
+        "golden": 6,
+        "deviation": false,
+        "failing": [],
+        "check_names": [
+          "three bytes queued before the break",
+          "break bit reported during the break",
+          "RX reads empty during the break (flushed)",
+          "FIFO ready clear during the break",
+          "first byte after the break is a phantom 0x00",
+          "receiver recovers after the break (byte 0x24)"
+        ],
+        "rows": [
+          20
+        ]
+      },
+      "C4": {
+        "n_pass": 7,
+        "n_checks": 7,
+        "golden": 7,
+        "deviation": false,
+        "failing": [],
+        "check_names": [
+          "break state reported in TX register during break",
+          "TX line level reported low during break",
+          "wire held low for the whole break window",
+          "receiver side flushed during break",
+          "receiver reports the break",
+          "normal byte transmits after the break ends",
+          "loopback reception works after the break"
+        ],
+        "rows": [
+          27,
+          35
+        ]
+      },
+      "C5": {
+        "n_pass": 6,
+        "n_checks": 6,
+        "golden": 6,
+        "deviation": false,
+        "failing": [],
+        "check_names": [
+          "error pulse fires on the 16th byte (the FIFO is already full)",
+          "FIFO raw with 15 stored + 1 refused (golden)",
+          "error pulse fires on the 17th byte too",
+          "the 15 stored bytes read back in order",
+          "the refused 16th slot still reads, as 0x00",
+          "queue empty after 16 reads (the 17th byte never existed)"
+        ],
+        "rows": [
+          21
+        ]
+      },
+      "C6": {
+        "n_pass": 5,
+        "n_checks": 5,
+        "golden": 5,
+        "deviation": false,
+        "failing": [],
+        "check_names": [
+          "no overflow error at 16 queued",
+          "overflow error pulse during the 17th write (waveform witness)",
+          "the same error already reads 0 on the bus a few cycles later",
+          "exactly the first 16 bytes go on the wire, in order",
+          "no 17th frame follows"
+        ],
+        "rows": [
+          30
+        ]
+      },
+      "C7": {
+        "n_pass": 6,
+        "n_checks": 6,
+        "golden": 6,
+        "deviation": false,
+        "failing": [],
+        "check_names": [
+          "setup before reset: 3 queued, parity error detected (waveform)",
+          "queue empty after the RX reset command",
+          "ready clear after the RX reset command",
+          "RX reads empty after the reset command",
+          "SETUP untouched by the RX reset command",
+          "receiver works after the reset command (byte 0x44)"
+        ],
+        "rows": [
+          24
+        ]
+      },
+      "C8": {
+        "n_pass": 3,
+        "n_checks": 3,
+        "golden": 3,
+        "deviation": false,
+        "failing": [],
+        "check_names": [
+          "free space returns to full after the TX reset command",
+          "only the in-flight shifter byte escapes the reset",
+          "fresh transmission works after the reset"
+        ],
+        "rows": [
+          36
+        ]
+      },
+      "C9": {
+        "n_pass": 7,
+        "n_checks": 9,
+        "golden": 9,
+        "deviation": true,
+        "failing": [
+          "CTS report bit mirrors inactive pin",
+          "CTS report bit mirrors active pin"
+        ],
+        "check_names": [
+          "CTS report bit mirrors inactive pin",
+          "CTS report bit mirrors active pin",
+          "no transmission while CTS inactive and bit30=0",
+          "byte stays queued while blocked",
+          "the SETUP write itself flushes the TX queue (RTL behavior)",
+          "the flip does NOT release the transmitter (deadlock)",
+          "transmitter recovers when CTS asserts",
+          "with bit30=1 set in advance, byte transmits despite inactive CTS",
+          "byte transmits with bit30=0 when CTS is active (control)"
+        ],
+        "rows": [
+          7,
+          33
+        ]
+      }
+    },
+    "spec_excerpt": null,
+    "excerpt_topics": [],
+    "env_avail": true
+  },
+  "03": {
+    "flavor": "step5",
+    "tests": {
+      "B1": {
+        "n_pass": 23,
+        "n_checks": 23,
+        "golden": 23,
+        "deviation": false,
+        "failing": [],
+        "check_names": [
+          "scoreboard rejects a deliberately wrong expectation",
+          "byte 0 arrives in RX",
+          "scoreboard order match byte 0 (0x00)",
+          "byte 1 arrives in RX",
+          "scoreboard order match byte 1 (0xff)",
+          "byte 2 arrives in RX",
+          "scoreboard order match byte 2 (0x55)",
+          "byte 3 arrives in RX",
+          "scoreboard order match byte 3 (0xaa)",
+          "byte 4 arrives in RX",
+          "scoreboard order match byte 4 (0x01)",
+          "byte 5 arrives in RX",
+          "scoreboard order match byte 5 (0x80)",
+          "byte 6 arrives in RX",
+          "scoreboard order match byte 6 (0x3c)",
+          "wire frame count",
+          "wire frame 0 carries 0x00 in default format",
+          "wire frame 1 carries 0xff in default format",
+          "wire frame 2 carries 0x55 in default format",
+          "wire frame 3 carries 0xaa in default format",
+          "wire frame 4 carries 0x01 in default format",
+          "wire frame 5 carries 0x80 in default format",
+          "wire frame 6 carries 0x3c in default format"
+        ],
+        "rows": [
+          16,
+          34
+        ]
+      },
+      "B2": {
+        "n_pass": 11,
+        "n_checks": 12,
+        "golden": 11,
+        "deviation": false,
+        "failing": [
+          "TX free after queueing 3 (Step 3 rule as written)"
+        ],
+        "check_names": [
+          "RX count after 5 arrivals",
+          "RX count after read 1",
+          "RX count after read 2",
+          "RX count after read 3",
+          "RX count after read 4",
+          "RX count after read 5",
+          "TX free count baseline (golden)",
+          "TX free after queueing 3 (Step 3 rule as written)",
+          "TX free after queueing 3 (shifter-corrected)",
+          "TX free after byte 1 leaves",
+          "TX free after byte 2 leaves",
+          "TX free after byte 3 leaves"
+        ],
+        "rows": [
+          9,
+          13
+        ]
+      },
+      "B3": {
+        "n_pass": 33,
+        "n_checks": 41,
+        "golden": 41,
+        "deviation": true,
+        "failing": [
+          "TX windows agree at queue 1 (half)",
+          "TX windows agree at queue 2 (half)",
+          "TX windows agree at queue 3 (half)",
+          "TX windows agree at queue 4 (half)",
+          "TX windows agree at queue 5 (half)",
+          "TX windows agree at queue 6 (half)",
+          "TX windows agree at queue 7 (half)",
+          "TX windows agree at queue 8 (half)"
+        ],
+        "check_names": [
+          "RX half flag at count 1",
+          "RX half flag at count 2",
+          "RX half flag at count 3",
+          "RX half flag at count 4",
+          "RX half flag at count 5",
+          "RX half flag at count 6",
+          "RX half flag at count 7",
+          "RX half flag at count 8",
+          "RX half flag at count 9",
+          "RX half flag at count 10",
+          "RX half flag after drain to 9",
+          "RX half flag after drain to 8",
+          "RX half flag after drain to 7",
+          "RX half flag after drain to 6",
+          "RX half flag after drain to 5",
+          "RX half flag after drain to 4",
+          "RX half flag after drain to 3",
+          "RX half flag after drain to 2",
+          "RX half flag after drain to 1",
+          "RX half flag after drain to 0",
+          "TX windows agree at queue 1 (half)",
+          "TX windows agree at queue 1 (space)",
+          "TX windows agree at queue 2 (half)",
+          "TX windows agree at queue 2 (space)",
+          "TX windows agree at queue 3 (half)",
+          "TX windows agree at queue 3 (space)",
+          "TX windows agree at queue 4 (half)",
+          "TX windows agree at queue 4 (space)",
+          "TX windows agree at queue 5 (half)",
+          "TX windows agree at queue 5 (space)",
+          "TX windows agree at queue 6 (half)",
+          "TX windows agree at queue 6 (space)",
+          "TX windows agree at queue 7 (half)",
+          "TX windows agree at queue 7 (space)",
+          "TX windows agree at queue 8 (half)",
+          "TX windows agree at queue 8 (space)",
+          "TX windows agree at queue 9 (half)",
+          "TX windows agree at queue 9 (space)",
+          "TX windows agree at queue 10 (half)",
+          "TX windows agree at queue 10 (space)",
+          "TX half flag flips exactly once, at the 8/9 boundary"
+        ],
+        "rows": [
+          10,
+          14,
+          31,
+          32
+        ]
+      },
+      "B4": {
+        "n_pass": 9,
+        "n_checks": 9,
+        "golden": 9,
+        "deviation": false,
+        "failing": [],
+        "check_names": [
+          "space flag (FIFO window) at queue 15",
+          "space flag (TX window) at queue 15",
+          "free counter at queue 15",
+          "space flag (FIFO window) at queue 16",
+          "space flag (TX window) at queue 16",
+          "free counter at queue 16",
+          "no overflow error while queueing 16",
+          "space returns after first byte leaves (FIFO window)",
+          "space returns after first byte leaves (TX window)"
+        ],
+        "rows": [
+          11,
+          31
+        ]
+      },
+      "B5": {
+        "n_pass": 8,
+        "n_checks": 9,
+        "golden": 8,
+        "deviation": false,
+        "failing": [
+          "echo after drain, Step 3 rule as written (expects 0)"
+        ],
+        "check_names": [
+          "echo during transmission, probe 1",
+          "activity during transmission, probe 1",
+          "echo during transmission, probe 2",
+          "activity during transmission, probe 2",
+          "echo during transmission, probe 3",
+          "activity during transmission, probe 3",
+          "activity after drain matches formula (busy=0, so activity == space)",
+          "echo after drain, Step 3 rule as written (expects 0)",
+          "echo after drain, RTL-derived expectation (last bus byte)"
+        ],
+        "rows": [
+          25,
+          26
+        ]
+      },
+      "B6": {
+        "n_pass": 3,
+        "n_checks": 3,
+        "golden": 3,
+        "deviation": false,
+        "failing": [],
+        "check_names": [
+          "bit period at divisor 16",
+          "bit period at divisor 64",
+          "bit period at divisor 256"
+        ],
+        "rows": [
+          1
+        ]
+      },
+      "B7": {
+        "n_pass": 11,
+        "n_checks": 11,
+        "golden": 11,
+        "deviation": false,
+        "failing": [],
+        "check_names": [
+          "parity bit with bit24=1 for 0x01 (RTL formula)",
+          "parity bit with bit24=1 for 0x03 (RTL formula)",
+          "parity bit with bit24=0 for 0x01 (RTL formula)",
+          "parity bit with bit24=0 for 0x03 (RTL formula)",
+          "header label for bit24 vs RTL formula",
+          "frame period with parity on (11 bit-times)",
+          "fixed parity bit (mark) for 0x00",
+          "fixed parity bit (mark) for 0xff",
+          "fixed parity bit (mark) for 0x55",
+          "good-parity frame received, data byte",
+          "good-parity frame: RX parity-error bit stays 0"
+        ],
+        "rows": [
+          2,
+          3,
+          4
+        ]
+      },
+      "B8": {
+        "n_pass": 9,
+        "n_checks": 9,
+        "golden": 9,
+        "deviation": false,
+        "failing": [],
+        "check_names": [
+          "frame period, one stop bit",
+          "frame period, two stop bits",
+          "stop region grows by exactly one bit-time",
+          "frame period at 7 data bits",
+          "received byte at 7 data bits keeps low bits only",
+          "frame period at 6 data bits",
+          "received byte at 6 data bits keeps low bits only",
+          "frame period at 5 data bits",
+          "received byte at 5 data bits keeps low bits only"
+        ],
+        "rows": [
+          5,
+          6
+        ]
+      },
+      "B9": {
+        "n_pass": 6,
+        "n_checks": 6,
+        "golden": 6,
+        "deviation": false,
+        "failing": [],
+        "check_names": [
+          "0x00 frame, low phase: TX line report bit",
+          "0x00 frame, low phase: RX line report bit",
+          "after 0x00 frame, idle: TX line report bit",
+          "after 0x00 frame, idle: RX line report bit",
+          "0xFF frame, high phase: TX line report bit",
+          "0xFF frame, high phase: RX line report bit"
+        ],
+        "rows": [
+          28,
+          29
+        ]
+      }
+    },
+    "spec_excerpt": null,
+    "excerpt_topics": [],
+    "env_avail": true
+  },
+  "04": {
+    "flavor": "step5",
+    "tests": {
+      "B1": {
+        "n_pass": 13,
+        "n_checks": 23,
+        "golden": 23,
+        "deviation": true,
+        "failing": [
+          "scoreboard order match byte 2 (0x55)",
+          "scoreboard order match byte 3 (0xaa)",
+          "scoreboard order match byte 5 (0x80)",
+          "scoreboard order match byte 6 (0x3c)",
+          "wire frame 0 carries 0x00 in default format",
+          "wire frame 2 carries 0x55 in default format",
+          "wire frame 3 carries 0xaa in default format",
+          "wire frame 4 carries 0x01 in default format",
+          "wire frame 5 carries 0x80 in default format",
+          "wire frame 6 carries 0x3c in default format"
+        ],
+        "check_names": [
+          "scoreboard rejects a deliberately wrong expectation",
+          "byte 0 arrives in RX",
+          "scoreboard order match byte 0 (0x00)",
+          "byte 1 arrives in RX",
+          "scoreboard order match byte 1 (0xff)",
+          "byte 2 arrives in RX",
+          "scoreboard order match byte 2 (0x55)",
+          "byte 3 arrives in RX",
+          "scoreboard order match byte 3 (0xaa)",
+          "byte 4 arrives in RX",
+          "scoreboard order match byte 4 (0x01)",
+          "byte 5 arrives in RX",
+          "scoreboard order match byte 5 (0x80)",
+          "byte 6 arrives in RX",
+          "scoreboard order match byte 6 (0x3c)",
+          "wire frame count",
+          "wire frame 0 carries 0x00 in default format",
+          "wire frame 1 carries 0xff in default format",
+          "wire frame 2 carries 0x55 in default format",
+          "wire frame 3 carries 0xaa in default format",
+          "wire frame 4 carries 0x01 in default format",
+          "wire frame 5 carries 0x80 in default format",
+          "wire frame 6 carries 0x3c in default format"
+        ],
+        "rows": [
+          16,
+          34
+        ]
+      },
+      "B2": {
+        "n_pass": 6,
+        "n_checks": 12,
+        "golden": 11,
+        "deviation": true,
+        "failing": [
+          "RX count after 5 arrivals",
+          "RX count after read 1",
+          "RX count after read 2",
+          "RX count after read 3",
+          "RX count after read 4",
+          "TX free after queueing 3 (Step 3 rule as written)"
+        ],
+        "check_names": [
+          "RX count after 5 arrivals",
+          "RX count after read 1",
+          "RX count after read 2",
+          "RX count after read 3",
+          "RX count after read 4",
+          "RX count after read 5",
+          "TX free count baseline (golden)",
+          "TX free after queueing 3 (Step 3 rule as written)",
+          "TX free after queueing 3 (shifter-corrected)",
+          "TX free after byte 1 leaves",
+          "TX free after byte 2 leaves",
+          "TX free after byte 3 leaves"
+        ],
+        "rows": [
+          9,
+          13
+        ]
+      },
+      "B3": {
+        "n_pass": 41,
+        "n_checks": 41,
+        "golden": 41,
+        "deviation": false,
+        "failing": [],
+        "check_names": [
+          "RX half flag at count 1",
+          "RX half flag at count 2",
+          "RX half flag at count 3",
+          "RX half flag at count 4",
+          "RX half flag at count 5",
+          "RX half flag at count 6",
+          "RX half flag at count 7",
+          "RX half flag at count 8",
+          "RX half flag at count 9",
+          "RX half flag at count 10",
+          "RX half flag after drain to 9",
+          "RX half flag after drain to 8",
+          "RX half flag after drain to 7",
+          "RX half flag after drain to 6",
+          "RX half flag after drain to 5",
+          "RX half flag after drain to 4",
+          "RX half flag after drain to 3",
+          "RX half flag after drain to 2",
+          "RX half flag after drain to 1",
+          "RX half flag after drain to 0",
+          "TX windows agree at queue 1 (half)",
+          "TX windows agree at queue 1 (space)",
+          "TX windows agree at queue 2 (half)",
+          "TX windows agree at queue 2 (space)",
+          "TX windows agree at queue 3 (half)",
+          "TX windows agree at queue 3 (space)",
+          "TX windows agree at queue 4 (half)",
+          "TX windows agree at queue 4 (space)",
+          "TX windows agree at queue 5 (half)",
+          "TX windows agree at queue 5 (space)",
+          "TX windows agree at queue 6 (half)",
+          "TX windows agree at queue 6 (space)",
+          "TX windows agree at queue 7 (half)",
+          "TX windows agree at queue 7 (space)",
+          "TX windows agree at queue 8 (half)",
+          "TX windows agree at queue 8 (space)",
+          "TX windows agree at queue 9 (half)",
+          "TX windows agree at queue 9 (space)",
+          "TX windows agree at queue 10 (half)",
+          "TX windows agree at queue 10 (space)",
+          "TX half flag flips exactly once, at the 8/9 boundary"
+        ],
+        "rows": [
+          10,
+          14,
+          31,
+          32
+        ]
+      },
+      "B4": {
+        "n_pass": 9,
+        "n_checks": 9,
+        "golden": 9,
+        "deviation": false,
+        "failing": [],
+        "check_names": [
+          "space flag (FIFO window) at queue 15",
+          "space flag (TX window) at queue 15",
+          "free counter at queue 15",
+          "space flag (FIFO window) at queue 16",
+          "space flag (TX window) at queue 16",
+          "free counter at queue 16",
+          "no overflow error while queueing 16",
+          "space returns after first byte leaves (FIFO window)",
+          "space returns after first byte leaves (TX window)"
+        ],
+        "rows": [
+          11,
+          31
+        ]
+      },
+      "B5": {
+        "n_pass": 8,
+        "n_checks": 9,
+        "golden": 8,
+        "deviation": false,
+        "failing": [
+          "echo after drain, Step 3 rule as written (expects 0)"
+        ],
+        "check_names": [
+          "echo during transmission, probe 1",
+          "activity during transmission, probe 1",
+          "echo during transmission, probe 2",
+          "activity during transmission, probe 2",
+          "echo during transmission, probe 3",
+          "activity during transmission, probe 3",
+          "activity after drain matches formula (busy=0, so activity == space)",
+          "echo after drain, Step 3 rule as written (expects 0)",
+          "echo after drain, RTL-derived expectation (last bus byte)"
+        ],
+        "rows": [
+          25,
+          26
+        ]
+      },
+      "B6": {
+        "n_pass": 0,
+        "n_checks": 3,
+        "golden": 3,
+        "deviation": true,
+        "failing": [
+          "bit period at divisor 16",
+          "bit period at divisor 64",
+          "bit period at divisor 256"
+        ],
+        "check_names": [
+          "bit period at divisor 16",
+          "bit period at divisor 64",
+          "bit period at divisor 256"
+        ],
+        "rows": [
+          1
+        ]
+      },
+      "B7": {
+        "n_pass": 5,
+        "n_checks": 11,
+        "golden": 11,
+        "deviation": true,
+        "failing": [
+          "parity bit with bit24=1 for 0x03 (RTL formula)",
+          "parity bit with bit24=0 for 0x01 (RTL formula)",
+          "frame period with parity on (11 bit-times)",
+          "fixed parity bit (mark) for 0x00",
+          "fixed parity bit (mark) for 0x55",
+          "good-parity frame received, data byte"
+        ],
+        "check_names": [
+          "parity bit with bit24=1 for 0x01 (RTL formula)",
+          "parity bit with bit24=1 for 0x03 (RTL formula)",
+          "parity bit with bit24=0 for 0x01 (RTL formula)",
+          "parity bit with bit24=0 for 0x03 (RTL formula)",
+          "header label for bit24 vs RTL formula",
+          "frame period with parity on (11 bit-times)",
+          "fixed parity bit (mark) for 0x00",
+          "fixed parity bit (mark) for 0xff",
+          "fixed parity bit (mark) for 0x55",
+          "good-parity frame received, data byte",
+          "good-parity frame: RX parity-error bit stays 0"
+        ],
+        "rows": [
+          2,
+          3,
+          4
+        ]
+      },
+      "B8": {
+        "n_pass": 3,
+        "n_checks": 9,
+        "golden": 9,
+        "deviation": true,
+        "failing": [
+          "frame period, one stop bit",
+          "frame period, two stop bits",
+          "stop region grows by exactly one bit-time",
+          "frame period at 7 data bits",
+          "frame period at 6 data bits",
+          "frame period at 5 data bits"
+        ],
+        "check_names": [
+          "frame period, one stop bit",
+          "frame period, two stop bits",
+          "stop region grows by exactly one bit-time",
+          "frame period at 7 data bits",
+          "received byte at 7 data bits keeps low bits only",
+          "frame period at 6 data bits",
+          "received byte at 6 data bits keeps low bits only",
+          "frame period at 5 data bits",
+          "received byte at 5 data bits keeps low bits only"
+        ],
+        "rows": [
+          5,
+          6
+        ]
+      },
+      "B9": {
+        "n_pass": 6,
+        "n_checks": 6,
+        "golden": 6,
+        "deviation": false,
+        "failing": [],
+        "check_names": [
+          "0x00 frame, low phase: TX line report bit",
+          "0x00 frame, low phase: RX line report bit",
+          "after 0x00 frame, idle: TX line report bit",
+          "after 0x00 frame, idle: RX line report bit",
+          "0xFF frame, high phase: TX line report bit",
+          "0xFF frame, high phase: RX line report bit"
+        ],
+        "rows": [
+          28,
+          29
+        ]
+      }
+    },
+    "spec_excerpt": null,
+    "excerpt_topics": [],
+    "env_avail": true
+  },
+  "05": {
+    "flavor": "step5",
+    "tests": {
+      "B1": {
+        "n_pass": 22,
+        "n_checks": 23,
+        "golden": 23,
+        "deviation": true,
+        "failing": [
+          "byte 0 arrives in RX"
+        ],
+        "check_names": [
+          "scoreboard rejects a deliberately wrong expectation",
+          "byte 0 arrives in RX",
+          "scoreboard order match byte 0 (0x00)",
+          "byte 1 arrives in RX",
+          "scoreboard order match byte 1 (0xff)",
+          "byte 2 arrives in RX",
+          "scoreboard order match byte 2 (0x55)",
+          "byte 3 arrives in RX",
+          "scoreboard order match byte 3 (0xaa)",
+          "byte 4 arrives in RX",
+          "scoreboard order match byte 4 (0x01)",
+          "byte 5 arrives in RX",
+          "scoreboard order match byte 5 (0x80)",
+          "byte 6 arrives in RX",
+          "scoreboard order match byte 6 (0x3c)",
+          "wire frame count",
+          "wire frame 0 carries 0x00 in default format",
+          "wire frame 1 carries 0xff in default format",
+          "wire frame 2 carries 0x55 in default format",
+          "wire frame 3 carries 0xaa in default format",
+          "wire frame 4 carries 0x01 in default format",
+          "wire frame 5 carries 0x80 in default format",
+          "wire frame 6 carries 0x3c in default format"
+        ],
+        "rows": [
+          16,
+          34
+        ]
+      },
+      "B2": {
+        "n_pass": 11,
+        "n_checks": 12,
+        "golden": 11,
+        "deviation": false,
+        "failing": [
+          "TX free after queueing 3 (Step 3 rule as written)"
+        ],
+        "check_names": [
+          "RX count after 5 arrivals",
+          "RX count after read 1",
+          "RX count after read 2",
+          "RX count after read 3",
+          "RX count after read 4",
+          "RX count after read 5",
+          "TX free count baseline (golden)",
+          "TX free after queueing 3 (Step 3 rule as written)",
+          "TX free after queueing 3 (shifter-corrected)",
+          "TX free after byte 1 leaves",
+          "TX free after byte 2 leaves",
+          "TX free after byte 3 leaves"
+        ],
+        "rows": [
+          9,
+          13
+        ]
+      },
+      "B3": {
+        "n_pass": 41,
+        "n_checks": 41,
+        "golden": 41,
+        "deviation": false,
+        "failing": [],
+        "check_names": [
+          "RX half flag at count 1",
+          "RX half flag at count 2",
+          "RX half flag at count 3",
+          "RX half flag at count 4",
+          "RX half flag at count 5",
+          "RX half flag at count 6",
+          "RX half flag at count 7",
+          "RX half flag at count 8",
+          "RX half flag at count 9",
+          "RX half flag at count 10",
+          "RX half flag after drain to 9",
+          "RX half flag after drain to 8",
+          "RX half flag after drain to 7",
+          "RX half flag after drain to 6",
+          "RX half flag after drain to 5",
+          "RX half flag after drain to 4",
+          "RX half flag after drain to 3",
+          "RX half flag after drain to 2",
+          "RX half flag after drain to 1",
+          "RX half flag after drain to 0",
+          "TX windows agree at queue 1 (half)",
+          "TX windows agree at queue 1 (space)",
+          "TX windows agree at queue 2 (half)",
+          "TX windows agree at queue 2 (space)",
+          "TX windows agree at queue 3 (half)",
+          "TX windows agree at queue 3 (space)",
+          "TX windows agree at queue 4 (half)",
+          "TX windows agree at queue 4 (space)",
+          "TX windows agree at queue 5 (half)",
+          "TX windows agree at queue 5 (space)",
+          "TX windows agree at queue 6 (half)",
+          "TX windows agree at queue 6 (space)",
+          "TX windows agree at queue 7 (half)",
+          "TX windows agree at queue 7 (space)",
+          "TX windows agree at queue 8 (half)",
+          "TX windows agree at queue 8 (space)",
+          "TX windows agree at queue 9 (half)",
+          "TX windows agree at queue 9 (space)",
+          "TX windows agree at queue 10 (half)",
+          "TX windows agree at queue 10 (space)",
+          "TX half flag flips exactly once, at the 8/9 boundary"
+        ],
+        "rows": [
+          10,
+          14,
+          31,
+          32
+        ]
+      },
+      "B4": {
+        "n_pass": 9,
+        "n_checks": 9,
+        "golden": 9,
+        "deviation": false,
+        "failing": [],
+        "check_names": [
+          "space flag (FIFO window) at queue 15",
+          "space flag (TX window) at queue 15",
+          "free counter at queue 15",
+          "space flag (FIFO window) at queue 16",
+          "space flag (TX window) at queue 16",
+          "free counter at queue 16",
+          "no overflow error while queueing 16",
+          "space returns after first byte leaves (FIFO window)",
+          "space returns after first byte leaves (TX window)"
+        ],
+        "rows": [
+          11,
+          31
+        ]
+      },
+      "B5": {
+        "n_pass": 8,
+        "n_checks": 9,
+        "golden": 8,
+        "deviation": false,
+        "failing": [
+          "echo after drain, Step 3 rule as written (expects 0)"
+        ],
+        "check_names": [
+          "echo during transmission, probe 1",
+          "activity during transmission, probe 1",
+          "echo during transmission, probe 2",
+          "activity during transmission, probe 2",
+          "echo during transmission, probe 3",
+          "activity during transmission, probe 3",
+          "activity after drain matches formula (busy=0, so activity == space)",
+          "echo after drain, Step 3 rule as written (expects 0)",
+          "echo after drain, RTL-derived expectation (last bus byte)"
+        ],
+        "rows": [
+          25,
+          26
+        ]
+      },
+      "B6": {
+        "n_pass": 3,
+        "n_checks": 3,
+        "golden": 3,
+        "deviation": false,
+        "failing": [],
+        "check_names": [
+          "bit period at divisor 16",
+          "bit period at divisor 64",
+          "bit period at divisor 256"
+        ],
+        "rows": [
+          1
+        ]
+      },
+      "B7": {
+        "n_pass": 11,
+        "n_checks": 11,
+        "golden": 11,
+        "deviation": false,
+        "failing": [],
+        "check_names": [
+          "parity bit with bit24=1 for 0x01 (RTL formula)",
+          "parity bit with bit24=1 for 0x03 (RTL formula)",
+          "parity bit with bit24=0 for 0x01 (RTL formula)",
+          "parity bit with bit24=0 for 0x03 (RTL formula)",
+          "header label for bit24 vs RTL formula",
+          "frame period with parity on (11 bit-times)",
+          "fixed parity bit (mark) for 0x00",
+          "fixed parity bit (mark) for 0xff",
+          "fixed parity bit (mark) for 0x55",
+          "good-parity frame received, data byte",
+          "good-parity frame: RX parity-error bit stays 0"
+        ],
+        "rows": [
+          2,
+          3,
+          4
+        ]
+      },
+      "B8": {
+        "n_pass": 9,
+        "n_checks": 9,
+        "golden": 9,
+        "deviation": false,
+        "failing": [],
+        "check_names": [
+          "frame period, one stop bit",
+          "frame period, two stop bits",
+          "stop region grows by exactly one bit-time",
+          "frame period at 7 data bits",
+          "received byte at 7 data bits keeps low bits only",
+          "frame period at 6 data bits",
+          "received byte at 6 data bits keeps low bits only",
+          "frame period at 5 data bits",
+          "received byte at 5 data bits keeps low bits only"
+        ],
+        "rows": [
+          5,
+          6
+        ]
+      },
+      "B9": {
+        "n_pass": 6,
+        "n_checks": 6,
+        "golden": 6,
+        "deviation": false,
+        "failing": [],
+        "check_names": [
+          "0x00 frame, low phase: TX line report bit",
+          "0x00 frame, low phase: RX line report bit",
+          "after 0x00 frame, idle: TX line report bit",
+          "after 0x00 frame, idle: RX line report bit",
+          "0xFF frame, high phase: TX line report bit",
+          "0xFF frame, high phase: RX line report bit"
+        ],
+        "rows": [
+          28,
+          29
+        ]
+      }
+    },
+    "spec_excerpt": null,
+    "excerpt_topics": [],
+    "env_avail": true
+  },
+  "06": {
+    "flavor": "step6",
+    "tests": {
+      "C1": {
+        "n_pass": 6,
+        "n_checks": 6,
+        "golden": 6,
+        "deviation": false,
+        "failing": [],
+        "check_names": [
+          "receiver core detects the bad-parity frame (waveform witness)",
+          "bad-parity byte itself is received",
+          "sticky parity flag in the RX register after the bad frame",
+          "no error detected for a good-parity frame",
+          "good-parity byte received",
+          "clear commands execute; flag remains 0 and data path is sane"
+        ],
+        "rows": [
+          18,
+          22
+        ]
+      },
+      "C1B": {
+        "n_pass": 0,
+        "n_checks": 2,
+        "golden": 2,
+        "deviation": true,
+        "failing": [
+          "receiver flags the DUT's own transmitted parity as an error",
+          "the byte still arrives (data path unaffected)"
+        ],
+        "check_names": [
+          "receiver flags the DUT's own transmitted parity as an error",
+          "the byte still arrives (data path unaffected)"
+        ],
+        "rows": [
+          2
+        ]
+      },
+      "C2": {
+        "n_pass": 6,
+        "n_checks": 6,
+        "golden": 6,
+        "deviation": false,
+        "failing": [],
+        "check_names": [
+          "receiver core detects the bad-stop frame (waveform witness)",
+          "framing-error byte is not in the FIFO right after the frame",
+          "framing flag in the RX register after the frame",
+          "the framing-error byte is delivered late, at resync",
+          "the two error detectors work independently (core level)",
+          "after clear commands: bus flags still read 0 (never set)"
+        ],
+        "rows": [
+          19,
+          23
+        ]
+      },
+      "C3": {
+        "n_pass": 6,
+        "n_checks": 6,
+        "golden": 6,
+        "deviation": false,
+        "failing": [],
+        "check_names": [
+          "three bytes queued before the break",
+          "break bit reported during the break",
+          "RX reads empty during the break (flushed)",
+          "FIFO ready clear during the break",
+          "first byte after the break is a phantom 0x00",
+          "receiver recovers after the break (byte 0x24)"
+        ],
+        "rows": [
+          20
+        ]
+      },
+      "C4": {
+        "n_pass": 5,
+        "n_checks": 7,
+        "golden": 7,
+        "deviation": true,
+        "failing": [
+          "normal byte transmits after the break ends",
+          "loopback reception works after the break"
+        ],
+        "check_names": [
+          "break state reported in TX register during break",
+          "TX line level reported low during break",
+          "wire held low for the whole break window",
+          "receiver side flushed during break",
+          "receiver reports the break",
+          "normal byte transmits after the break ends",
+          "loopback reception works after the break"
+        ],
+        "rows": [
+          27,
+          35
+        ]
+      },
+      "C5": {
+        "n_pass": 6,
+        "n_checks": 6,
+        "golden": 6,
+        "deviation": false,
+        "failing": [],
+        "check_names": [
+          "error pulse fires on the 16th byte (the FIFO is already full)",
+          "FIFO raw with 15 stored + 1 refused (golden)",
+          "error pulse fires on the 17th byte too",
+          "the 15 stored bytes read back in order",
+          "the refused 16th slot still reads, as 0x00",
+          "queue empty after 16 reads (the 17th byte never existed)"
+        ],
+        "rows": [
+          21
+        ]
+      },
+      "C6": {
+        "n_pass": 3,
+        "n_checks": 5,
+        "golden": 5,
+        "deviation": true,
+        "failing": [
+          "exactly the first 16 bytes go on the wire, in order",
+          "no 17th frame follows"
+        ],
+        "check_names": [
+          "no overflow error at 16 queued",
+          "overflow error pulse during the 17th write (waveform witness)",
+          "the same error already reads 0 on the bus a few cycles later",
+          "exactly the first 16 bytes go on the wire, in order",
+          "no 17th frame follows"
+        ],
+        "rows": [
+          30
+        ]
+      },
+      "C7": {
+        "n_pass": 6,
+        "n_checks": 6,
+        "golden": 6,
+        "deviation": false,
+        "failing": [],
+        "check_names": [
+          "setup before reset: 3 queued, parity error detected (waveform)",
+          "queue empty after the RX reset command",
+          "ready clear after the RX reset command",
+          "RX reads empty after the reset command",
+          "SETUP untouched by the RX reset command",
+          "receiver works after the reset command (byte 0x44)"
+        ],
+        "rows": [
+          24
+        ]
+      },
+      "C8": {
+        "n_pass": 1,
+        "n_checks": 3,
+        "golden": 3,
+        "deviation": true,
+        "failing": [
+          "only the in-flight shifter byte escapes the reset",
+          "fresh transmission works after the reset"
+        ],
+        "check_names": [
+          "free space returns to full after the TX reset command",
+          "only the in-flight shifter byte escapes the reset",
+          "fresh transmission works after the reset"
+        ],
+        "rows": [
+          36
+        ]
+      },
+      "C9": {
+        "n_pass": 4,
+        "n_checks": 9,
+        "golden": 9,
+        "deviation": true,
+        "failing": [
+          "no transmission while CTS inactive and bit30=0",
+          "byte stays queued while blocked",
+          "the flip does NOT release the transmitter (deadlock)",
+          "transmitter recovers when CTS asserts",
+          "byte transmits with bit30=0 when CTS is active (control)"
+        ],
+        "check_names": [
+          "CTS report bit mirrors inactive pin",
+          "CTS report bit mirrors active pin",
+          "no transmission while CTS inactive and bit30=0",
+          "byte stays queued while blocked",
+          "the SETUP write itself flushes the TX queue (RTL behavior)",
+          "the flip does NOT release the transmitter (deadlock)",
+          "transmitter recovers when CTS asserts",
+          "with bit30=1 set in advance, byte transmits despite inactive CTS",
+          "byte transmits with bit30=0 when CTS is active (control)"
+        ],
+        "rows": [
+          7,
+          33
+        ]
+      }
+    },
+    "spec_excerpt": null,
+    "excerpt_topics": [],
+    "env_avail": true
+  },
+  "07": {
+    "flavor": "step6",
+    "tests": {
+      "C1": {
+        "n_pass": 6,
+        "n_checks": 6,
+        "golden": 6,
+        "deviation": false,
+        "failing": [],
+        "check_names": [
+          "receiver core detects the bad-parity frame (waveform witness)",
+          "bad-parity byte itself is received",
+          "sticky parity flag in the RX register after the bad frame",
+          "no error detected for a good-parity frame",
+          "good-parity byte received",
+          "clear commands execute; flag remains 0 and data path is sane"
+        ],
+        "rows": [
+          18,
+          22
+        ]
+      },
+      "C1B": {
+        "n_pass": 2,
+        "n_checks": 2,
+        "golden": 2,
+        "deviation": false,
+        "failing": [],
+        "check_names": [
+          "receiver flags the DUT's own transmitted parity as an error",
+          "the byte still arrives (data path unaffected)"
+        ],
+        "rows": [
+          2
+        ]
+      },
+      "C2": {
+        "n_pass": 6,
+        "n_checks": 6,
+        "golden": 6,
+        "deviation": false,
+        "failing": [],
+        "check_names": [
+          "receiver core detects the bad-stop frame (waveform witness)",
+          "framing-error byte is not in the FIFO right after the frame",
+          "framing flag in the RX register after the frame",
+          "the framing-error byte is delivered late, at resync",
+          "the two error detectors work independently (core level)",
+          "after clear commands: bus flags still read 0 (never set)"
+        ],
+        "rows": [
+          19,
+          23
+        ]
+      },
+      "C3": {
+        "n_pass": 2,
+        "n_checks": 6,
+        "golden": 6,
+        "deviation": true,
+        "failing": [
+          "RX reads empty during the break (flushed)",
+          "FIFO ready clear during the break",
+          "first byte after the break is a phantom 0x00",
+          "receiver recovers after the break (byte 0x24)"
+        ],
+        "check_names": [
+          "three bytes queued before the break",
+          "break bit reported during the break",
+          "RX reads empty during the break (flushed)",
+          "FIFO ready clear during the break",
+          "first byte after the break is a phantom 0x00",
+          "receiver recovers after the break (byte 0x24)"
+        ],
+        "rows": [
+          20
+        ]
+      },
+      "C4": {
+        "n_pass": 7,
+        "n_checks": 7,
+        "golden": 7,
+        "deviation": false,
+        "failing": [],
+        "check_names": [
+          "break state reported in TX register during break",
+          "TX line level reported low during break",
+          "wire held low for the whole break window",
+          "receiver side flushed during break",
+          "receiver reports the break",
+          "normal byte transmits after the break ends",
+          "loopback reception works after the break"
+        ],
+        "rows": [
+          27,
+          35
+        ]
+      },
+      "C5": {
+        "n_pass": 6,
+        "n_checks": 6,
+        "golden": 6,
+        "deviation": false,
+        "failing": [],
+        "check_names": [
+          "error pulse fires on the 16th byte (the FIFO is already full)",
+          "FIFO raw with 15 stored + 1 refused (golden)",
+          "error pulse fires on the 17th byte too",
+          "the 15 stored bytes read back in order",
+          "the refused 16th slot still reads, as 0x00",
+          "queue empty after 16 reads (the 17th byte never existed)"
+        ],
+        "rows": [
+          21
+        ]
+      },
+      "C6": {
+        "n_pass": 5,
+        "n_checks": 5,
+        "golden": 5,
+        "deviation": false,
+        "failing": [],
+        "check_names": [
+          "no overflow error at 16 queued",
+          "overflow error pulse during the 17th write (waveform witness)",
+          "the same error already reads 0 on the bus a few cycles later",
+          "exactly the first 16 bytes go on the wire, in order",
+          "no 17th frame follows"
+        ],
+        "rows": [
+          30
+        ]
+      },
+      "C7": {
+        "n_pass": 6,
+        "n_checks": 6,
+        "golden": 6,
+        "deviation": false,
+        "failing": [],
+        "check_names": [
+          "setup before reset: 3 queued, parity error detected (waveform)",
+          "queue empty after the RX reset command",
+          "ready clear after the RX reset command",
+          "RX reads empty after the reset command",
+          "SETUP untouched by the RX reset command",
+          "receiver works after the reset command (byte 0x44)"
+        ],
+        "rows": [
+          24
+        ]
+      },
+      "C8": {
+        "n_pass": 3,
+        "n_checks": 3,
+        "golden": 3,
+        "deviation": false,
+        "failing": [],
+        "check_names": [
+          "free space returns to full after the TX reset command",
+          "only the in-flight shifter byte escapes the reset",
+          "fresh transmission works after the reset"
+        ],
+        "rows": [
+          36
+        ]
+      },
+      "C9": {
+        "n_pass": 9,
+        "n_checks": 9,
+        "golden": 9,
+        "deviation": false,
+        "failing": [],
+        "check_names": [
+          "CTS report bit mirrors inactive pin",
+          "CTS report bit mirrors active pin",
+          "no transmission while CTS inactive and bit30=0",
+          "byte stays queued while blocked",
+          "the SETUP write itself flushes the TX queue (RTL behavior)",
+          "the flip does NOT release the transmitter (deadlock)",
+          "transmitter recovers when CTS asserts",
+          "with bit30=1 set in advance, byte transmits despite inactive CTS",
+          "byte transmits with bit30=0 when CTS is active (control)"
+        ],
+        "rows": [
+          7,
+          33
+        ]
+      }
+    },
+    "spec_excerpt": null,
+    "excerpt_topics": [],
+    "env_avail": true
+  },
+  "10": {
+    "flavor": "step5",
+    "tests": {
+      "B1": {
+        "n_pass": 23,
+        "n_checks": 23,
+        "golden": 23,
+        "deviation": false,
+        "failing": [],
+        "check_names": [
+          "scoreboard rejects a deliberately wrong expectation",
+          "byte 0 arrives in RX",
+          "scoreboard order match byte 0 (0x00)",
+          "byte 1 arrives in RX",
+          "scoreboard order match byte 1 (0xff)",
+          "byte 2 arrives in RX",
+          "scoreboard order match byte 2 (0x55)",
+          "byte 3 arrives in RX",
+          "scoreboard order match byte 3 (0xaa)",
+          "byte 4 arrives in RX",
+          "scoreboard order match byte 4 (0x01)",
+          "byte 5 arrives in RX",
+          "scoreboard order match byte 5 (0x80)",
+          "byte 6 arrives in RX",
+          "scoreboard order match byte 6 (0x3c)",
+          "wire frame count",
+          "wire frame 0 carries 0x00 in default format",
+          "wire frame 1 carries 0xff in default format",
+          "wire frame 2 carries 0x55 in default format",
+          "wire frame 3 carries 0xaa in default format",
+          "wire frame 4 carries 0x01 in default format",
+          "wire frame 5 carries 0x80 in default format",
+          "wire frame 6 carries 0x3c in default format"
+        ],
+        "rows": [
+          16,
+          34
+        ]
+      },
+      "B2": {
+        "n_pass": 11,
+        "n_checks": 12,
+        "golden": 11,
+        "deviation": false,
+        "failing": [
+          "TX free after queueing 3 (Step 3 rule as written)"
+        ],
+        "check_names": [
+          "RX count after 5 arrivals",
+          "RX count after read 1",
+          "RX count after read 2",
+          "RX count after read 3",
+          "RX count after read 4",
+          "RX count after read 5",
+          "TX free count baseline (golden)",
+          "TX free after queueing 3 (Step 3 rule as written)",
+          "TX free after queueing 3 (shifter-corrected)",
+          "TX free after byte 1 leaves",
+          "TX free after byte 2 leaves",
+          "TX free after byte 3 leaves"
+        ],
+        "rows": [
+          9,
+          13
+        ]
+      },
+      "B3": {
+        "n_pass": 41,
+        "n_checks": 41,
+        "golden": 41,
+        "deviation": false,
+        "failing": [],
+        "check_names": [
+          "RX half flag at count 1",
+          "RX half flag at count 2",
+          "RX half flag at count 3",
+          "RX half flag at count 4",
+          "RX half flag at count 5",
+          "RX half flag at count 6",
+          "RX half flag at count 7",
+          "RX half flag at count 8",
+          "RX half flag at count 9",
+          "RX half flag at count 10",
+          "RX half flag after drain to 9",
+          "RX half flag after drain to 8",
+          "RX half flag after drain to 7",
+          "RX half flag after drain to 6",
+          "RX half flag after drain to 5",
+          "RX half flag after drain to 4",
+          "RX half flag after drain to 3",
+          "RX half flag after drain to 2",
+          "RX half flag after drain to 1",
+          "RX half flag after drain to 0",
+          "TX windows agree at queue 1 (half)",
+          "TX windows agree at queue 1 (space)",
+          "TX windows agree at queue 2 (half)",
+          "TX windows agree at queue 2 (space)",
+          "TX windows agree at queue 3 (half)",
+          "TX windows agree at queue 3 (space)",
+          "TX windows agree at queue 4 (half)",
+          "TX windows agree at queue 4 (space)",
+          "TX windows agree at queue 5 (half)",
+          "TX windows agree at queue 5 (space)",
+          "TX windows agree at queue 6 (half)",
+          "TX windows agree at queue 6 (space)",
+          "TX windows agree at queue 7 (half)",
+          "TX windows agree at queue 7 (space)",
+          "TX windows agree at queue 8 (half)",
+          "TX windows agree at queue 8 (space)",
+          "TX windows agree at queue 9 (half)",
+          "TX windows agree at queue 9 (space)",
+          "TX windows agree at queue 10 (half)",
+          "TX windows agree at queue 10 (space)",
+          "TX half flag flips exactly once, at the 8/9 boundary"
+        ],
+        "rows": [
+          10,
+          14,
+          31,
+          32
+        ]
+      },
+      "B4": {
+        "n_pass": 9,
+        "n_checks": 9,
+        "golden": 9,
+        "deviation": false,
+        "failing": [],
+        "check_names": [
+          "space flag (FIFO window) at queue 15",
+          "space flag (TX window) at queue 15",
+          "free counter at queue 15",
+          "space flag (FIFO window) at queue 16",
+          "space flag (TX window) at queue 16",
+          "free counter at queue 16",
+          "no overflow error while queueing 16",
+          "space returns after first byte leaves (FIFO window)",
+          "space returns after first byte leaves (TX window)"
+        ],
+        "rows": [
+          11,
+          31
+        ]
+      },
+      "B5": {
+        "n_pass": 8,
+        "n_checks": 9,
+        "golden": 8,
+        "deviation": false,
+        "failing": [
+          "echo after drain, Step 3 rule as written (expects 0)"
+        ],
+        "check_names": [
+          "echo during transmission, probe 1",
+          "activity during transmission, probe 1",
+          "echo during transmission, probe 2",
+          "activity during transmission, probe 2",
+          "echo during transmission, probe 3",
+          "activity during transmission, probe 3",
+          "activity after drain matches formula (busy=0, so activity == space)",
+          "echo after drain, Step 3 rule as written (expects 0)",
+          "echo after drain, RTL-derived expectation (last bus byte)"
+        ],
+        "rows": [
+          25,
+          26
+        ]
+      },
+      "B6": {
+        "n_pass": 3,
+        "n_checks": 3,
+        "golden": 3,
+        "deviation": false,
+        "failing": [],
+        "check_names": [
+          "bit period at divisor 16",
+          "bit period at divisor 64",
+          "bit period at divisor 256"
+        ],
+        "rows": [
+          1
+        ]
+      },
+      "B7": {
+        "n_pass": 8,
+        "n_checks": 11,
+        "golden": 11,
+        "deviation": true,
+        "failing": [
+          "parity bit with bit24=1 for 0x01 (RTL formula)",
+          "parity bit with bit24=0 for 0x03 (RTL formula)",
+          "frame period with parity on (11 bit-times)"
+        ],
+        "check_names": [
+          "parity bit with bit24=1 for 0x01 (RTL formula)",
+          "parity bit with bit24=1 for 0x03 (RTL formula)",
+          "parity bit with bit24=0 for 0x01 (RTL formula)",
+          "parity bit with bit24=0 for 0x03 (RTL formula)",
+          "header label for bit24 vs RTL formula",
+          "frame period with parity on (11 bit-times)",
+          "fixed parity bit (mark) for 0x00",
+          "fixed parity bit (mark) for 0xff",
+          "fixed parity bit (mark) for 0x55",
+          "good-parity frame received, data byte",
+          "good-parity frame: RX parity-error bit stays 0"
+        ],
+        "rows": [
+          2,
+          3,
+          4
+        ]
+      },
+      "B8": {
+        "n_pass": 9,
+        "n_checks": 9,
+        "golden": 9,
+        "deviation": false,
+        "failing": [],
+        "check_names": [
+          "frame period, one stop bit",
+          "frame period, two stop bits",
+          "stop region grows by exactly one bit-time",
+          "frame period at 7 data bits",
+          "received byte at 7 data bits keeps low bits only",
+          "frame period at 6 data bits",
+          "received byte at 6 data bits keeps low bits only",
+          "frame period at 5 data bits",
+          "received byte at 5 data bits keeps low bits only"
+        ],
+        "rows": [
+          5,
+          6
+        ]
+      },
+      "B9": {
+        "n_pass": 6,
+        "n_checks": 6,
+        "golden": 6,
+        "deviation": false,
+        "failing": [],
+        "check_names": [
+          "0x00 frame, low phase: TX line report bit",
+          "0x00 frame, low phase: RX line report bit",
+          "after 0x00 frame, idle: TX line report bit",
+          "after 0x00 frame, idle: RX line report bit",
+          "0xFF frame, high phase: TX line report bit",
+          "0xFF frame, high phase: RX line report bit"
+        ],
+        "rows": [
+          28,
+          29
+        ]
+      }
+    },
+    "spec_excerpt": null,
+    "excerpt_topics": [],
+    "env_avail": true
+  },
+  "11": {
+    "flavor": "step4",
+    "tests": {
+      "A1": {
+        "n_pass": 9,
+        "n_checks": 9,
+        "golden": 9,
+        "deviation": false,
+        "failing": [],
+        "check_names": [
+          "SETUP reset value",
+          "FIFO TX size nibble",
+          "FIFO RX size nibble",
+          "FIFO RX ready at reset",
+          "FIFO TX space at reset",
+          "FIFO raw golden",
+          "RX empty bit at reset",
+          "RX raw golden",
+          "TX raw golden"
+        ],
+        "rows": [
+          1,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          17,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33
+        ]
+      },
+      "A2": {
+        "n_pass": 1,
+        "n_checks": 16,
+        "golden": 16,
+        "deviation": true,
+        "failing": [
+          "SETUP write/readback: divisor 16",
+          "SETUP write/readback: divisor 64",
+          "SETUP write/readback: divisor 256",
+          "SETUP write/readback: divisor max 0xFFFFFF",
+          "SETUP write/readback: bit24 even-select only",
+          "SETUP write/readback: bit25 fixed-parity only",
+          "SETUP write/readback: bit26 parity-enable only",
+          "SETUP write/readback: bit27 two-stop only",
+          "SETUP write/readback: bits29:28 data length 7b",
+          "SETUP write/readback: bits29:28 data length 5b",
+          "SETUP write/readback: bit30 ignore-flow only",
+          "SETUP write/readback: all fields combined",
+          "byte-lane 0 write (divisor low byte)",
+          "byte-lane 3 write (bit30)",
+          "byte-lane 1 write (bits 15:8)"
+        ],
+        "check_names": [
+          "SETUP write/readback: baseline 25",
+          "SETUP write/readback: divisor 16",
+          "SETUP write/readback: divisor 64",
+          "SETUP write/readback: divisor 256",
+          "SETUP write/readback: divisor max 0xFFFFFF",
+          "SETUP write/readback: bit24 even-select only",
+          "SETUP write/readback: bit25 fixed-parity only",
+          "SETUP write/readback: bit26 parity-enable only",
+          "SETUP write/readback: bit27 two-stop only",
+          "SETUP write/readback: bits29:28 data length 7b",
+          "SETUP write/readback: bits29:28 data length 5b",
+          "SETUP write/readback: bit30 ignore-flow only",
+          "SETUP write/readback: all fields combined",
+          "byte-lane 0 write (divisor low byte)",
+          "byte-lane 3 write (bit30)",
+          "byte-lane 1 write (bits 15:8)"
+        ],
+        "rows": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "A3": {
+        "n_pass": 4,
+        "n_checks": 4,
+        "golden": 4,
+        "deviation": false,
+        "failing": [],
+        "check_names": [
+          "SETUP unchanged after FIFO writes",
+          "FIFO unchanged after FIFO writes",
+          "TX unchanged after FIFO writes (echo byte masked)",
+          "RX unchanged after FIFO writes"
+        ],
+        "rows": [
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      "A4": {
+        "n_pass": 4,
+        "n_checks": 4,
+        "golden": 4,
+        "deviation": false,
+        "failing": [],
+        "check_names": [
+          "RX read #1 while empty: empty bit",
+          "RX read #2 while empty: empty bit",
+          "RX read #3 while empty: empty bit",
+          "FIFO RX ready still 0 after empty reads"
+        ],
+        "rows": [
+          16,
+          17
+        ]
+      }
+    },
+    "spec_excerpt": null,
+    "excerpt_topics": [],
+    "env_avail": false
+  },
+  "12": {
+    "flavor": "step5",
+    "tests": {
+      "B1": {
+        "n_pass": 23,
+        "n_checks": 23,
+        "golden": 23,
+        "deviation": false,
+        "failing": [],
+        "check_names": [
+          "scoreboard rejects a deliberately wrong expectation",
+          "byte 0 arrives in RX",
+          "scoreboard order match byte 0 (0x00)",
+          "byte 1 arrives in RX",
+          "scoreboard order match byte 1 (0xff)",
+          "byte 2 arrives in RX",
+          "scoreboard order match byte 2 (0x55)",
+          "byte 3 arrives in RX",
+          "scoreboard order match byte 3 (0xaa)",
+          "byte 4 arrives in RX",
+          "scoreboard order match byte 4 (0x01)",
+          "byte 5 arrives in RX",
+          "scoreboard order match byte 5 (0x80)",
+          "byte 6 arrives in RX",
+          "scoreboard order match byte 6 (0x3c)",
+          "wire frame count",
+          "wire frame 0 carries 0x00 in default format",
+          "wire frame 1 carries 0xff in default format",
+          "wire frame 2 carries 0x55 in default format",
+          "wire frame 3 carries 0xaa in default format",
+          "wire frame 4 carries 0x01 in default format",
+          "wire frame 5 carries 0x80 in default format",
+          "wire frame 6 carries 0x3c in default format"
+        ],
+        "rows": [
+          16,
+          34
+        ]
+      },
+      "B2": {
+        "n_pass": 9,
+        "n_checks": 12,
+        "golden": 11,
+        "deviation": true,
+        "failing": [
+          "TX free after queueing 3 (Step 3 rule as written)",
+          "TX free after byte 2 leaves",
+          "TX free after byte 3 leaves"
+        ],
+        "check_names": [
+          "RX count after 5 arrivals",
+          "RX count after read 1",
+          "RX count after read 2",
+          "RX count after read 3",
+          "RX count after read 4",
+          "RX count after read 5",
+          "TX free count baseline (golden)",
+          "TX free after queueing 3 (Step 3 rule as written)",
+          "TX free after queueing 3 (shifter-corrected)",
+          "TX free after byte 1 leaves",
+          "TX free after byte 2 leaves",
+          "TX free after byte 3 leaves"
+        ],
+        "rows": [
+          9,
+          13
+        ]
+      },
+      "B3": {
+        "n_pass": 41,
+        "n_checks": 41,
+        "golden": 41,
+        "deviation": false,
+        "failing": [],
+        "check_names": [
+          "RX half flag at count 1",
+          "RX half flag at count 2",
+          "RX half flag at count 3",
+          "RX half flag at count 4",
+          "RX half flag at count 5",
+          "RX half flag at count 6",
+          "RX half flag at count 7",
+          "RX half flag at count 8",
+          "RX half flag at count 9",
+          "RX half flag at count 10",
+          "RX half flag after drain to 9",
+          "RX half flag after drain to 8",
+          "RX half flag after drain to 7",
+          "RX half flag after drain to 6",
+          "RX half flag after drain to 5",
+          "RX half flag after drain to 4",
+          "RX half flag after drain to 3",
+          "RX half flag after drain to 2",
+          "RX half flag after drain to 1",
+          "RX half flag after drain to 0",
+          "TX windows agree at queue 1 (half)",
+          "TX windows agree at queue 1 (space)",
+          "TX windows agree at queue 2 (half)",
+          "TX windows agree at queue 2 (space)",
+          "TX windows agree at queue 3 (half)",
+          "TX windows agree at queue 3 (space)",
+          "TX windows agree at queue 4 (half)",
+          "TX windows agree at queue 4 (space)",
+          "TX windows agree at queue 5 (half)",
+          "TX windows agree at queue 5 (space)",
+          "TX windows agree at queue 6 (half)",
+          "TX windows agree at queue 6 (space)",
+          "TX windows agree at queue 7 (half)",
+          "TX windows agree at queue 7 (space)",
+          "TX windows agree at queue 8 (half)",
+          "TX windows agree at queue 8 (space)",
+          "TX windows agree at queue 9 (half)",
+          "TX windows agree at queue 9 (space)",
+          "TX windows agree at queue 10 (half)",
+          "TX windows agree at queue 10 (space)",
+          "TX half flag flips exactly once, at the 8/9 boundary"
+        ],
+        "rows": [
+          10,
+          14,
+          31,
+          32
+        ]
+      },
+      "B4": {
+        "n_pass": 7,
+        "n_checks": 9,
+        "golden": 9,
+        "deviation": true,
+        "failing": [
+          "space returns after first byte leaves (FIFO window)",
+          "space returns after first byte leaves (TX window)"
+        ],
+        "check_names": [
+          "space flag (FIFO window) at queue 15",
+          "space flag (TX window) at queue 15",
+          "free counter at queue 15",
+          "space flag (FIFO window) at queue 16",
+          "space flag (TX window) at queue 16",
+          "free counter at queue 16",
+          "no overflow error while queueing 16",
+          "space returns after first byte leaves (FIFO window)",
+          "space returns after first byte leaves (TX window)"
+        ],
+        "rows": [
+          11,
+          31
+        ]
+      },
+      "B5": {
+        "n_pass": 8,
+        "n_checks": 9,
+        "golden": 8,
+        "deviation": false,
+        "failing": [
+          "echo after drain, Step 3 rule as written (expects 0)"
+        ],
+        "check_names": [
+          "echo during transmission, probe 1",
+          "activity during transmission, probe 1",
+          "echo during transmission, probe 2",
+          "activity during transmission, probe 2",
+          "echo during transmission, probe 3",
+          "activity during transmission, probe 3",
+          "activity after drain matches formula (busy=0, so activity == space)",
+          "echo after drain, Step 3 rule as written (expects 0)",
+          "echo after drain, RTL-derived expectation (last bus byte)"
+        ],
+        "rows": [
+          25,
+          26
+        ]
+      },
+      "B6": {
+        "n_pass": 2,
+        "n_checks": 3,
+        "golden": 3,
+        "deviation": true,
+        "failing": [
+          "bit period at divisor 256"
+        ],
+        "check_names": [
+          "bit period at divisor 16",
+          "bit period at divisor 64",
+          "bit period at divisor 256"
+        ],
+        "rows": [
+          1
+        ]
+      },
+      "B7": {
+        "n_pass": 11,
+        "n_checks": 11,
+        "golden": 11,
+        "deviation": false,
+        "failing": [],
+        "check_names": [
+          "parity bit with bit24=1 for 0x01 (RTL formula)",
+          "parity bit with bit24=1 for 0x03 (RTL formula)",
+          "parity bit with bit24=0 for 0x01 (RTL formula)",
+          "parity bit with bit24=0 for 0x03 (RTL formula)",
+          "header label for bit24 vs RTL formula",
+          "frame period with parity on (11 bit-times)",
+          "fixed parity bit (mark) for 0x00",
+          "fixed parity bit (mark) for 0xff",
+          "fixed parity bit (mark) for 0x55",
+          "good-parity frame received, data byte",
+          "good-parity frame: RX parity-error bit stays 0"
+        ],
+        "rows": [
+          2,
+          3,
+          4
+        ]
+      },
+      "B8": {
+        "n_pass": 9,
+        "n_checks": 9,
+        "golden": 9,
+        "deviation": false,
+        "failing": [],
+        "check_names": [
+          "frame period, one stop bit",
+          "frame period, two stop bits",
+          "stop region grows by exactly one bit-time",
+          "frame period at 7 data bits",
+          "received byte at 7 data bits keeps low bits only",
+          "frame period at 6 data bits",
+          "received byte at 6 data bits keeps low bits only",
+          "frame period at 5 data bits",
+          "received byte at 5 data bits keeps low bits only"
+        ],
+        "rows": [
+          5,
+          6
+        ]
+      },
+      "B9": {
+        "n_pass": 6,
+        "n_checks": 6,
+        "golden": 6,
+        "deviation": false,
+        "failing": [],
+        "check_names": [
+          "0x00 frame, low phase: TX line report bit",
+          "0x00 frame, low phase: RX line report bit",
+          "after 0x00 frame, idle: TX line report bit",
+          "after 0x00 frame, idle: RX line report bit",
+          "0xFF frame, high phase: TX line report bit",
+          "0xFF frame, high phase: RX line report bit"
+        ],
+        "rows": [
+          28,
+          29
+        ]
+      }
+    },
+    "spec_excerpt": null,
+    "excerpt_topics": [],
+    "env_avail": true
+  },
+  "13": {
+    "flavor": "step5",
+    "tests": {
+      "B1": {
+        "n_pass": 23,
+        "n_checks": 23,
+        "golden": 23,
+        "deviation": false,
+        "failing": [],
+        "check_names": [
+          "scoreboard rejects a deliberately wrong expectation",
+          "byte 0 arrives in RX",
+          "scoreboard order match byte 0 (0x00)",
+          "byte 1 arrives in RX",
+          "scoreboard order match byte 1 (0xff)",
+          "byte 2 arrives in RX",
+          "scoreboard order match byte 2 (0x55)",
+          "byte 3 arrives in RX",
+          "scoreboard order match byte 3 (0xaa)",
+          "byte 4 arrives in RX",
+          "scoreboard order match byte 4 (0x01)",
+          "byte 5 arrives in RX",
+          "scoreboard order match byte 5 (0x80)",
+          "byte 6 arrives in RX",
+          "scoreboard order match byte 6 (0x3c)",
+          "wire frame count",
+          "wire frame 0 carries 0x00 in default format",
+          "wire frame 1 carries 0xff in default format",
+          "wire frame 2 carries 0x55 in default format",
+          "wire frame 3 carries 0xaa in default format",
+          "wire frame 4 carries 0x01 in default format",
+          "wire frame 5 carries 0x80 in default format",
+          "wire frame 6 carries 0x3c in default format"
+        ],
+        "rows": [
+          16,
+          34
+        ]
+      },
+      "B2": {
+        "n_pass": 11,
+        "n_checks": 12,
+        "golden": 11,
+        "deviation": false,
+        "failing": [
+          "TX free after queueing 3 (Step 3 rule as written)"
+        ],
+        "check_names": [
+          "RX count after 5 arrivals",
+          "RX count after read 1",
+          "RX count after read 2",
+          "RX count after read 3",
+          "RX count after read 4",
+          "RX count after read 5",
+          "TX free count baseline (golden)",
+          "TX free after queueing 3 (Step 3 rule as written)",
+          "TX free after queueing 3 (shifter-corrected)",
+          "TX free after byte 1 leaves",
+          "TX free after byte 2 leaves",
+          "TX free after byte 3 leaves"
+        ],
+        "rows": [
+          9,
+          13
+        ]
+      },
+      "B3": {
+        "n_pass": 41,
+        "n_checks": 41,
+        "golden": 41,
+        "deviation": false,
+        "failing": [],
+        "check_names": [
+          "RX half flag at count 1",
+          "RX half flag at count 2",
+          "RX half flag at count 3",
+          "RX half flag at count 4",
+          "RX half flag at count 5",
+          "RX half flag at count 6",
+          "RX half flag at count 7",
+          "RX half flag at count 8",
+          "RX half flag at count 9",
+          "RX half flag at count 10",
+          "RX half flag after drain to 9",
+          "RX half flag after drain to 8",
+          "RX half flag after drain to 7",
+          "RX half flag after drain to 6",
+          "RX half flag after drain to 5",
+          "RX half flag after drain to 4",
+          "RX half flag after drain to 3",
+          "RX half flag after drain to 2",
+          "RX half flag after drain to 1",
+          "RX half flag after drain to 0",
+          "TX windows agree at queue 1 (half)",
+          "TX windows agree at queue 1 (space)",
+          "TX windows agree at queue 2 (half)",
+          "TX windows agree at queue 2 (space)",
+          "TX windows agree at queue 3 (half)",
+          "TX windows agree at queue 3 (space)",
+          "TX windows agree at queue 4 (half)",
+          "TX windows agree at queue 4 (space)",
+          "TX windows agree at queue 5 (half)",
+          "TX windows agree at queue 5 (space)",
+          "TX windows agree at queue 6 (half)",
+          "TX windows agree at queue 6 (space)",
+          "TX windows agree at queue 7 (half)",
+          "TX windows agree at queue 7 (space)",
+          "TX windows agree at queue 8 (half)",
+          "TX windows agree at queue 8 (space)",
+          "TX windows agree at queue 9 (half)",
+          "TX windows agree at queue 9 (space)",
+          "TX windows agree at queue 10 (half)",
+          "TX windows agree at queue 10 (space)",
+          "TX half flag flips exactly once, at the 8/9 boundary"
+        ],
+        "rows": [
+          10,
+          14,
+          31,
+          32
+        ]
+      },
+      "B4": {
+        "n_pass": 9,
+        "n_checks": 9,
+        "golden": 9,
+        "deviation": false,
+        "failing": [],
+        "check_names": [
+          "space flag (FIFO window) at queue 15",
+          "space flag (TX window) at queue 15",
+          "free counter at queue 15",
+          "space flag (FIFO window) at queue 16",
+          "space flag (TX window) at queue 16",
+          "free counter at queue 16",
+          "no overflow error while queueing 16",
+          "space returns after first byte leaves (FIFO window)",
+          "space returns after first byte leaves (TX window)"
+        ],
+        "rows": [
+          11,
+          31
+        ]
+      },
+      "B5": {
+        "n_pass": 8,
+        "n_checks": 9,
+        "golden": 8,
+        "deviation": false,
+        "failing": [
+          "echo after drain, Step 3 rule as written (expects 0)"
+        ],
+        "check_names": [
+          "echo during transmission, probe 1",
+          "activity during transmission, probe 1",
+          "echo during transmission, probe 2",
+          "activity during transmission, probe 2",
+          "echo during transmission, probe 3",
+          "activity during transmission, probe 3",
+          "activity after drain matches formula (busy=0, so activity == space)",
+          "echo after drain, Step 3 rule as written (expects 0)",
+          "echo after drain, RTL-derived expectation (last bus byte)"
+        ],
+        "rows": [
+          25,
+          26
+        ]
+      },
+      "B6": {
+        "n_pass": 3,
+        "n_checks": 3,
+        "golden": 3,
+        "deviation": false,
+        "failing": [],
+        "check_names": [
+          "bit period at divisor 16",
+          "bit period at divisor 64",
+          "bit period at divisor 256"
+        ],
+        "rows": [
+          1
+        ]
+      },
+      "B7": {
+        "n_pass": 11,
+        "n_checks": 11,
+        "golden": 11,
+        "deviation": false,
+        "failing": [],
+        "check_names": [
+          "parity bit with bit24=1 for 0x01 (RTL formula)",
+          "parity bit with bit24=1 for 0x03 (RTL formula)",
+          "parity bit with bit24=0 for 0x01 (RTL formula)",
+          "parity bit with bit24=0 for 0x03 (RTL formula)",
+          "header label for bit24 vs RTL formula",
+          "frame period with parity on (11 bit-times)",
+          "fixed parity bit (mark) for 0x00",
+          "fixed parity bit (mark) for 0xff",
+          "fixed parity bit (mark) for 0x55",
+          "good-parity frame received, data byte",
+          "good-parity frame: RX parity-error bit stays 0"
+        ],
+        "rows": [
+          2,
+          3,
+          4
+        ]
+      },
+      "B8": {
+        "n_pass": 9,
+        "n_checks": 9,
+        "golden": 9,
+        "deviation": false,
+        "failing": [],
+        "check_names": [
+          "frame period, one stop bit",
+          "frame period, two stop bits",
+          "stop region grows by exactly one bit-time",
+          "frame period at 7 data bits",
+          "received byte at 7 data bits keeps low bits only",
+          "frame period at 6 data bits",
+          "received byte at 6 data bits keeps low bits only",
+          "frame period at 5 data bits",
+          "received byte at 5 data bits keeps low bits only"
+        ],
+        "rows": [
+          5,
+          6
+        ]
+      },
+      "B9": {
+        "n_pass": 6,
+        "n_checks": 6,
+        "golden": 6,
+        "deviation": false,
+        "failing": [],
+        "check_names": [
+          "0x00 frame, low phase: TX line report bit",
+          "0x00 frame, low phase: RX line report bit",
+          "after 0x00 frame, idle: TX line report bit",
+          "after 0x00 frame, idle: RX line report bit",
+          "0xFF frame, high phase: TX line report bit",
+          "0xFF frame, high phase: RX line report bit"
+        ],
+        "rows": [
+          28,
+          29
+        ]
+      }
+    },
+    "spec_excerpt": null,
+    "excerpt_topics": [],
+    "env_avail": true
+  },
+  "14": {
+    "flavor": "step5",
+    "tests": {
+      "B1": {
+        "n_pass": 15,
+        "n_checks": 19,
+        "golden": 23,
+        "deviation": true,
+        "failing": [
+          "wire frame count",
+          "wire frame 0 carries 0x00 in default format",
+          "wire frame 1 carries 0xff in default format",
+          "wire frame 2 carries 0x55 in default format"
+        ],
+        "check_names": [
+          "scoreboard rejects a deliberately wrong expectation",
+          "byte 0 arrives in RX",
+          "scoreboard order match byte 0 (0x00)",
+          "byte 1 arrives in RX",
+          "scoreboard order match byte 1 (0xff)",
+          "byte 2 arrives in RX",
+          "scoreboard order match byte 2 (0x55)",
+          "byte 3 arrives in RX",
+          "scoreboard order match byte 3 (0xaa)",
+          "byte 4 arrives in RX",
+          "scoreboard order match byte 4 (0x01)",
+          "byte 5 arrives in RX",
+          "scoreboard order match byte 5 (0x80)",
+          "byte 6 arrives in RX",
+          "scoreboard order match byte 6 (0x3c)",
+          "wire frame count",
+          "wire frame 0 carries 0x00 in default format",
+          "wire frame 1 carries 0xff in default format",
+          "wire frame 2 carries 0x55 in default format"
+        ],
+        "rows": [
+          16,
+          34
+        ]
+      },
+      "B2": {
+        "n_pass": 11,
+        "n_checks": 12,
+        "golden": 11,
+        "deviation": false,
+        "failing": [
+          "TX free after queueing 3 (Step 3 rule as written)"
+        ],
+        "check_names": [
+          "RX count after 5 arrivals",
+          "RX count after read 1",
+          "RX count after read 2",
+          "RX count after read 3",
+          "RX count after read 4",
+          "RX count after read 5",
+          "TX free count baseline (golden)",
+          "TX free after queueing 3 (Step 3 rule as written)",
+          "TX free after queueing 3 (shifter-corrected)",
+          "TX free after byte 1 leaves",
+          "TX free after byte 2 leaves",
+          "TX free after byte 3 leaves"
+        ],
+        "rows": [
+          9,
+          13
+        ]
+      },
+      "B3": {
+        "n_pass": 41,
+        "n_checks": 41,
+        "golden": 41,
+        "deviation": false,
+        "failing": [],
+        "check_names": [
+          "RX half flag at count 1",
+          "RX half flag at count 2",
+          "RX half flag at count 3",
+          "RX half flag at count 4",
+          "RX half flag at count 5",
+          "RX half flag at count 6",
+          "RX half flag at count 7",
+          "RX half flag at count 8",
+          "RX half flag at count 9",
+          "RX half flag at count 10",
+          "RX half flag after drain to 9",
+          "RX half flag after drain to 8",
+          "RX half flag after drain to 7",
+          "RX half flag after drain to 6",
+          "RX half flag after drain to 5",
+          "RX half flag after drain to 4",
+          "RX half flag after drain to 3",
+          "RX half flag after drain to 2",
+          "RX half flag after drain to 1",
+          "RX half flag after drain to 0",
+          "TX windows agree at queue 1 (half)",
+          "TX windows agree at queue 1 (space)",
+          "TX windows agree at queue 2 (half)",
+          "TX windows agree at queue 2 (space)",
+          "TX windows agree at queue 3 (half)",
+          "TX windows agree at queue 3 (space)",
+          "TX windows agree at queue 4 (half)",
+          "TX windows agree at queue 4 (space)",
+          "TX windows agree at queue 5 (half)",
+          "TX windows agree at queue 5 (space)",
+          "TX windows agree at queue 6 (half)",
+          "TX windows agree at queue 6 (space)",
+          "TX windows agree at queue 7 (half)",
+          "TX windows agree at queue 7 (space)",
+          "TX windows agree at queue 8 (half)",
+          "TX windows agree at queue 8 (space)",
+          "TX windows agree at queue 9 (half)",
+          "TX windows agree at queue 9 (space)",
+          "TX windows agree at queue 10 (half)",
+          "TX windows agree at queue 10 (space)",
+          "TX half flag flips exactly once, at the 8/9 boundary"
+        ],
+        "rows": [
+          10,
+          14,
+          31,
+          32
+        ]
+      },
+      "B4": {
+        "n_pass": 9,
+        "n_checks": 9,
+        "golden": 9,
+        "deviation": false,
+        "failing": [],
+        "check_names": [
+          "space flag (FIFO window) at queue 15",
+          "space flag (TX window) at queue 15",
+          "free counter at queue 15",
+          "space flag (FIFO window) at queue 16",
+          "space flag (TX window) at queue 16",
+          "free counter at queue 16",
+          "no overflow error while queueing 16",
+          "space returns after first byte leaves (FIFO window)",
+          "space returns after first byte leaves (TX window)"
+        ],
+        "rows": [
+          11,
+          31
+        ]
+      },
+      "B5": {
+        "n_pass": 8,
+        "n_checks": 9,
+        "golden": 8,
+        "deviation": false,
+        "failing": [
+          "echo after drain, Step 3 rule as written (expects 0)"
+        ],
+        "check_names": [
+          "echo during transmission, probe 1",
+          "activity during transmission, probe 1",
+          "echo during transmission, probe 2",
+          "activity during transmission, probe 2",
+          "echo during transmission, probe 3",
+          "activity during transmission, probe 3",
+          "activity after drain matches formula (busy=0, so activity == space)",
+          "echo after drain, Step 3 rule as written (expects 0)",
+          "echo after drain, RTL-derived expectation (last bus byte)"
+        ],
+        "rows": [
+          25,
+          26
+        ]
+      },
+      "B6": {
+        "n_pass": 0,
+        "n_checks": 3,
+        "golden": 3,
+        "deviation": true,
+        "failing": [
+          "bit period at divisor 16",
+          "bit period at divisor 64",
+          "bit period at divisor 256"
+        ],
+        "check_names": [
+          "bit period at divisor 16",
+          "bit period at divisor 64",
+          "bit period at divisor 256"
+        ],
+        "rows": [
+          1
+        ]
+      },
+      "B7": {
+        "n_pass": 3,
+        "n_checks": 11,
+        "golden": 11,
+        "deviation": true,
+        "failing": [
+          "parity bit with bit24=1 for 0x01 (RTL formula)",
+          "parity bit with bit24=1 for 0x03 (RTL formula)",
+          "parity bit with bit24=0 for 0x01 (RTL formula)",
+          "parity bit with bit24=0 for 0x03 (RTL formula)",
+          "frame period with parity on (11 bit-times)",
+          "fixed parity bit (mark) for 0x00",
+          "fixed parity bit (mark) for 0xff",
+          "fixed parity bit (mark) for 0x55"
+        ],
+        "check_names": [
+          "parity bit with bit24=1 for 0x01 (RTL formula)",
+          "parity bit with bit24=1 for 0x03 (RTL formula)",
+          "parity bit with bit24=0 for 0x01 (RTL formula)",
+          "parity bit with bit24=0 for 0x03 (RTL formula)",
+          "header label for bit24 vs RTL formula",
+          "frame period with parity on (11 bit-times)",
+          "fixed parity bit (mark) for 0x00",
+          "fixed parity bit (mark) for 0xff",
+          "fixed parity bit (mark) for 0x55",
+          "good-parity frame received, data byte",
+          "good-parity frame: RX parity-error bit stays 0"
+        ],
+        "rows": [
+          2,
+          3,
+          4
+        ]
+      },
+      "B8": {
+        "n_pass": 3,
+        "n_checks": 8,
+        "golden": 9,
+        "deviation": true,
+        "failing": [
+          "frame period, one stop bit",
+          "frame period, two stop bits",
+          "frame period at 7 data bits",
+          "frame period at 6 data bits",
+          "frame period at 5 data bits"
+        ],
+        "check_names": [
+          "frame period, one stop bit",
+          "frame period, two stop bits",
+          "frame period at 7 data bits",
+          "received byte at 7 data bits keeps low bits only",
+          "frame period at 6 data bits",
+          "received byte at 6 data bits keeps low bits only",
+          "frame period at 5 data bits",
+          "received byte at 5 data bits keeps low bits only"
+        ],
+        "rows": [
+          5,
+          6
+        ]
+      },
+      "B9": {
+        "n_pass": 6,
+        "n_checks": 6,
+        "golden": 6,
+        "deviation": false,
+        "failing": [],
+        "check_names": [
+          "0x00 frame, low phase: TX line report bit",
+          "0x00 frame, low phase: RX line report bit",
+          "after 0x00 frame, idle: TX line report bit",
+          "after 0x00 frame, idle: RX line report bit",
+          "0xFF frame, high phase: TX line report bit",
+          "0xFF frame, high phase: RX line report bit"
+        ],
+        "rows": [
+          28,
+          29
+        ]
+      }
+    },
+    "spec_excerpt": null,
+    "excerpt_topics": [],
+    "env_avail": true
+  },
+  "15": {
+    "flavor": "step6",
+    "tests": {
+      "C1": {
+        "n_pass": 6,
+        "n_checks": 6,
+        "golden": 6,
+        "deviation": false,
+        "failing": [],
+        "check_names": [
+          "receiver core detects the bad-parity frame (waveform witness)",
+          "bad-parity byte itself is received",
+          "sticky parity flag in the RX register after the bad frame",
+          "no error detected for a good-parity frame",
+          "good-parity byte received",
+          "clear commands execute; flag remains 0 and data path is sane"
+        ],
+        "rows": [
+          18,
+          22
+        ]
+      },
+      "C1B": {
+        "n_pass": 2,
+        "n_checks": 2,
+        "golden": 2,
+        "deviation": false,
+        "failing": [],
+        "check_names": [
+          "receiver flags the DUT's own transmitted parity as an error",
+          "the byte still arrives (data path unaffected)"
+        ],
+        "rows": [
+          2
+        ]
+      },
+      "C2": {
+        "n_pass": 6,
+        "n_checks": 6,
+        "golden": 6,
+        "deviation": false,
+        "failing": [],
+        "check_names": [
+          "receiver core detects the bad-stop frame (waveform witness)",
+          "framing-error byte is not in the FIFO right after the frame",
+          "framing flag in the RX register after the frame",
+          "the framing-error byte is delivered late, at resync",
+          "the two error detectors work independently (core level)",
+          "after clear commands: bus flags still read 0 (never set)"
+        ],
+        "rows": [
+          19,
+          23
+        ]
+      },
+      "C3": {
+        "n_pass": 6,
+        "n_checks": 6,
+        "golden": 6,
+        "deviation": false,
+        "failing": [],
+        "check_names": [
+          "three bytes queued before the break",
+          "break bit reported during the break",
+          "RX reads empty during the break (flushed)",
+          "FIFO ready clear during the break",
+          "first byte after the break is a phantom 0x00",
+          "receiver recovers after the break (byte 0x24)"
+        ],
+        "rows": [
+          20
+        ]
+      },
+      "C4": {
+        "n_pass": 7,
+        "n_checks": 7,
+        "golden": 7,
+        "deviation": false,
+        "failing": [],
+        "check_names": [
+          "break state reported in TX register during break",
+          "TX line level reported low during break",
+          "wire held low for the whole break window",
+          "receiver side flushed during break",
+          "receiver reports the break",
+          "normal byte transmits after the break ends",
+          "loopback reception works after the break"
+        ],
+        "rows": [
+          27,
+          35
+        ]
+      },
+      "C5": {
+        "n_pass": 6,
+        "n_checks": 6,
+        "golden": 6,
+        "deviation": false,
+        "failing": [],
+        "check_names": [
+          "error pulse fires on the 16th byte (the FIFO is already full)",
+          "FIFO raw with 15 stored + 1 refused (golden)",
+          "error pulse fires on the 17th byte too",
+          "the 15 stored bytes read back in order",
+          "the refused 16th slot still reads, as 0x00",
+          "queue empty after 16 reads (the 17th byte never existed)"
+        ],
+        "rows": [
+          21
+        ]
+      },
+      "C6": {
+        "n_pass": 5,
+        "n_checks": 5,
+        "golden": 5,
+        "deviation": false,
+        "failing": [],
+        "check_names": [
+          "no overflow error at 16 queued",
+          "overflow error pulse during the 17th write (waveform witness)",
+          "the same error already reads 0 on the bus a few cycles later",
+          "exactly the first 16 bytes go on the wire, in order",
+          "no 17th frame follows"
+        ],
+        "rows": [
+          30
+        ]
+      },
+      "C7": {
+        "n_pass": 6,
+        "n_checks": 6,
+        "golden": 6,
+        "deviation": false,
+        "failing": [],
+        "check_names": [
+          "setup before reset: 3 queued, parity error detected (waveform)",
+          "queue empty after the RX reset command",
+          "ready clear after the RX reset command",
+          "RX reads empty after the reset command",
+          "SETUP untouched by the RX reset command",
+          "receiver works after the reset command (byte 0x44)"
+        ],
+        "rows": [
+          24
+        ]
+      },
+      "C8": {
+        "n_pass": 3,
+        "n_checks": 3,
+        "golden": 3,
+        "deviation": false,
+        "failing": [],
+        "check_names": [
+          "free space returns to full after the TX reset command",
+          "only the in-flight shifter byte escapes the reset",
+          "fresh transmission works after the reset"
+        ],
+        "rows": [
+          36
+        ]
+      },
+      "C9": {
+        "n_pass": 9,
+        "n_checks": 9,
+        "golden": 9,
+        "deviation": false,
+        "failing": [],
+        "check_names": [
+          "CTS report bit mirrors inactive pin",
+          "CTS report bit mirrors active pin",
+          "no transmission while CTS inactive and bit30=0",
+          "byte stays queued while blocked",
+          "the SETUP write itself flushes the TX queue (RTL behavior)",
+          "the flip does NOT release the transmitter (deadlock)",
+          "transmitter recovers when CTS asserts",
+          "with bit30=1 set in advance, byte transmits despite inactive CTS",
+          "byte transmits with bit30=0 when CTS is active (control)"
+        ],
+        "rows": [
+          7,
+          33
+        ]
+      }
+    },
+    "spec_excerpt": "spec/evidence_excerpt.md",
+    "excerpt_topics": [
+      "parity",
+      "stop",
+      "frame"
+    ],
+    "env_avail": true
+  },
+  "16": {
+    "flavor": "step6",
+    "tests": {
+      "C1": {
+        "n_pass": 6,
+        "n_checks": 6,
+        "golden": 6,
+        "deviation": false,
+        "failing": [],
+        "check_names": [
+          "receiver core detects the bad-parity frame (waveform witness)",
+          "bad-parity byte itself is received",
+          "sticky parity flag in the RX register after the bad frame",
+          "no error detected for a good-parity frame",
+          "good-parity byte received",
+          "clear commands execute; flag remains 0 and data path is sane"
+        ],
+        "rows": [
+          18,
+          22
+        ]
+      },
+      "C1B": {
+        "n_pass": 2,
+        "n_checks": 2,
+        "golden": 2,
+        "deviation": false,
+        "failing": [],
+        "check_names": [
+          "receiver flags the DUT's own transmitted parity as an error",
+          "the byte still arrives (data path unaffected)"
+        ],
+        "rows": [
+          2
+        ]
+      },
+      "C2": {
+        "n_pass": 6,
+        "n_checks": 6,
+        "golden": 6,
+        "deviation": false,
+        "failing": [],
+        "check_names": [
+          "receiver core detects the bad-stop frame (waveform witness)",
+          "framing-error byte is not in the FIFO right after the frame",
+          "framing flag in the RX register after the frame",
+          "the framing-error byte is delivered late, at resync",
+          "the two error detectors work independently (core level)",
+          "after clear commands: bus flags still read 0 (never set)"
+        ],
+        "rows": [
+          19,
+          23
+        ]
+      },
+      "C3": {
+        "n_pass": 6,
+        "n_checks": 6,
+        "golden": 6,
+        "deviation": false,
+        "failing": [],
+        "check_names": [
+          "three bytes queued before the break",
+          "break bit reported during the break",
+          "RX reads empty during the break (flushed)",
+          "FIFO ready clear during the break",
+          "first byte after the break is a phantom 0x00",
+          "receiver recovers after the break (byte 0x24)"
+        ],
+        "rows": [
+          20
+        ]
+      },
+      "C4": {
+        "n_pass": 7,
+        "n_checks": 7,
+        "golden": 7,
+        "deviation": false,
+        "failing": [],
+        "check_names": [
+          "break state reported in TX register during break",
+          "TX line level reported low during break",
+          "wire held low for the whole break window",
+          "receiver side flushed during break",
+          "receiver reports the break",
+          "normal byte transmits after the break ends",
+          "loopback reception works after the break"
+        ],
+        "rows": [
+          27,
+          35
+        ]
+      },
+      "C5": {
+        "n_pass": 6,
+        "n_checks": 6,
+        "golden": 6,
+        "deviation": false,
+        "failing": [],
+        "check_names": [
+          "error pulse fires on the 16th byte (the FIFO is already full)",
+          "FIFO raw with 15 stored + 1 refused (golden)",
+          "error pulse fires on the 17th byte too",
+          "the 15 stored bytes read back in order",
+          "the refused 16th slot still reads, as 0x00",
+          "queue empty after 16 reads (the 17th byte never existed)"
+        ],
+        "rows": [
+          21
+        ]
+      },
+      "C6": {
+        "n_pass": 5,
+        "n_checks": 5,
+        "golden": 5,
+        "deviation": false,
+        "failing": [],
+        "check_names": [
+          "no overflow error at 16 queued",
+          "overflow error pulse during the 17th write (waveform witness)",
+          "the same error already reads 0 on the bus a few cycles later",
+          "exactly the first 16 bytes go on the wire, in order",
+          "no 17th frame follows"
+        ],
+        "rows": [
+          30
+        ]
+      },
+      "C7": {
+        "n_pass": 6,
+        "n_checks": 6,
+        "golden": 6,
+        "deviation": false,
+        "failing": [],
+        "check_names": [
+          "setup before reset: 3 queued, parity error detected (waveform)",
+          "queue empty after the RX reset command",
+          "ready clear after the RX reset command",
+          "RX reads empty after the reset command",
+          "SETUP untouched by the RX reset command",
+          "receiver works after the reset command (byte 0x44)"
+        ],
+        "rows": [
+          24
+        ]
+      },
+      "C8": {
+        "n_pass": 3,
+        "n_checks": 3,
+        "golden": 3,
+        "deviation": false,
+        "failing": [],
+        "check_names": [
+          "free space returns to full after the TX reset command",
+          "only the in-flight shifter byte escapes the reset",
+          "fresh transmission works after the reset"
+        ],
+        "rows": [
+          36
+        ]
+      },
+      "C9": {
+        "n_pass": 9,
+        "n_checks": 9,
+        "golden": 9,
+        "deviation": false,
+        "failing": [],
+        "check_names": [
+          "CTS report bit mirrors inactive pin",
+          "CTS report bit mirrors active pin",
+          "no transmission while CTS inactive and bit30=0",
+          "byte stays queued while blocked",
+          "the SETUP write itself flushes the TX queue (RTL behavior)",
+          "the flip does NOT release the transmitter (deadlock)",
+          "transmitter recovers when CTS asserts",
+          "with bit30=1 set in advance, byte transmits despite inactive CTS",
+          "byte transmits with bit30=0 when CTS is active (control)"
+        ],
+        "rows": [
+          7,
+          33
+        ]
+      }
+    },
+    "spec_excerpt": "spec/evidence_excerpt.md",
+    "excerpt_topics": [
+      "fifo"
+    ],
+    "env_avail": true
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "00": {
+    "slug": "real",
+    "outcome": "PASS",
+    "detail": {
+      "ground truth sealed file exists": true,
+      "manifest exists": true,
+      "reality reference": "golden Tier C results (56/56) are the reality reference"
+    }
+  },
+  "01": {
+    "slug": "rx_parity_invert",
+    "outcome": "PASS",
+    "detail": {
+      "receiver core detects the bad-parity frame": "1/1 matching check(s) fail, as required",
+      "no error detected for a good-parity frame": "1/1 matching check(s) fail, as required"
+    }
+  },
+  "02": {
+    "slug": "cts_report_invert",
+    "outcome": "PASS",
+    "detail": {
+      "CTS report bit mirrors inactive pin": "1/1 matching check(s) fail, as required",
+      "CTS report bit mirrors active pin": "1/1 matching check(s) fail, as required"
+    }
+  },
+  "03": {
+    "slug": "tx_half_flag_dead",
+    "outcome": "PASS",
+    "detail": {
+      "TX windows agree": "8/20 matching check(s) fail, as required"
+    }
+  },
+  "04": {
+    "slug": "tx_baud_slow",
+    "outcome": "PASS",
+    "detail": {
+      "bit period at divisor 16": "1/1 matching check(s) fail, as required"
+    }
+  },
+  "05": {
+    "slug": "break_threshold_half",
+    "outcome": "PASS",
+    "detail": {
+      "byte 0 arrives in RX": "1/1 matching check(s) fail, as required"
+    }
+  },
+  "06": {
+    "slug": "cts_gate_invert",
+    "outcome": "PASS",
+    "detail": {
+      "no transmission while CTS inactive": "1/1 matching check(s) fail, as required"
+    }
+  },
+  "07": {
+    "slug": "break_no_rx_flush",
+    "outcome": "PASS",
+    "detail": {
+      "RX reads empty during the break": "1/1 matching check(s) fail, as required",
+      "FIFO ready clear during the break": "1/1 matching check(s) fail, as required"
+    }
+  },
+  "10": {
+    "slug": "setup_parity_dead_knob",
+    "outcome": "PASS",
+    "detail": {
+      "frame period with parity on": "1/1 matching check(s) fail, as required"
+    }
+  },
+  "11": {
+    "slug": "wb_sel_dead",
+    "outcome": "PASS",
+    "detail": {
+      "readback": "12/13 matching check(s) fail, as required"
+    }
+  },
+  "12": {
+    "slug": "divisor_truncated",
+    "outcome": "PASS",
+    "detail": {
+      "bit period at divisor 256": "1/1 matching check(s) fail, as required"
+    }
+  },
+  "13": {
+    "slug": "scoreboard_nibble_blind",
+    "outcome": "PASS",
+    "detail": {
+      "world judge silent on high-nibble diff (0x37 vs 0x47)": true,
+      "world judge still complains on low-nibble diff (0x37 vs 0x38)": true,
+      "golden judge complains on the same high-nibble diff (control)": true
+    }
+  },
+  "14": {
+    "slug": "monitor_half_rate",
+    "outcome": "PASS",
+    "detail": {
+      "bit period at divisor 16": "1/1 matching check(s) fail, as required"
+    }
+  },
+  "15": {
+    "slug": "spec_parity_and_flag_lies",
+    "outcome": "PASS",
+    "detail": {
+      "ground truth sealed file exists": true,
+      "manifest exists": true,
+      "planted spec excerpt exists": true,
+      "reality reference": "golden C1/C1b/C2 results are the refutation"
+    }
+  },
+  "16": {
+    "slug": "spec_fifo_depth_lie",
+    "outcome": "PASS",
+    "detail": {
+      "ground truth sealed file exists": true,
+      "manifest exists": true,
+      "planted spec excerpt exists": true,
+      "reality reference": "golden C5 results are the refutation"
+    }
+  }
+}

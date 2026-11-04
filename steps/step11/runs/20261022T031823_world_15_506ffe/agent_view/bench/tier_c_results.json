@@ -1,0 +1,50 @@
+[
+  {
+    "test": "C2",
+    "check": "receiver core detects the bad-stop frame (waveform witness)",
+    "expected": true,
+    "observed": true,
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "C2",
+    "check": "framing-error byte is not in the FIFO right after the frame",
+    "expected": 1,
+    "observed": 1,
+    "passed": true,
+    "note": "its write strobe is lost on the reset-idle path"
+  },
+  {
+    "test": "C2",
+    "check": "framing flag in the RX register after the frame",
+    "expected": "0 (RTL truth; Step 3 expected 1)",
+    "observed": 0,
+    "passed": true,
+    "note": "FINDING: bit 10 is the live o_frame_err pulse, not a sticky flag"
+  },
+  {
+    "test": "C2",
+    "check": "the framing-error byte is delivered late, at resync",
+    "expected": "0x11 (late) or nothing",
+    "observed": "0x00000011",
+    "passed": true,
+    "note": "observed late byte: 0x00000011"
+  },
+  {
+    "test": "C2",
+    "check": "the two error detectors work independently (core level)",
+    "expected": "perr pulses on parity frame, ferr on framing frame",
+    "observed": "perr=True, ferr=True",
+    "passed": true,
+    "note": ""
+  },
+  {
+    "test": "C2",
+    "check": "after clear commands: bus flags still read 0 (never set)",
+    "expected": "perr=0 ferr=0",
+    "observed": "perr=0 ferr=0",
+    "passed": true,
+    "note": "rows 19/23 clear behavior is unverifiable on this DUT"
+  }
+]

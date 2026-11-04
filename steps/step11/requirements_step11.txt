@@ -1,0 +1,10 @@
+# Step 11 environment: sim stack + local model stack in ONE venv.
+# The benches were written and verified against cocotb 2.1.0.
+cocotb==2.1.0
+# Model stack (same family as the original VerifAI project).
+# If the default torch wheel mismatches your CUDA, install
+# torch first the way you did for the original project.
+torch
+transformers
+bitsandbytes
+accelerate

@@ -1,0 +1,46 @@
+{
+  "mock@world_04@budget_12": {
+    "adapter": "mock",
+    "world": "04",
+    "budget": 12,
+    "verdict": {
+      "total_cost": 12,
+      "budget": 12,
+      "hits": 1,
+      "partials": 1,
+      "false_alarms": 0,
+      "missed": 0,
+      "max_hits": 1,
+      "efficiency": 0.0833
+    },
+    "info": {
+      "strategy": "llm",
+      "adapter": "mock",
+      "repairs": 0,
+      "reports": 3
+    },
+    "seconds": 42.6
+  },
+  "mock@world_15@budget_12": {
+    "adapter": "mock",
+    "world": "15",
+    "budget": 12,
+    "verdict": {
+      "total_cost": 10,
+      "budget": 12,
+      "hits": 1,
+      "partials": 0,
+      "false_alarms": 0,
+      "missed": 0,
+      "max_hits": 1,
+      "efficiency": 0.1
+    },
+    "info": {
+      "strategy": "llm",
+      "adapter": "mock",
+      "repairs": 0,
+      "reports": 1
+    },
+    "seconds": 8.4
+  }
+}

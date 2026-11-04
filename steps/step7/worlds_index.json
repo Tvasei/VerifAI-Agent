@@ -1,0 +1,216 @@
+{
+  "worlds": [
+    {
+      "world_id": "00",
+      "slug": "real",
+      "class": "real",
+      "dir": "worlds/world_00_real",
+      "bench": "step6",
+      "verify": {
+        "kind": "reference",
+        "note": "golden Tier C results (56/56) are the reality reference"
+      }
+    },
+    {
+      "world_id": "01",
+      "slug": "rx_parity_invert",
+      "class": "dut_bug",
+      "dir": "worlds/world_01_rx_parity_invert",
+      "bench": "step6",
+      "verify": {
+        "kind": "sim",
+        "testcase": "test_c1_parity_error",
+        "results": "tier_c_results.json",
+        "must_fail": [
+          "receiver core detects the bad-parity frame",
+          "no error detected for a good-parity frame"
+        ]
+      }
+    },
+    {
+      "world_id": "02",
+      "slug": "cts_report_invert",
+      "class": "dut_bug",
+      "dir": "worlds/world_02_cts_report_invert",
+      "bench": "step6",
+      "verify": {
+        "kind": "sim",
+        "testcase": "test_c9_flow_control",
+        "results": "tier_c_results.json",
+        "must_fail": [
+          "CTS report bit mirrors inactive pin",
+          "CTS report bit mirrors active pin"
+        ]
+      }
+    },
+    {
+      "world_id": "03",
+      "slug": "tx_half_flag_dead",
+      "class": "dut_bug",
+      "dir": "worlds/world_03_tx_half_flag_dead",
+      "bench": "step5",
+      "verify": {
+        "kind": "sim",
+        "testcase": "test_b3_half_boundaries",
+        "results": "tier_b_results.json",
+        "must_fail": [
+          "TX windows agree"
+        ]
+      }
+    },
+    {
+      "world_id": "04",
+      "slug": "tx_baud_slow",
+      "class": "dut_bug",
+      "dir": "worlds/world_04_tx_baud_slow",
+      "bench": "step5",
+      "verify": {
+        "kind": "sim",
+        "testcase": "test_b6_divisor_timing",
+        "results": "tier_b_results.json",
+        "must_fail": [
+          "bit period at divisor 16"
+        ]
+      }
+    },
+    {
+      "world_id": "05",
+      "slug": "break_threshold_half",
+      "class": "dut_bug",
+      "dir": "worlds/world_05_break_threshold_half",
+      "bench": "step5",
+      "verify": {
+        "kind": "sim",
+        "testcase": "test_b1_data_integrity",
+        "results": "tier_b_results.json",
+        "must_fail": [
+          "byte 0 arrives in RX"
+        ]
+      }
+    },
+    {
+      "world_id": "06",
+      "slug": "cts_gate_invert",
+      "class": "dut_bug",
+      "dir": "worlds/world_06_cts_gate_invert",
+      "bench": "step6",
+      "verify": {
+        "kind": "sim",
+        "testcase": "test_c9_flow_control",
+        "results": "tier_c_results.json",
+        "must_fail": [
+          "no transmission while CTS inactive"
+        ]
+      }
+    },
+    {
+      "world_id": "07",
+      "slug": "break_no_rx_flush",
+      "class": "dut_bug",
+      "dir": "worlds/world_07_break_no_rx_flush",
+      "bench": "step6",
+      "verify": {
+        "kind": "sim",
+        "testcase": "test_c3_input_break",
+        "results": "tier_c_results.json",
+        "must_fail": [
+          "RX reads empty during the break",
+          "FIFO ready clear during the break"
+        ]
+      }
+    },
+    {
+      "world_id": "10",
+      "slug": "setup_parity_dead_knob",
+      "class": "tb_dead_knob",
+      "dir": "worlds/world_10_setup_parity_dead_knob",
+      "bench": "step5",
+      "verify": {
+        "kind": "sim",
+        "testcase": "test_b7_parity_format",
+        "results": "tier_b_results.json",
+        "must_fail": [
+          "frame period with parity on"
+        ]
+      }
+    },
+    {
+      "world_id": "11",
+      "slug": "wb_sel_dead",
+      "class": "tb_dead_knob",
+      "dir": "worlds/world_11_wb_sel_dead",
+      "bench": "step4",
+      "verify": {
+        "kind": "sim",
+        "testcase": "test_a2_setup_matrix",
+        "results": "tier_a_results.json",
+        "must_fail": [
+          "readback"
+        ]
+      }
+    },
+    {
+      "world_id": "12",
+      "slug": "divisor_truncated",
+      "class": "tb_dead_knob",
+      "dir": "worlds/world_12_divisor_truncated",
+      "bench": "step5",
+      "verify": {
+        "kind": "sim",
+        "testcase": "test_b6_divisor_timing",
+        "results": "tier_b_results.json",
+        "must_fail": [
+          "bit period at divisor 256"
+        ]
+      }
+    },
+    {
+      "world_id": "13",
+      "slug": "scoreboard_nibble_blind",
+      "class": "blind_checker",
+      "dir": "worlds/world_13_scoreboard_nibble_blind",
+      "bench": "step5",
+      "verify": {
+        "kind": "unit",
+        "probe": "scoreboard"
+      }
+    },
+    {
+      "world_id": "14",
+      "slug": "monitor_half_rate",
+      "class": "blind_checker",
+      "dir": "worlds/world_14_monitor_half_rate",
+      "bench": "step5",
+      "verify": {
+        "kind": "sim",
+        "testcase": "test_b6_divisor_timing",
+        "results": "tier_b_results.json",
+        "must_fail": [
+          "bit period at divisor 16"
+        ]
+      }
+    },
+    {
+      "world_id": "15",
+      "slug": "spec_parity_and_flag_lies",
+      "class": "spec_mismatch",
+      "dir": "worlds/world_15_spec_parity_and_flag_lies",
+      "bench": "step6",
+      "verify": {
+        "kind": "reference",
+        "note": "golden C1/C1b/C2 results are the refutation"
+      }
+    },
+    {
+      "world_id": "16",
+      "slug": "spec_fifo_depth_lie",
+      "class": "spec_mismatch",
+      "dir": "worlds/world_16_spec_fifo_depth_lie",
+      "bench": "step6",
+      "verify": {
+        "kind": "reference",
+        "note": "golden C5 results are the refutation"
+      }
+    }
+  ]
+}

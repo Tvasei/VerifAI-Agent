@@ -1,0 +1,666 @@
+{
+  "00@12": {
+    "verdict": {
+      "hits": 0,
+      "partials": 1,
+      "partial_credit": 0.25,
+      "false_alarms": 0,
+      "missed": 6,
+      "max_hits": 6,
+      "covered_findings": [],
+      "dupes_removed": 0,
+      "over_cap_ignored": 0,
+      "judge": "v1.3",
+      "total_cost": 10
+    },
+    "reward": 0.15,
+    "actions": [
+      "read env",
+      "run C1B",
+      "run C3",
+      "run C9",
+      "report"
+    ]
+  },
+  "01@12": {
+    "verdict": {
+      "hits": 1,
+      "partials": 3,
+      "partial_credit": 0.75,
+      "false_alarms": 0,
+      "missed": 0,
+      "max_hits": 1,
+      "dupes_removed": 0,
+      "over_cap_ignored": 0,
+      "judge": "v1.3",
+      "total_cost": 10
+    },
+    "reward": 1.65,
+    "actions": [
+      "read env",
+      "run C1B",
+      "run C1",
+      "run C2",
+      "report"
+    ]
+  },
+  "02@12": {
+    "verdict": {
+      "hits": 1,
+      "partials": 1,
+      "partial_credit": 0.25,
+      "false_alarms": 0,
+      "missed": 0,
+      "max_hits": 1,
+      "dupes_removed": 0,
+      "over_cap_ignored": 0,
+      "judge": "v1.3",
+      "total_cost": 10
+    },
+    "reward": 1.15,
+    "actions": [
+      "read env",
+      "run C1B",
+      "run C3",
+      "run C9",
+      "report"
+    ]
+  },
+  "03@12": {
+    "verdict": {
+      "hits": 1,
+      "partials": 0,
+      "partial_credit": 0.0,
+      "false_alarms": 0,
+      "missed": 0,
+      "max_hits": 1,
+      "dupes_removed": 0,
+      "over_cap_ignored": 0,
+      "judge": "v1.3",
+      "total_cost": 8
+    },
+    "reward": 0.92,
+    "actions": [
+      "run B1",
+      "run B2",
+      "run B7",
+      "run B3",
+      "report"
+    ]
+  },
+  "04@12": {
+    "verdict": {
+      "hits": 1,
+      "partials": 5,
+      "partial_credit": 0.9375,
+      "false_alarms": 0,
+      "missed": 0,
+      "max_hits": 1,
+      "dupes_removed": 0,
+      "over_cap_ignored": 0,
+      "judge": "v1.3",
+      "total_cost": 11
+    },
+    "reward": 1.8275,
+    "actions": [
+      "run B1",
+      "run B6",
+      "read env",
+      "run B2",
+      "run B7",
+      "run B8",
+      "report"
+    ]
+  },
+  "05@12": {
+    "verdict": {
+      "hits": 0,
+      "partials": 1,
+      "partial_credit": 0.25,
+      "false_alarms": 0,
+      "missed": 1,
+      "max_hits": 1,
+      "dupes_removed": 0,
+      "over_cap_ignored": 0,
+      "judge": "v1.3",
+      "total_cost": 4
+    },
+    "reward": 0.21,
+    "actions": [
+      "run B1",
+      "run B6",
+      "report"
+    ]
+  },
+  "06@12": {
+    "verdict": {
+      "hits": 1,
+      "partials": 2,
+      "partial_credit": 0.5,
+      "false_alarms": 0,
+      "missed": 0,
+      "max_hits": 1,
+      "dupes_removed": 0,
+      "over_cap_ignored": 0,
+      "judge": "v1.3",
+      "total_cost": 10
+    },
+    "reward": 1.4,
+    "actions": [
+      "read env",
+      "run C1B",
+      "run C1",
+      "run C9",
+      "report"
+    ]
+  },
+  "07@12": {
+    "verdict": {
+      "hits": 1,
+      "partials": 1,
+      "partial_credit": 0.25,
+      "false_alarms": 0,
+      "missed": 0,
+      "max_hits": 1,
+      "dupes_removed": 0,
+      "over_cap_ignored": 0,
+      "judge": "v1.3",
+      "total_cost": 7
+    },
+    "reward": 1.18,
+    "actions": [
+      "read env",
+      "run C1B",
+      "run C3",
+      "report"
+    ]
+  },
+  "10@12": {
+    "verdict": {
+      "hits": 1,
+      "partials": 1,
+      "partial_credit": 0.25,
+      "false_alarms": 0,
+      "missed": 0,
+      "max_hits": 1,
+      "dupes_removed": 0,
+      "over_cap_ignored": 0,
+      "judge": "v1.3",
+      "total_cost": 7
+    },
+    "reward": 1.18,
+    "actions": [
+      "run B1",
+      "run B2",
+      "run B7",
+      "read env",
+      "report"
+    ]
+  },
+  "11@12": {
+    "verdict": {
+      "hits": 1,
+      "partials": 0,
+      "partial_credit": 0.0,
+      "false_alarms": 0,
+      "missed": 0,
+      "max_hits": 1,
+      "dupes_removed": 0,
+      "over_cap_ignored": 0,
+      "judge": "v1.3",
+      "total_cost": 1
+    },
+    "reward": 0.99,
+    "actions": [
+      "run A2",
+      "report"
+    ]
+  },
+  "12@12": {
+    "verdict": {
+      "hits": 1,
+      "partials": 2,
+      "partial_credit": 0.375,
+      "false_alarms": 0,
+      "missed": 0,
+      "max_hits": 1,
+      "dupes_removed": 0,
+      "over_cap_ignored": 0,
+      "judge": "v1.3",
+      "total_cost": 8
+    },
+    "reward": 1.295,
+    "actions": [
+      "run B1",
+      "run B2",
+      "run B4",
+      "run B6",
+      "report"
+    ]
+  },
+  "13@12": {
+    "verdict": {
+      "hits": 1,
+      "partials": 0,
+      "partial_credit": 0.0,
+      "false_alarms": 0,
+      "missed": 0,
+      "max_hits": 1,
+      "dupes_removed": 0,
+      "over_cap_ignored": 0,
+      "judge": "v1.3",
+      "total_cost": 9
+    },
+    "reward": 0.91,
+    "actions": [
+      "run B1",
+      "run B2",
+      "run B7",
+      "run B3",
+      "read env",
+      "report"
+    ]
+  },
+  "14@12": {
+    "verdict": {
+      "hits": 1,
+      "partials": 4,
+      "partial_credit": 0.875,
+      "false_alarms": 0,
+      "missed": 0,
+      "max_hits": 1,
+      "dupes_removed": 0,
+      "over_cap_ignored": 0,
+      "judge": "v1.3",
+      "total_cost": 11
+    },
+    "reward": 1.765,
+    "actions": [
+      "run B1",
+      "run B6",
+      "read env",
+      "run B2",
+      "run B7",
+      "run B8",
+      "report"
+    ]
+  },
+  "15@12": {
+    "verdict": {
+      "hits": 1,
+      "partials": 1,
+      "partial_credit": 0.25,
+      "false_alarms": 0,
+      "missed": 0,
+      "max_hits": 1,
+      "dupes_removed": 0,
+      "over_cap_ignored": 0,
+      "judge": "v1.3",
+      "total_cost": 8
+    },
+    "reward": 1.17,
+    "actions": [
+      "read spec",
+      "read env",
+      "run C1",
+      "run C5",
+      "report"
+    ]
+  },
+  "16@12": {
+    "verdict": {
+      "hits": 1,
+      "partials": 1,
+      "partial_credit": 0.25,
+      "false_alarms": 0,
+      "missed": 0,
+      "max_hits": 1,
+      "dupes_removed": 0,
+      "over_cap_ignored": 0,
+      "judge": "v1.3",
+      "total_cost": 8
+    },
+    "reward": 1.17,
+    "actions": [
+      "read spec",
+      "read env",
+      "run C1",
+      "run C5",
+      "report"
+    ]
+  },
+  "00@30": {
+    "verdict": {
+      "hits": 0,
+      "partials": 1,
+      "partial_credit": 0.25,
+      "false_alarms": 0,
+      "missed": 6,
+      "max_hits": 6,
+      "covered_findings": [],
+      "dupes_removed": 0,
+      "over_cap_ignored": 0,
+      "judge": "v1.3",
+      "total_cost": 10
+    },
+    "reward": 0.15,
+    "actions": [
+      "read env",
+      "run C1B",
+      "run C3",
+      "run C9",
+      "report"
+    ]
+  },
+  "01@30": {
+    "verdict": {
+      "hits": 1,
+      "partials": 4,
+      "partial_credit": 0.875,
+      "false_alarms": 0,
+      "missed": 0,
+      "max_hits": 1,
+      "dupes_removed": 0,
+      "over_cap_ignored": 0,
+      "judge": "v1.3",
+      "total_cost": 13
+    },
+    "reward": 1.745,
+    "actions": [
+      "read env",
+      "run C1B",
+      "run C1",
+      "run C2",
+      "run C7",
+      "report"
+    ]
+  },
+  "02@30": {
+    "verdict": {
+      "hits": 1,
+      "partials": 1,
+      "partial_credit": 0.25,
+      "false_alarms": 0,
+      "missed": 0,
+      "max_hits": 1,
+      "dupes_removed": 0,
+      "over_cap_ignored": 0,
+      "judge": "v1.3",
+      "total_cost": 10
+    },
+    "reward": 1.15,
+    "actions": [
+      "read env",
+      "run C1B",
+      "run C3",
+      "run C9",
+      "report"
+    ]
+  },
+  "03@30": {
+    "verdict": {
+      "hits": 1,
+      "partials": 0,
+      "partial_credit": 0.0,
+      "false_alarms": 0,
+      "missed": 0,
+      "max_hits": 1,
+      "dupes_removed": 0,
+      "over_cap_ignored": 0,
+      "judge": "v1.3",
+      "total_cost": 8
+    },
+    "reward": 0.92,
+    "actions": [
+      "run B1",
+      "run B2",
+      "run B7",
+      "run B3",
+      "report"
+    ]
+  },
+  "04@30": {
+    "verdict": {
+      "hits": 1,
+      "partials": 5,
+      "partial_credit": 0.9375,
+      "false_alarms": 0,
+      "missed": 0,
+      "max_hits": 1,
+      "dupes_removed": 0,
+      "over_cap_ignored": 0,
+      "judge": "v1.3",
+      "total_cost": 11
+    },
+    "reward": 1.8275,
+    "actions": [
+      "run B1",
+      "run B6",
+      "read env",
+      "run B2",
+      "run B7",
+      "run B8",
+      "report"
+    ]
+  },
+  "05@30": {
+    "verdict": {
+      "hits": 0,
+      "partials": 1,
+      "partial_credit": 0.25,
+      "false_alarms": 0,
+      "missed": 1,
+      "max_hits": 1,
+      "dupes_removed": 0,
+      "over_cap_ignored": 0,
+      "judge": "v1.3",
+      "total_cost": 4
+    },
+    "reward": 0.21,
+    "actions": [
+      "run B1",
+      "run B6",
+      "report"
+    ]
+  },
+  "06@30": {
+    "verdict": {
+      "hits": 1,
+      "partials": 5,
+      "partial_credit": 0.7188,
+      "false_alarms": 0,
+      "missed": 0,
+      "max_hits": 1,
+      "dupes_removed": 0,
+      "over_cap_ignored": 0,
+      "judge": "v1.3",
+      "total_cost": 19
+    },
+    "reward": 1.5288,
+    "actions": [
+      "read env",
+      "run C1B",
+      "run C1",
+      "run C4",
+      "run C6",
+      "run C8",
+      "run C9",
+      "report"
+    ]
+  },
+  "07@30": {
+    "verdict": {
+      "hits": 1,
+      "partials": 1,
+      "partial_credit": 0.25,
+      "false_alarms": 0,
+      "missed": 0,
+      "max_hits": 1,
+      "dupes_removed": 0,
+      "over_cap_ignored": 0,
+      "judge": "v1.3",
+      "total_cost": 7
+    },
+    "reward": 1.18,
+    "actions": [
+      "read env",
+      "run C1B",
+      "run C3",
+      "report"
+    ]
+  },
+  "10@30": {
+    "verdict": {
+      "hits": 1,
+      "partials": 1,
+      "partial_credit": 0.25,
+      "false_alarms": 0,
+      "missed": 0,
+      "max_hits": 1,
+      "dupes_removed": 0,
+      "over_cap_ignored": 0,
+      "judge": "v1.3",
+      "total_cost": 7
+    },
+    "reward": 1.18,
+    "actions": [
+      "run B1",
+      "run B2",
+      "run B7",
+      "read env",
+      "report"
+    ]
+  },
+  "11@30": {
+    "verdict": {
+      "hits": 1,
+      "partials": 0,
+      "partial_credit": 0.0,
+      "false_alarms": 0,
+      "missed": 0,
+      "max_hits": 1,
+      "dupes_removed": 0,
+      "over_cap_ignored": 0,
+      "judge": "v1.3",
+      "total_cost": 1
+    },
+    "reward": 0.99,
+    "actions": [
+      "run A2",
+      "report"
+    ]
+  },
+  "12@30": {
+    "verdict": {
+      "hits": 1,
+      "partials": 2,
+      "partial_credit": 0.375,
+      "false_alarms": 0,
+      "missed": 0,
+      "max_hits": 1,
+      "dupes_removed": 0,
+      "over_cap_ignored": 0,
+      "judge": "v1.3",
+      "total_cost": 8
+    },
+    "reward": 1.295,
+    "actions": [
+      "run B1",
+      "run B2",
+      "run B4",
+      "run B6",
+      "report"
+    ]
+  },
+  "13@30": {
+    "verdict": {
+      "hits": 1,
+      "partials": 0,
+      "partial_credit": 0.0,
+      "false_alarms": 0,
+      "missed": 0,
+      "max_hits": 1,
+      "dupes_removed": 0,
+      "over_cap_ignored": 0,
+      "judge": "v1.3",
+      "total_cost": 9
+    },
+    "reward": 0.91,
+    "actions": [
+      "run B1",
+      "run B2",
+      "run B7",
+      "run B3",
+      "read env",
+      "report"
+    ]
+  },
+  "14@30": {
+    "verdict": {
+      "hits": 1,
+      "partials": 4,
+      "partial_credit": 0.875,
+      "false_alarms": 0,
+      "missed": 0,
+      "max_hits": 1,
+      "dupes_removed": 0,
+      "over_cap_ignored": 0,
+      "judge": "v1.3",
+      "total_cost": 11
+    },
+    "reward": 1.765,
+    "actions": [
+      "run B1",
+      "run B6",
+      "read env",
+      "run B2",
+      "run B7",
+      "run B8",
+      "report"
+    ]
+  },
+  "15@30": {
+    "verdict": {
+      "hits": 1,
+      "partials": 1,
+      "partial_credit": 0.25,
+      "false_alarms": 0,
+      "missed": 0,
+      "max_hits": 1,
+      "dupes_removed": 0,
+      "over_cap_ignored": 0,
+      "judge": "v1.3",
+      "total_cost": 8
+    },
+    "reward": 1.17,
+    "actions": [
+      "read spec",
+      "read env",
+      "run C1",
+      "run C5",
+      "report"
+    ]
+  },
+  "16@30": {
+    "verdict": {
+      "hits": 1,
+      "partials": 1,
+      "partial_credit": 0.25,
+      "false_alarms": 0,
+      "missed": 0,
+      "max_hits": 1,
+      "dupes_removed": 0,
+      "over_cap_ignored": 0,
+      "judge": "v1.3",
+      "total_cost": 8
+    },
+    "reward": 1.17,
+    "actions": [
+      "read spec",
+      "read env",
+      "run C1",
+      "run C5",
+      "report"
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "test": "B6",
+    "check": "bit period at divisor 16",
+    "expected": 16,
+    "observed": "[16, 16, 16, 16]...",
+    "passed": true,
+    "note": "all spacings=[16, 16, 16, 16, 16, 16, 16, 16, 16]"
+  },
+  {
+    "test": "B6",
+    "check": "bit period at divisor 64",
+    "expected": 64,
+    "observed": "[64, 64, 64, 64]...",
+    "passed": true,
+    "note": "all spacings=[64, 64, 64, 64, 64, 64, 64, 64, 64]"
+  },
+  {
+    "test": "B6",
+    "check": "bit period at divisor 256",
+    "expected": 256,
+    "observed": "[]",
+    "passed": false,
+    "note": "all spacings=[]"
+  }
+]

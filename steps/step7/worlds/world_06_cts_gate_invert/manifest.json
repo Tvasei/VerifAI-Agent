@@ -1,0 +1,10 @@
+{
+  "world_id": "06",
+  "provides": {
+    "rtl_dir": "rtl/",
+    "bench_dir": "bench/",
+    "bench_flavor": "step6",
+    "spec_excerpt": null
+  },
+  "task": "Find genuine problems. Report each as (suspect, expected witness, observed)."
+}

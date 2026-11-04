@@ -1,8 +1,24 @@
-.venv/
+# Sealed judge-side files — withheld so the benchmark stays sealed
+ground_truth_SEALED.json
+
+# Python
 __pycache__/
-external/
-logs/
-*.diff
-*.vcd
+*.pyc
+venv/
+.venv/
+
+# Simulation build products
+sim_build/
+*.vvp
+results.xml
+
+# Episode run dumps / transcripts (archived privately; see README)
+**/received_runs*/
+**/her_run*/
+steps/step8/runs/
+steps/step9/runs/
+steps/step10/runs/
+
+# OS / editor
 .DS_Store
-Thumbs.db
+*.swp

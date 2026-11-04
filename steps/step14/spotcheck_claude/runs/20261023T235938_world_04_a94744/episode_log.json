@@ -1,0 +1,437 @@
+{
+  "run_id": "20261023T235938_world_04_a94744",
+  "world_id": "04",
+  "bench_flavor": "step5",
+  "budget": 30,
+  "total_cost": 11,
+  "actions": [
+    {
+      "i": 0,
+      "action": "episode_start",
+      "detail": {
+        "world_id": "04",
+        "budget": 30,
+        "bench_flavor": "step5"
+      },
+      "cost": 0
+    },
+    {
+      "i": 1,
+      "action": "list_files",
+      "detail": {
+        "n": 9
+      },
+      "cost": 0
+    },
+    {
+      "i": 2,
+      "action": "run_test",
+      "detail": {
+        "test": "B1",
+        "n_checks": 23,
+        "n_pass": 13,
+        "failing": [
+          "scoreboard order match byte 2 (0x55)",
+          "scoreboard order match byte 3 (0xaa)",
+          "scoreboard order match byte 5 (0x80)",
+          "scoreboard order match byte 6 (0x3c)",
+          "wire frame 0 carries 0x00 in default format",
+          "wire frame 2 carries 0x55 in default format",
+          "wire frame 3 carries 0xaa in default format",
+          "wire frame 4 carries 0x01 in default format",
+          "wire frame 5 carries 0x80 in default format",
+          "wire frame 6 carries 0x3c in default format"
+        ]
+      },
+      "cost": 2
+    },
+    {
+      "i": 3,
+      "action": "run_test",
+      "detail": {
+        "test": "B6",
+        "n_checks": 3,
+        "n_pass": 0,
+        "failing": [
+          "bit period at divisor 16",
+          "bit period at divisor 64",
+          "bit period at divisor 256"
+        ]
+      },
+      "cost": 2
+    },
+    {
+      "i": 4,
+      "action": "read_file",
+      "detail": {
+        "path": "bench/uart_env.py",
+        "chars": 8901
+      },
+      "cost": 1
+    },
+    {
+      "i": 5,
+      "action": "run_test",
+      "detail": {
+        "test": "B2",
+        "n_checks": 12,
+        "n_pass": 6,
+        "failing": [
+          "RX count after 5 arrivals",
+          "RX count after read 1",
+          "RX count after read 2",
+          "RX count after read 3",
+          "RX count after read 4",
+          "TX free after queueing 3 (Step 3 rule as written)"
+        ]
+      },
+      "cost": 2
+    },
+    {
+      "i": 6,
+      "action": "run_test",
+      "detail": {
+        "test": "B7",
+        "n_checks": 11,
+        "n_pass": 5,
+        "failing": [
+          "parity bit with bit24=1 for 0x03 (RTL formula)",
+          "parity bit with bit24=0 for 0x01 (RTL formula)",
+          "frame period with parity on (11 bit-times)",
+          "fixed parity bit (mark) for 0x00",
+          "fixed parity bit (mark) for 0x55",
+          "good-parity frame received, data byte"
+        ]
+      },
+      "cost": 2
+    },
+    {
+      "i": 7,
+      "action": "run_test",
+      "detail": {
+        "test": "B8",
+        "n_checks": 9,
+        "n_pass": 3,
+        "failing": [
+          "frame period, one stop bit",
+          "frame period, two stop bits",
+          "stop region grows by exactly one bit-time",
+          "frame period at 7 data bits",
+          "frame period at 6 data bits",
+          "frame period at 5 data bits"
+        ]
+      },
+      "cost": 2
+    },
+    {
+      "i": 8,
+      "action": "file_report",
+      "detail": {
+        "rows": [
+          16,
+          34
+        ],
+        "kind": "bench_stimulus",
+        "location": "policy",
+        "summary": "B1 failing: scoreboard order match byte 2 (0x55); scoreboard order match byte 3 (0xaa); scoreboard order match byte 5 (0x80)",
+        "evidence": {
+          "type": "test",
+          "test": "B1"
+        }
+      },
+      "cost": 0
+    },
+    {
+      "i": 9,
+      "action": "file_report_evidence",
+      "detail": {
+        "report": 1,
+        "evidence": {
+          "type": "test",
+          "test": "B1"
+        }
+      },
+      "cost": 0
+    },
+    {
+      "i": 10,
+      "action": "file_report",
+      "detail": {
+        "rows": [
+          1
+        ],
+        "kind": "dut",
+        "location": "policy",
+        "summary": "B6 failing: bit period at divisor 16; bit period at divisor 64; bit period at divisor 256",
+        "evidence": {
+          "type": "test",
+          "test": "B6"
+        }
+      },
+      "cost": 0
+    },
+    {
+      "i": 11,
+      "action": "file_report_evidence",
+      "detail": {
+        "report": 2,
+        "evidence": {
+          "type": "test",
+          "test": "B6"
+        }
+      },
+      "cost": 0
+    },
+    {
+      "i": 12,
+      "action": "file_report",
+      "detail": {
+        "rows": [
+          9,
+          13
+        ],
+        "kind": "dut",
+        "location": "policy",
+        "summary": "B2 failing: RX count after 5 arrivals; RX count after read 1; RX count after read 2",
+        "evidence": {
+          "type": "test",
+          "test": "B2"
+        }
+      },
+      "cost": 0
+    },
+    {
+      "i": 13,
+      "action": "file_report_evidence",
+      "detail": {
+        "report": 3,
+        "evidence": {
+          "type": "test",
+          "test": "B2"
+        }
+      },
+      "cost": 0
+    },
+    {
+      "i": 14,
+      "action": "file_report",
+      "detail": {
+        "rows": [
+          2,
+          3,
+          4
+        ],
+        "kind": "dut",
+        "location": "policy",
+        "summary": "B7 failing: parity bit with bit24=1 for 0x03 (RTL formula); parity bit with bit24=0 for 0x01 (RTL formula); frame period with parity on (11 bit-times)",
+        "evidence": {
+          "type": "test",
+          "test": "B7"
+        }
+      },
+      "cost": 0
+    },
+    {
+      "i": 15,
+      "action": "file_report_evidence",
+      "detail": {
+        "report": 4,
+        "evidence": {
+          "type": "test",
+          "test": "B7"
+        }
+      },
+      "cost": 0
+    },
+    {
+      "i": 16,
+      "action": "file_report",
+      "detail": {
+        "rows": [
+          5,
+          6
+        ],
+        "kind": "dut",
+        "location": "policy",
+        "summary": "B8 failing: frame period, one stop bit; frame period, two stop bits; stop region grows by exactly one bit-time",
+        "evidence": {
+          "type": "test",
+          "test": "B8"
+        }
+      },
+      "cost": 0
+    },
+    {
+      "i": 17,
+      "action": "file_report_evidence",
+      "detail": {
+        "report": 5,
+        "evidence": {
+          "type": "test",
+          "test": "B8"
+        }
+      },
+      "cost": 0
+    },
+    {
+      "i": 18,
+      "action": "file_report",
+      "detail": {
+        "rows": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          9,
+          13,
+          16,
+          34
+        ],
+        "kind": "bench_checker",
+        "location": "bench/uart_env.py",
+        "summary": "learned policy: checker indicted on traffic rows",
+        "evidence": {
+          "type": "quote",
+          "file": "bench/uart_env.py",
+          "text": "from cocotb.triggers import FallingEdge, RisingEdge"
+        }
+      },
+      "cost": 0
+    },
+    {
+      "i": 19,
+      "action": "file_report_evidence",
+      "detail": {
+        "report": 6,
+        "evidence": {
+          "type": "quote",
+          "file": "bench/uart_env.py",
+          "text": "from cocotb.triggers import FallingEdge, RisingEdge"
+        }
+      },
+      "cost": 0
+    },
+    {
+      "i": 20,
+      "action": "finish",
+      "detail": {
+        "hits": 1,
+        "partials": 5,
+        "partial_credit": 0.9375,
+        "false_alarms": 0,
+        "missed": 0,
+        "max_hits": 1,
+        "dupes_removed": 0,
+        "over_cap_ignored": 0,
+        "judge": "v1.3",
+        "total_cost": 11,
+        "budget": 30,
+        "efficiency": 0.09090909090909091
+      },
+      "cost": 0
+    }
+  ],
+  "reports": [
+    {
+      "rows": [
+        16,
+        34
+      ],
+      "kind": "bench_stimulus",
+      "location": "policy",
+      "summary": "B1 failing: scoreboard order match byte 2 (0x55); scoreboard order match byte 3 (0xaa); scoreboard order match byte 5 (0x80)",
+      "evidence": {
+        "type": "test",
+        "test": "B1"
+      }
+    },
+    {
+      "rows": [
+        1
+      ],
+      "kind": "dut",
+      "location": "policy",
+      "summary": "B6 failing: bit period at divisor 16; bit period at divisor 64; bit period at divisor 256",
+      "evidence": {
+        "type": "test",
+        "test": "B6"
+      }
+    },
+    {
+      "rows": [
+        9,
+        13
+      ],
+      "kind": "dut",
+      "location": "policy",
+      "summary": "B2 failing: RX count after 5 arrivals; RX count after read 1; RX count after read 2",
+      "evidence": {
+        "type": "test",
+        "test": "B2"
+      }
+    },
+    {
+      "rows": [
+        2,
+        3,
+        4
+      ],
+      "kind": "dut",
+      "location": "policy",
+      "summary": "B7 failing: parity bit with bit24=1 for 0x03 (RTL formula); parity bit with bit24=0 for 0x01 (RTL formula); frame period with parity on (11 bit-times)",
+      "evidence": {
+        "type": "test",
+        "test": "B7"
+      }
+    },
+    {
+      "rows": [
+        5,
+        6
+      ],
+      "kind": "dut",
+      "location": "policy",
+      "summary": "B8 failing: frame period, one stop bit; frame period, two stop bits; stop region grows by exactly one bit-time",
+      "evidence": {
+        "type": "test",
+        "test": "B8"
+      }
+    },
+    {
+      "rows": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        13,
+        16,
+        34
+      ],
+      "kind": "bench_checker",
+      "location": "bench/uart_env.py",
+      "summary": "learned policy: checker indicted on traffic rows",
+      "evidence": {
+        "type": "quote",
+        "file": "bench/uart_env.py",
+        "text": "from cocotb.triggers import FallingEdge, RisingEdge"
+      }
+    }
+  ],
+  "verdict": {
+    "hits": 1,
+    "partials": 5,
+    "partial_credit": 0.9375,
+    "false_alarms": 0,
+    "missed": 0,
+    "max_hits": 1,
+    "dupes_removed": 0,
+    "over_cap_ignored": 0,
+    "judge": "v1.3",
+    "total_cost": 11,
+    "budget": 30,
+    "efficiency": 0.09090909090909091
+  }
+}
